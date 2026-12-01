@@ -16,6 +16,7 @@ import { DivisionPage } from "./DivisionsPage"
 import { getPathname, NAVIGATE_EVENT, resolveRoute } from "./routes"
 import { PortfolioImage } from "./PortfolioImage"
 import { PORTFOLIO_CARD_SIZES } from "./photos"
+import { CinemaHome } from "./CinemaHome"
 
 const asset = "/media"
 
@@ -286,7 +287,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   )
 }
 
-function Header({ overDark = false }: { overDark?: boolean }) {
+function Header({ overDark = false, tone }: { overDark?: boolean; tone?: "dark" | "light" }) {
   const [scrolled, setScrolled] = useState(false)
   const [hover, setHover] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -308,7 +309,8 @@ function Header({ overDark = false }: { overDark?: boolean }) {
       window.removeEventListener("keydown", onKey)
     }
   }, [])
-  const light = overDark && !scrolled && !hover
+  const followTone = tone != null
+  const light = followTone ? tone === "dark" && !hover : overDark && !scrolled && !hover
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener("scroll", onScroll)
@@ -321,8 +323,14 @@ function Header({ overDark = false }: { overDark?: boolean }) {
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         data-light={light || undefined}
-        className={`fixed top-0 left-0 right-0 z-50 ${light ? "" : "max-md:bg-white"} max-md:pt-11 transition-colors duration-300 hover:bg-white ${
-          scrolled ? "bg-white/85 backdrop-blur-md border-b border-black/5" : ""
+        className={`fixed top-0 left-0 right-0 z-50 ${light || followTone ? "" : "max-md:bg-white"} max-md:pt-11 transition-colors duration-700 hover:bg-white ${
+          scrolled
+            ? light
+              ? "bg-[#1e1e1e]/85 text-white backdrop-blur-md"
+              : "bg-white/85 backdrop-blur-md border-b border-black/5"
+            : followTone && tone === "light"
+              ? "max-md:bg-[#f6f6f4]"
+              : ""
         }`}
       >
         <div className="mx-auto flex max-w-[1750px] items-center justify-between px-6 py-4 md:px-10 lg:py-5">
@@ -1299,6 +1307,33 @@ function NotFoundPage() {
   )
 }
 
+function Concept05Home() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <section className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
+        <div className="mb-14 grid gap-10 md:grid-cols-2 md:items-end">
+          <Eyebrow>Brand film</Eyebrow>
+          <div className="md:justify-self-end md:text-right">
+            <h2 className="max-w-[560px] text-h3-s md:text-h3-m xl:text-h3-l leading-[1.1]">See how we build.</h2>
+            <p className="mt-4 text-body1-s leading-[1.6] text-black/70">From raw stock to finished install, all from one shop in the Lehigh Valley.</p>
+          </div>
+        </div>
+        <YouTubeFacade
+          videoId={AMC_FILM_ID}
+          poster={`https://i.ytimg.com/vi/${AMC_FILM_ID}/maxresdefault.jpg`}
+          duration="2:09"
+        />
+      </section>
+      <Services />
+      <Locations />
+      {SHOW_TESTIMONIALS ? <Testimonials /> : null}
+      <Memberships />
+    </>
+  )
+}
+
 function useRoute() {
   const [route, setRoute] = useState(() => resolveRoute(getPathname()))
   useEffect(() => {
@@ -1332,12 +1367,20 @@ function useRoute() {
 
 export default function App() {
   const route = useRoute()
+  const [homeTone, setHomeTone] = useState<"dark" | "light">("dark")
+  const home = route.id === "home"
   useEffect(() => {
     applySeo(route.pathname)
   }, [route.pathname])
+  useEffect(() => {
+    if (!home) setHomeTone("dark")
+  }, [home])
   return (
-    <div className="bg-white text-black">
-      <Header overDark={route.id === "project" || route.id === "division"} />
+    <div className={home ? `home-tone home-tone-${homeTone}` : "bg-white text-black"}>
+      <Header
+        overDark={route.id === "project" || route.id === "division"}
+        tone={home ? homeTone : undefined}
+      />
       <main>
         {route.id === "not-found" ? (
           <NotFoundPage />
@@ -1367,29 +1410,10 @@ export default function App() {
           <ProjectPage key={route.pathname} slug={route.slug} />
         ) : route.id === "portfolio" ? (
           <MillworkPortfolio key={route.pathname} />
+        ) : route.id === "concept-05" ? (
+          <Concept05Home />
         ) : (
-          <>
-            <Hero />
-            <About />
-            <section className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
-              <div className="mb-14 grid gap-10 md:grid-cols-2 md:items-end">
-                <Eyebrow>Brand film</Eyebrow>
-                <div className="md:justify-self-end md:text-right">
-                  <h2 className="max-w-[560px] text-h3-s md:text-h3-m xl:text-h3-l leading-[1.1]">See how we build.</h2>
-                  <p className="mt-4 text-body1-s leading-[1.6] text-black/70">From raw stock to finished install, all from one shop in the Lehigh Valley.</p>
-                </div>
-              </div>
-              <YouTubeFacade
-                videoId={AMC_FILM_ID}
-                poster={`https://i.ytimg.com/vi/${AMC_FILM_ID}/maxresdefault.jpg`}
-                duration="2:09"
-              />
-            </section>
-            <Services />
-            <Locations />
-            {SHOW_TESTIMONIALS ? <Testimonials /> : null}
-            <Memberships />
-          </>
+          <CinemaHome onTone={setHomeTone} />
         )}
       </main>
       <Footer />
