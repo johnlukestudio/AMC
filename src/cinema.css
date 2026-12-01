@@ -322,7 +322,7 @@
   visibility: hidden;
 }
 
-.cinema .figs span {
+.cinema .figs > div > span {
   font-size: 13px;
   color: var(--mute);
 }
