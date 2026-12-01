@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react"
 import { Eyebrow } from "./App"
+import { WordReveal } from "./reveal"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { CARD_SIZES_3, HERO_SIZES } from "./photos"
@@ -397,7 +398,7 @@ function AwardPlate({ post, large = false }: { post: Post; large?: boolean }) {
   const a = post.award ?? { org: "AMC", name: post.tag, year: new Date(post.date).getFullYear().toString() }
   return (
     <div className="absolute inset-0 flex flex-col justify-center bg-dark-100 px-5 text-dark-950 transition-colors duration-500 group-hover:bg-green-100 md:px-10">
-      <span className="text-caption-s uppercase tracking-[0.18em] text-gold-600">Award</span>
+      <span className="kicker text-gold-600">Award</span>
       <span className={`mt-3 leading-[0.9] tracking-[-0.04em] ${large ? "text-h1-s md:text-h1-m xl:text-h1-l" : "text-h1-s"}`}>
         {a.org}
       </span>
@@ -414,7 +415,7 @@ export function NewsCard({ post, className = "aspect-[4/5]", sizes = CARD_SIZES_
     return (
       <a href={`/news/${post.slug}/`} className={`group relative block overflow-hidden bg-dark-100 ${className}`}>
         <AwardPlate post={post} />
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 text-caption-s text-dark-950">
+        <div className="kicker absolute inset-x-0 top-0 flex items-center justify-between p-5 text-dark-950">
           <span>• {post.tag}</span>
           <time>{shortDate(post.date)}</time>
         </div>
@@ -444,7 +445,7 @@ export function NewsCard({ post, className = "aspect-[4/5]", sizes = CARD_SIZES_
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 text-caption-s text-white">
+      <div className="kicker absolute inset-x-0 top-0 flex items-center justify-between p-5 text-white">
         <span>• {post.tag}</span>
         <time>{shortDate(post.date)}</time>
       </div>
@@ -541,13 +542,14 @@ function PullQuoteBlock({ quote }: { quote: PullQuote }) {
       <span aria-hidden="true" className="block text-h2-s leading-none text-gold-600 md:text-h2-m">
         “
       </span>
-      <blockquote className="mt-3 max-w-[36ch] text-h3-s leading-[1.3] tracking-[-0.02em] text-dark-950 md:text-h3-m">
-        {quote.text}
-      </blockquote>
+      <WordReveal
+        className="mt-3 max-w-[36ch] text-h3-s leading-[1.3] tracking-[-0.02em] text-dark-950 md:text-h3-m"
+        text={quote.text}
+      />
       <figcaption className="mt-8">
-        <span className="block text-caption-s uppercase tracking-[0.16em]">{quote.name}</span>
-        <span className="mt-1 block text-caption-s uppercase tracking-[0.14em] text-black/50">{quote.title}</span>
-        <span className="mt-1 block text-caption-s uppercase tracking-[0.14em] text-black/50">{quote.company}</span>
+        <span className="kicker block">{quote.name}</span>
+        <span className="kicker mt-1 block text-black/50">{quote.title}</span>
+        <span className="kicker mt-1 block text-black/50">{quote.company}</span>
       </figcaption>
     </figure>
   )
@@ -557,7 +559,7 @@ function AboutAmc() {
   return (
     <section className="mt-20 border-t border-black/15 pt-8">
       <img src="/media/73d6c.svg" alt="" className="h-8 w-auto" />
-      <p className="mt-5 text-caption-s uppercase tracking-[0.18em] text-black/50">About AMC</p>
+      <p className="kicker mt-5 text-black/50">About AMC</p>
       <p className="mt-5 max-w-[68ch] text-body1-s leading-[1.65] text-black/80 md:text-body1-m">
         American Millwork &amp; Cabinetry manufactures and installs custom millwork and cabinetry in the Lehigh Valley,
         about five miles south of Allentown. Its work includes custom millwork, solid wood and veneer cabinets,
@@ -565,23 +567,23 @@ function AboutAmc() {
       </p>
       <dl className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Founded</dt>
+          <dt className="kicker text-black/50">Founded</dt>
           <dd className="mt-1 text-body2-s">2002</dd>
         </div>
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Location</dt>
+          <dt className="kicker text-black/50">Location</dt>
           <dd className="mt-1 text-body2-s">Emmaus, PA (Lehigh Valley)</dd>
         </div>
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Certification</dt>
+          <dt className="kicker text-black/50">Certification</dt>
           <dd className="mt-1 text-body2-s">AWI QCP (AMC and AmeriCase)</dd>
         </div>
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Address</dt>
+          <dt className="kicker text-black/50">Address</dt>
           <dd className="mt-1 text-body2-s">840 Broad St, Emmaus, PA 18049</dd>
         </div>
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Phone</dt>
+          <dt className="kicker text-black/50">Phone</dt>
           <dd className="mt-1 text-body2-s">
             <a href="tel:+16109650040" className="underline decoration-black/25 underline-offset-4 hover:decoration-black">
               (610) 965-0040
@@ -589,7 +591,7 @@ function AboutAmc() {
           </dd>
         </div>
         <div>
-          <dt className="text-caption-s uppercase tracking-[0.16em] text-black/50">Web</dt>
+          <dt className="kicker text-black/50">Web</dt>
           <dd className="mt-1 text-body2-s">
             <a
               href="https://www.amcmillwork.com"
@@ -708,7 +710,7 @@ export function ArticlePage() {
               className="mt-14 flex items-center justify-between border-y border-black/10 py-6 text-body1-s transition-colors hover:text-black/60"
             >
               <span>
-                <span className="block text-caption-s uppercase tracking-wide text-black/50">View the project</span>
+                <span className="kicker block text-black/50">View the project</span>
                 AVE Blue Bell, Blue Bell PA
               </span>
               <span className="text-h4-s">↗</span>
@@ -722,7 +724,7 @@ export function ArticlePage() {
               className="mt-14 flex items-center justify-between border-y border-black/10 py-6 text-body1-s transition-colors hover:text-black/60"
             >
               <span>
-                <span className="block text-caption-s uppercase tracking-wide text-black/50">Read the issue</span>
+                <span className="kicker block text-black/50">Read the issue</span>
                 AWI Design Solutions, Spring 2024
               </span>
               <span className="text-h4-s">↗</span>

@@ -1,5 +1,6 @@
 import { LoopVideo } from "./LoopVideo"
 import { Eyebrow, OutlineButton } from "./App"
+import { WordReveal } from "./reveal"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { acousticalPhoto, CARD_SIZES } from "./photos"
@@ -168,13 +169,13 @@ export function DivisionPage() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
         <div className="relative mx-auto w-full max-w-[1750px] px-6 pb-16 md:px-10 md:pb-24">
-          <p className="text-caption-m uppercase tracking-[0.16em] text-[#D9B547]">{d.name}</p>
-          <h1 className={`mt-5 font-normal leading-[0.95] tracking-[-0.03em] ${d.headlineClass ?? "max-w-[14ch] text-[8vw] md:text-[min(4.6vw,80px)]"}`}>{d.headline}</h1>
+          <p className="kicker text-[#D9B547]">{d.name}</p>
+          <h1 className={`mt-5 font-medium leading-[0.95] tracking-[-0.03em] ${d.headlineClass ?? "max-w-[14ch] text-[8vw] md:text-[min(4.6vw,80px)]"}`}>{d.headline}</h1>
           {d.intro.map((p) => (
             <p key={p} className="mt-5 max-w-[720px] text-body1-s leading-[1.6] text-white/85">{p}</p>
           ))}
           {d.site && (
-            <a href={d.site.href} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block border-b border-white/60 pb-1 text-caption-s uppercase tracking-[0.12em] hover:border-white">
+            <a href={d.site.href} target="_blank" rel="noopener noreferrer" className="kicker mt-8 inline-block border-b border-white/60 pb-1 hover:border-white">
               {d.site.label}
             </a>
           )}
@@ -224,7 +225,7 @@ export function DivisionPage() {
             <ol className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
               {d.steps.map((s, i) => (
                 <li key={s.title} className="border-t border-black/20 pt-6">
-                  <span className="text-caption-s text-black/50">Step {String(i + 1).padStart(2, "0")}</span>
+                  <span className="kicker text-black/50">Step {String(i + 1).padStart(2, "0")}</span>
                   <h2 className="mt-4 text-h4-m leading-[1.25]">{s.title}</h2>
                   {s.body ? <p className="mt-3 text-body2-s leading-[1.6] text-black/60">{s.body}</p> : null}
                 </li>
@@ -268,8 +269,8 @@ export function DivisionPage() {
       {d.quote && (
         <section className="bg-[#F5F3EE]">
           <figure className="mx-auto max-w-[1100px] px-6 py-24 text-center md:py-32">
-            <blockquote className="text-h3-s leading-[1.2] md:text-h3-m">“{d.quote.text}”</blockquote>
-            <figcaption className="mt-8 text-caption-m uppercase tracking-[0.14em] text-black/60">{d.quote.name}, {d.quote.role}</figcaption>
+            <WordReveal className="text-h3-s leading-[1.2] md:text-h3-m" text={`“${d.quote.text}”`} />
+            <figcaption className="kicker mt-8 text-black/60">{d.quote.name}, {d.quote.role}</figcaption>
           </figure>
         </section>
       )}

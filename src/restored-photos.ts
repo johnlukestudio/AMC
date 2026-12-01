@@ -55,6 +55,12 @@ export const RESTORED_PHOTOS = {
   "phoenixville-photos-07": { id: "phoenixville-photos-07", width: 683, height: 1024, widths: [640,683] },
   "phoenixville-photos-08": { id: "phoenixville-photos-08", width: 682, height: 1024, widths: [640,682] },
   "phoenixville-photos-09": { id: "phoenixville-photos-09", width: 1024, height: 711, widths: [640,1024] },
+  "shepherds-crossing-01": { id: "shepherds-crossing-01", width: 960, height: 639, widths: [640, 960] },
+  "shepherds-crossing-02": { id: "shepherds-crossing-02", width: 512, height: 768, widths: [512] },
+  "shepherds-crossing-03": { id: "shepherds-crossing-03", width: 960, height: 639, widths: [640, 960] },
+  "shepherds-crossing-04": { id: "shepherds-crossing-04", width: 960, height: 639, widths: [640, 960] },
+  "shepherds-crossing-05": { id: "shepherds-crossing-05", width: 960, height: 639, widths: [640, 960] },
+  "shepherds-crossing-06": { id: "shepherds-crossing-06", width: 511, height: 768, widths: [511] },
 } as const
 
 export type RestoredPhotoId = keyof typeof RESTORED_PHOTOS

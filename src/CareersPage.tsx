@@ -72,7 +72,7 @@ export function CareersPage() {
             </svg>
           </span>
           <span className="absolute left-6 top-6 text-body2-s text-white md:left-8 md:top-8">careers</span>
-          <span className="absolute right-6 top-6 text-caption-s uppercase tracking-[0.16em] text-white/70 md:right-8 md:top-8">
+          <span className="kicker absolute right-6 top-6 text-white/70 md:right-8 md:top-8">
             Video
           </span>
           <h1 className="absolute bottom-6 left-6 max-w-[900px] text-h3-s sm:text-h2-m md:text-h1-m xl:text-h1-l leading-[1.05] tracking-[-0.02em] text-white md:bottom-10 md:left-8 ">
@@ -126,7 +126,7 @@ export function CareersPage() {
         <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {CULTURE.map((c, i) => (
             <div key={c.title} className="border-t border-black/20 pt-6">
-              <span className="text-caption-s text-black/50">{String(i + 1).padStart(2, "0")}</span>
+              <span className="kicker text-black/50">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-h4-m leading-[1.25]">{c.title}</h3>
               <p className="mt-3 text-body2-s leading-[1.6] text-black/60">{c.body}</p>
             </div>
@@ -147,7 +147,7 @@ export function CareersPage() {
             {GROWTH.map((g) => (
               <blockquote key={g.name} className="border-l border-white/25 pl-5">
                 <p className="text-body1-s leading-[1.6] text-white/80">{g.body}</p>
-                <footer className="mt-6 text-caption-s uppercase tracking-[0.12em] text-white/50">
+                <footer className="kicker mt-6 text-white/50">
                   {g.name} · {g.role}
                 </footer>
               </blockquote>
@@ -185,21 +185,21 @@ export function CareersPage() {
             }}
           >
             <div>
-              <label htmlFor="apply-name" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="apply-name" className="mb-2 block kicker text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <input id="apply-name" required name="name" autoComplete="name" placeholder="Jane Smith" className={field} />
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="apply-phone" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Phone<span className="ml-2 normal-case tracking-normal text-black/40">(optional)</span></label>
+              <label htmlFor="apply-phone" className="mb-2 block kicker text-dark-950">Phone<span className="ml-2 normal-case tracking-normal text-black/40">(optional)</span></label>
               <input id="apply-phone" type="tel" name="phone" autoComplete="tel" placeholder="(555) 555-5555" className={field} />
             </div>
             <div>
-              <label htmlFor="apply-email" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Email<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="apply-email" className="mb-2 block kicker text-dark-950">Email<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <input id="apply-email" required type="email" name="email" autoComplete="email" placeholder="you@example.com" className={field} />
             </div>
             </div>
             <div>
-              <label htmlFor="apply-resume" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Resume<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="apply-resume" className="mb-2 block kicker text-dark-950">Resume<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <label htmlFor="apply-resume" className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-black/20 bg-white px-4 py-8 text-center transition hover:border-black/40 focus-within:border-dark-950 focus-within:ring-4 focus-within:ring-green-100">
                 <span className="text-body2-s text-dark-950">{file ? file.name : "Choose a file"}</span>
                 <span className="text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">{file ? "Click to replace" : "Click to browse"}</span>
@@ -222,7 +222,7 @@ export function CareersPage() {
               {fileError && <p role="alert" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-gold-800">{fileError}</p>}
             </div>
             <div>
-              <label htmlFor="apply-message" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="apply-message" className="mb-2 block kicker text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <textarea id="apply-message" required name="message" placeholder="Tell us about your experience or the role you want" rows={5} className={`${field} resize-y`} />
             </div>
             <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
