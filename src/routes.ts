@@ -66,7 +66,20 @@ export function listIndexablePaths(): string[] {
   return [...STATIC_PATHS, ...newsPaths()]
 }
 
-export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "not-found"
+export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "concept-05" | "not-found"
+
+/** Comparison pages. Prerendered, noindex, and kept out of the sitemap. */
+export const UNINDEXED_PATHS = ["/concepts/05"] as const
+
+export function listPrerenderPaths(): string[] {
+  return [...listIndexablePaths(), ...UNINDEXED_PATHS]
+}
+
+/** Static concept studies. Full page loads, so the SPA does not swallow them. */
+export function isStaticConceptPath(pathname: string): boolean {
+  const path = normalizePath(pathname)
+  return path === "/concepts" || path === "/concepts/01" || path === "/concepts/02" || path === "/concepts/04"
+}
 
 export type ResolvedRoute = {
   id: RouteId
@@ -110,6 +123,7 @@ export function resolveRoute(input: string): ResolvedRoute {
   const pathname = normalizePath(ALIASES[normalized] ?? normalized)
 
   if (pathname === "/") return { id: "home", pathname, slug: "" }
+  if (pathname === "/concepts/05") return { id: "concept-05", pathname, slug: "05" }
   if (pathname === "/about") return { id: "about", pathname, slug: "" }
   if (pathname === "/careers") return { id: "careers", pathname, slug: "" }
   if (pathname === "/contact") return { id: "contact", pathname, slug: "" }
@@ -239,6 +253,7 @@ export function installRouter() {
       return
     }
     if (url.origin !== window.location.origin) return
+    if (isStaticConceptPath(url.pathname)) return
     if (
       normalizePath(url.pathname) === normalizePath(window.location.pathname) &&
       url.search === window.location.search

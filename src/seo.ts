@@ -142,6 +142,14 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
     }
   }
 
+  if (id === "concept-05") {
+    return {
+      title: `Concept 05 | ${SITE_NAME}`,
+      description:
+        "The previous American Millwork & Cabinetry homepage, kept on the beta site for comparison.",
+    }
+  }
+
   if (id === "division") {
     const names: Record<string, string> = { "amc-installers": "AMC Installers", "amc-acoustical": "AMC Acoustical", "american-surfaces": "American Surfaces" }
     const name = names[slug] ?? "Divisions"
@@ -342,7 +350,8 @@ export function applySeo(pathname: string) {
   document.documentElement.lang = "en"
 
   upsertMeta("name", "description", description)
-  upsertMeta("name", "robots", ROBOTS_META)
+  const robots = route.pathname.startsWith("/concepts") ? "noindex, nofollow" : ROBOTS_META
+  upsertMeta("name", "robots", robots)
 
   upsertMeta("property", "og:title", title)
   upsertMeta("property", "og:description", description)

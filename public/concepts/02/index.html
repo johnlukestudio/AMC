@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMC · Concept 02: Cinema</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0D0B;--ink:#F1ECE3;--mute:#8E867A;--gold:#C9A36A;--line:rgba(241,236,227,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "General Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{display:block}
+.serif{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-weight:400}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 3vw;transition:background .4s,padding .4s}
+header.solid{background:rgba(15,13,11,.82);backdrop-filter:blur(14px);padding:14px 3vw}
+header img{height:28px}
+header nav{display:flex;gap:30px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+header nav a{opacity:.75;transition:opacity .3s}header nav a:hover{opacity:1}
+.btn{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(241,236,227,.4);padding:11px 20px;border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{position:relative;height:100svh;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);}
+.slide.on img{animation:kb 7.5s linear forwards}
+@keyframes kb{from{transform:scale(1.15) translate(1%,1%)}to{transform:scale(1.02) translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(10,8,6,.85) 100%)}
+.hero-copy{position:absolute;left:3vw;right:3vw;bottom:5vh;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.hero h1{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-weight:400;font-size:clamp(52px,8.6vw,150px);line-height:.95;letter-spacing:-.04em}
+.hero h1 em{color:var(--gold)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.now{min-width:300px;font-size:13px}
+.now .lbl{color:var(--mute);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.now .pname{font-size:22px;margin:6px 0 2px;font-family:"General Sans",ui-sans-serif,system-ui,sans-serif}
+.bars{display:flex;gap:6px;margin-top:18px}
+.bars button{flex:1;height:2px;background:rgba(255,255,255,.25);border:0;cursor:pointer;position:relative;overflow:hidden;padding:0}
+.bars button i{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.bars button.on i{animation:bar 6.5s linear forwards}
+.bars button.done i{transform:scaleX(1)}
+@keyframes bar{to{transform:scaleX(1)}}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;padding:18vh 3vw 14vh;align-items:start}
+.intro .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.intro p.big{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-size:clamp(30px,3.2vw,52px);line-height:1.1;font-weight:400;letter-spacing:-.03em}
+.intro .stats{display:flex;gap:46px;margin-top:46px;flex-wrap:wrap}
+.intro .stats b{display:block;font-size:42px;font-weight:400;font-family:"General Sans",ui-sans-serif,system-ui,sans-serif}
+.intro .stats span{font-size:12px;color:var(--mute)}
+/* marquee rows */
+.marq{overflow:hidden;padding:6px 0}
+.track{display:flex;gap:12px;width:max-content;animation:m 70s linear infinite}
+.marq.rev .track{animation-direction:reverse;animation-duration:85s}
+.marq:hover .track{animation-play-state:paused}
+@keyframes m{to{transform:translateX(-50%)}}
+.track a{position:relative;height:34vh;min-height:220px;flex:none;overflow:hidden;border-radius:3px}
+.track a.w{aspect-ratio:3/2}.track a.t{aspect-ratio:4/5}
+.track img{height:100%;width:100%;object-fit:cover;transition:transform 1s,filter .6s;filter:saturate(.9)}
+.track a:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.track a span{position:absolute;left:12px;bottom:10px;font-size:12px;opacity:0;transform:translateY(6px);transition:.4s;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.track a:hover span{opacity:1;transform:none}
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;padding:18vh 3vw 4vh;gap:30px;flex-wrap:wrap}
+.sh h2{font-weight:400;font-size:clamp(44px,6vw,104px);line-height:.95;letter-spacing:-.04em}
+.sh h2 em{color:var(--gold)}
+.sh p{max-width:380px;color:var(--mute)}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:16vw;gap:12px;padding:0 3vw}
+.bento a{position:relative;overflow:hidden;border-radius:3px;cursor:zoom-in}
+.bento a:nth-child(1){grid-column:span 4;grid-row:span 2}
+.bento a:nth-child(2){grid-column:span 2;grid-row:span 2}
+.bento a:nth-child(3),.bento a:nth-child(4),.bento a:nth-child(5){grid-column:span 2}
+.bento a:nth-child(6){grid-column:span 3;grid-row:span 2}
+.bento a:nth-child(7){grid-column:span 3;grid-row:span 2}
+.bento a:nth-child(8),.bento a:nth-child(9),.bento a:nth-child(10){grid-column:span 2}
+.bento img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.bento a.in img{transform:scale(1)}
+.bento a:hover img{transform:scale(1.04)}
+.bento a .cap{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:flex;justify-content:space-between;font-size:13px;opacity:0;transition:.4s}
+.bento a:hover .cap{opacity:1}
+.bento a .cap em{color:var(--gold);font-style:normal}
+.more{text-align:center;padding:8vh 0 0}
+/* services split */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:20vh 3vw 0;align-items:center}
+.svc .vis{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.svc .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 1.6s;transform:scale(1.06)}
+.svc .vis img.on{opacity:1;transform:scale(1)}
+.svc ol{list-style:none;border-top:1px solid var(--line)}
+.svc li a{display:flex;align-items:baseline;gap:22px;padding:28px 0;border-bottom:1px solid var(--line);font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-size:clamp(30px,3.2vw,52px);font-weight:400;letter-spacing:-.03em;color:var(--mute);transition:color .4s,padding .4s}
+.svc li a small{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-size:11px;letter-spacing:.1em}
+.svc li a.on,.svc li a:hover{color:var(--ink);padding-left:12px}
+/* film */
+.film{position:relative;margin:20vh 3vw 0;height:80vh;overflow:hidden;border-radius:3px}
+.film video{width:100%;height:100%;object-fit:cover}
+.film .ov{position:absolute;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;text-align:center}
+.film h3{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-weight:400;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.04em}
+.film .ov p{margin-top:16px;color:#ddd}
+footer{padding:20vh 3vw 40px;text-align:center}
+footer h3{font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-weight:400;font-size:clamp(54px,10vw,180px);line-height:.95;letter-spacing:-.04em}
+footer h3 em{color:var(--gold)}
+footer .row{display:flex;justify-content:space-between;margin-top:14vh;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);flex-wrap:wrap;gap:20px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,7,6,.96);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:88vw;max-height:80vh;object-fit:contain;animation:fadein .5s}
+@keyframes fadein{from{opacity:0;transform:scale(.97)}}
+.lb .meta{position:absolute;left:3vw;bottom:4vh;font-size:13px}.lb .meta b{display:block;font-family:"General Sans",ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:400}
+.lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--ink);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:18px}
+.lb .x{top:3vh;right:3vw}.lb .p{left:3vw;top:50%}.lb .nx{right:3vw;top:50%}
+.lb .open{position:absolute;right:3vw;bottom:4vh}
+.fade{opacity:0;transform:translateY(30px);transition:1.1s cubic-bezier(.2,.7,.1,1)}.fade.in{opacity:1;transform:none}
+@media (max-width:900px){header nav{display:none}.hero-copy{grid-template-columns:1fr}.now{min-width:0}.intro,.svc{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}.bento a{grid-column:span 1!important;grid-row:span 1!important}.bento a:nth-child(1){grid-column:span 2!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ln span{transform:none}.fade{opacity:1;transform:none}}
+
+/* Site type system: General Sans only, no italics */
+em,i{font-style:normal}
+/* gold accents stay; italics do not */
+</style>
+</head>
+<body>
+<header id="hdr">
+  <a href="/concepts/"><img src="/media/logo-white.svg" alt="American Millwork & Cabinetry"></a>
+  <nav id="nav"></nav>
+  <a class="btn" href="/contact/">Contact</a>
+</header>
+
+<section class="hero" id="hero">
+  <div id="slides"></div>
+  <div class="hero-copy">
+    <h1><span class="ln"><span>Interiors, crafted</span></span><span class="ln"><span><em>in-house</em> since 2002.</span></span></h1>
+    <div class="now">
+      <div class="lbl">Now showing</div>
+      <a class="pname" id="pname" href="/portfolio/all/"></a>
+      <div id="pmeta" style="color:var(--mute)"></div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="k fade">American Millwork &amp; Cabinetry</div>
+  <div>
+    <p class="big fade">Custom architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces, drawn, milled, finished and installed by our own team in the Lehigh Valley.</p>
+    <div class="stats fade"><div><b>23+</b><span>Years</span></div><div><b>5</b><span>States served</span></div><div><b>100%</b><span>Built in-house</span></div><div><b>AWI</b><span>QCP certified</span></div></div>
+  </div>
+</section>
+
+<div class="marq"><div class="track" id="m1"></div></div>
+<div class="marq rev"><div class="track" id="m2"></div></div>
+
+<div class="sh"><h2 class="fade">The <em>work</em>,<br>up close.</h2><p class="fade">A selection from the portfolio. Click any image to step through the gallery.</p></div>
+<div class="bento" id="bento"></div>
+<div class="more"><a class="btn" href="/portfolio/all/">View all projects →</a></div>
+
+<section class="svc">
+  <div class="vis" id="svis"></div>
+  <ol id="slist"></ol>
+</section>
+
+<section class="film">
+  <video src="/media/home/plant.mp4" poster="/media/home/plant.jpg" autoplay muted loop playsinline></video>
+  <div class="ov"><div><h3>One shop.<br>Every detail.</h3><p>Lehigh Valley, PA · Installed across the Northeast</p></div></div>
+</section>
+
+<footer id="contact">
+  <h3>Have a <em>project</em><br>in mind?</h3>
+  <p style="margin-top:40px"><a class="btn" href="mailto:info@amcmillwork.com">info@amcmillwork.com</a></p>
+  <div class="row"><span>© 2026 American Millwork &amp; Cabinetry</span><span>Lehigh Valley, PA · Annapolis, MD</span><span>AWI · FSC® C109137 · LEED Accredited</span><span class="divisions"><a href="/divisions/amc-installers/">AMC Installers</a> · <a href="/divisions/amc-acoustical/">AMC Acoustical</a> · <a href="/divisions/american-surfaces/">American Surfaces</a> · <a href="/americase/">AmeriCase</a></span></div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbimg" alt=""><div class="meta"><b id="lbname"></b><span id="lbsec"></span></div><button class="x" aria-label="Close">✕</button><button class="p" aria-label="Previous">←</button><button class="nx" aria-label="Next">→</button><a class="btn open" id="lbopen" href="/portfolio/all/">Open project →</a></div>
+
+<script src="../assets/data.js"></script>
+<script>
+const {projects, allImages, services, nav} = AMC;
+document.getElementById('nav').innerHTML = nav.map(([t,u])=>`<a href="${u}">${t}</a>`).join('');
+addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
+
+// hero slideshow
+const heroPicks=[0,3,2,6,4,7].map(i=>projects[i]);
+const sl=document.getElementById('slides'), bars=document.getElementById('bars');
+sl.innerHTML=heroPicks.map(p=>`<div class="slide"><img src="${p.cover}" alt="${p.name}"></div>`).join('');
+bars.innerHTML=heroPicks.map((_,i)=>`<button aria-label="Slide ${i+1}"><i></i></button>`).join('');
+let si=-1,timer;
+function go(i){si=(i+heroPicks.length)%heroPicks.length;[...sl.children].forEach((s,k)=>s.classList.toggle('on',k===si));
+  [...bars.children].forEach((b,k)=>{b.classList.remove('on','done');void b.offsetWidth;if(k<si)b.classList.add('done');if(k===si)b.classList.add('on')});
+  const p=heroPicks[si];const a=document.getElementById('pname');a.textContent=p.name;a.href=p.url;document.getElementById('pmeta').textContent=`${p.sector} · ${p.year}`;
+  clearTimeout(timer);timer=setTimeout(()=>go(si+1),6500);}
+bars.onclick=e=>{const b=e.target.closest('button');if(b)go([...bars.children].indexOf(b))};
+go(0);
+
+// marquees (duplicated for a seamless loop)
+const mk=(arr)=>arr.map((x,i)=>`<a class="${i%3===1?'t':'w'}" href="${x.project.url}"><img loading="lazy" src="${x.src}" alt="${x.project.name}"><span>${x.project.name}</span></a>`).join('');
+const half=Math.ceil(allImages.length/2);
+const r1=allImages.slice(0,half), r2=allImages.slice(half);
+document.getElementById('m1').innerHTML=mk(r1)+mk(r1);
+document.getElementById('m2').innerHTML=mk(r2)+mk(r2);
+
+// bento + lightbox
+const bentoImgs=[0,8,4,22,14,18,35,26,30,40].map(i=>allImages[i%allImages.length]);
+const bento=document.getElementById('bento');
+bento.innerHTML=bentoImgs.map((x,i)=>`<a href="${x.project.url}" data-i="${allImages.indexOf(x)}"><img loading="lazy" src="${x.src}" alt="${x.project.name}"><div class="cap"><span>${x.project.name}</span><em>${x.project.sector}</em></div></a>`).join('');
+const lb=document.getElementById('lb');let li=0;
+function show(i){li=(i+allImages.length)%allImages.length;const x=allImages[li];const im=document.getElementById('lbimg');im.src=x.src;im.style.animation='none';void im.offsetWidth;im.style.animation='';
+  document.getElementById('lbname').textContent=x.project.name;document.getElementById('lbsec').textContent=`${x.project.sector} · ${x.project.year} · ${li+1} / ${allImages.length}`;document.getElementById('lbopen').href=x.project.url;lb.classList.add('on');}
+bento.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.dataset.i)};
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=()=>show(li-1);lb.querySelector('.nx').onclick=()=>show(li+1);
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+
+// services with image swap
+document.getElementById('svis').innerHTML=services.map((s,i)=>`<img src="${s.img}" class="${i?'':'on'}" alt="">`).join('');
+const slist=document.getElementById('slist');
+slist.innerHTML=services.map((s,i)=>`<li><a href="${s.url}" class="${i?'':'on'}"><small>0${i+1}</small>${s.name}</a></li>`).join('');
+slist.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(!a)return;const i=[...slist.querySelectorAll('a')].indexOf(a);
+  slist.querySelectorAll('a').forEach((x,k)=>x.classList.toggle('on',k===i));document.querySelectorAll('#svis img').forEach((x,k)=>x.classList.toggle('on',k===i));});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.fade,.bento a').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

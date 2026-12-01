@@ -71,6 +71,23 @@ function skipAsset(pathname: string) {
   )
 }
 
+/** Gallery and studies 01, 02, and 04 are static files. Concept 05 is the SPA. */
+function serveConceptHtml(pathname: string, res: ServerResponse): boolean {
+  if (pathname === '/concepts/05') return false
+  if (pathname !== '/concepts' && pathname !== '/concepts/01' && pathname !== '/concepts/02' && pathname !== '/concepts/04') {
+    return false
+  }
+  const rel = pathname === '/concepts' ? 'concepts/index.html' : `${pathname.slice(1)}/index.html`
+  const file = path.resolve(__dirname, 'public', rel)
+  if (!fs.existsSync(file)) return false
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate')
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  fs.createReadStream(file).pipe(res)
+  return true
+}
+
 function redirect(res: ServerResponse, location: string) {
   res.statusCode = 301
   res.setHeader('Location', location)
@@ -89,6 +106,7 @@ function amcRouting(): Plugin {
     const normalized = normalizePath(pathname)
     const alias = aliasTarget(normalized)
     if (alias) return redirect(res, publicPath(alias) + search)
+    if (serveConceptHtml(normalized, res)) return
     next()
   }
 

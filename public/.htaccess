@@ -14,6 +14,9 @@
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
+  <If "%{REQUEST_URI} =~ m#^/concepts($|/)#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
   # Signature logos are a stable URL. Refresh within a day, and do not
   # mark them immutable, so a replaced file can show up in inboxes.
   <If "%{REQUEST_URI} =~ m#^/email/.+\.png$#">
