@@ -49,6 +49,30 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Same heading reveal as the homepage (.rv): 28px rise, 1s, ease-out cubic.
+   Hidden only after JS marks the document, so no-JS and SEO HTML stay visible. */
+html.reveal-ready .page-reveal h1,
+html.reveal-ready .page-reveal h2 {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s, transform 1s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+html.reveal-ready .page-reveal h1.is-in,
+html.reveal-ready .page-reveal h2.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .page-reveal h1,
+  html.reveal-ready .page-reveal h2 {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 :focus-visible {
   outline: 2px solid #1e1e1e;
   outline-offset: 3px;

@@ -44,6 +44,11 @@
     <!-- figma:head-end -->
   </head>
   <body>
+    <script>
+      if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("reveal-ready")
+      }
+    </script>
     <!-- figma:body-start -->
     <div id="amc-boot" aria-hidden="true">
       <img src="/media/logo-white.svg" alt="" width="180" height="30" />

@@ -11,6 +11,7 @@ import {
   type CinemaImage,
   type CinemaProject,
 } from "./cinema-data"
+import { ClosingCta } from "./ClosingCta"
 import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
@@ -515,23 +516,8 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         </div>
       </section>
 
-      <section className="close pad" data-tone="dark">
-        <div className="lbl" style={{ marginBottom: 24 }}>
-          Start a project
-        </div>
-        <h2>
-          Let's build
-          <br />
-          something lasting.
-        </h2>
-        <div className="cta">
-          <a className="btn gold" href="/contact/">
-            Contact us →
-          </a>
-          <a className="btn" href="/contact/">
-            Send a message
-          </a>
-        </div>
+      <section data-tone="dark" className="bg-dark-950">
+        <ClosingCta dark />
       </section>
 
       {openImage ? (
