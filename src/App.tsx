@@ -108,7 +108,7 @@ const NAV: NavItem[] = [
 
 export function Eyebrow({ children }: { children: string }) {
   return (
-    <span className="text-body2-s leading-none capitalize text-current">
+    <span className="kicker leading-none text-current">
       {children}
     </span>
   )
@@ -450,7 +450,7 @@ function Hero() {
     <>
     <h1 className="sr-only">America's Millwork</h1>
     <section className="bg-white px-6 pt-[150px] pb-16 md:hidden">
-      <p aria-hidden="true" className="text-center font-normal uppercase leading-[0.9] tracking-[-0.03em] text-[15vw]">
+      <p aria-hidden="true" className="text-center font-medium uppercase leading-[0.9] tracking-[-0.03em] text-[15vw]">
         America's
         <br />
         Millwork
@@ -525,7 +525,7 @@ function Hero() {
             ))}
             {/* Category name overlaid on the image, top */}
             <div className="absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-black/50 to-transparent pt-3 pb-6 text-center">
-              <span className="text-caption-m uppercase tracking-[0.18em] text-white">
+              <span className="kicker text-white">
                 {HERO_CATEGORIES[active].name}
               </span>
             </div>
@@ -542,7 +542,7 @@ function Hero() {
               />
             ))}
             <div className="absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-black/50 to-transparent pt-3 pb-6 text-center">
-              <span className="text-caption-m uppercase tracking-[0.18em] text-white">{HERO_CATEGORIES[active].name}</span>
+              <span className="kicker text-white">{HERO_CATEGORIES[active].name}</span>
             </div>
           </div>
 
@@ -564,7 +564,7 @@ function Hero() {
                 ref={(el) => {
                   labelRefs.current[i] = el
                 }}
-                className={`absolute ${z.label} select-none text-caption-m uppercase tracking-[0.16em] transition-[color,opacity] duration-300 ${
+                className={`kicker absolute ${z.label} select-none transition-[color,opacity] duration-300 ${
                   i === active ? "text-black" : "text-black/40"
                 }`}
                 style={{ opacity: covered[i] ? 0 : 1 }}
@@ -578,7 +578,7 @@ function Hero() {
 
         {/* Big headline - spans full width, edge to edge */}
         <div className="pointer-events-none relative z-10 mx-auto w-full max-w-[1750px] px-6 pb-8 md:px-10 md:pb-12">
-          <p aria-hidden="true" className="w-full text-center font-normal uppercase leading-[0.9] tracking-[-0.03em] text-[15vw] md:whitespace-nowrap md:text-[min(8.7vw,152px)]">
+          <p aria-hidden="true" className="w-full text-center font-medium uppercase leading-[0.9] tracking-[-0.03em] text-[15vw] md:whitespace-nowrap md:text-[min(8.7vw,152px)]">
             America's <br className="md:hidden" />
             Millwork
           </p>
@@ -822,7 +822,7 @@ function Locations() {
           <div className="flex min-h-0 flex-col gap-3 md:col-span-7">
             <div className="relative min-h-[220px] flex-1 overflow-hidden">
               <LocationsPlantMedia />
-              <span className="absolute bottom-3 left-3 bg-black/60 px-2 py-1 text-caption-s uppercase tracking-wide backdrop-blur-sm">
+              <span className="kicker absolute bottom-3 left-3 bg-black/60 px-2 py-1 backdrop-blur-sm">
                 Lehigh Valley, PA · HQ &amp; shop
               </span>
             </div>
@@ -866,7 +866,7 @@ function Locations() {
               ))}
             </div>
             <div className="mt-6">
-              <div className="text-caption-s uppercase tracking-wide text-white/50">
+              <div className="kicker text-white/50">
                 Within reach of
               </div>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -952,7 +952,7 @@ function Memberships() {
             key={m.name}
             className="group flex aspect-square flex-col justify-between border-b border-r border-black/10 p-5"
           >
-            <span className="text-center text-caption-s text-black/40">
+            <span className="kicker text-center text-black/40">
               [{String(i + 1).padStart(2, "0")}]
             </span>
             {m.href ? (
@@ -970,7 +970,7 @@ function Memberships() {
                 className="mx-auto h-[70px] w-auto max-w-[77%] object-contain mix-blend-multiply grayscale opacity-70 transition duration-300 group-hover:opacity-100"
               />
             )}
-            <span className="flex h-[34px] items-center justify-center whitespace-pre-line text-center text-caption-s leading-snug text-black/50">
+            <span className="flex h-[34px] items-center justify-center whitespace-pre-line text-center text-[12px] font-normal normal-case leading-snug tracking-normal text-black/50">
               {m.name}
             </span>
           </li>
@@ -1023,7 +1023,7 @@ function Testimonials() {
           <div className="mt-6 flex items-end justify-between">
             <div>
               <div className="text-body2-s">{t.name}</div>
-              <div className="mt-1 text-caption-s tracking-wide text-black/40">
+              <div className="kicker mt-1 text-black/40">
                 {t.role}
               </div>
             </div>
@@ -1116,7 +1116,7 @@ function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-h4-m font-bold xl:text-h4-l">Get in touch</h2>
+            <h2 className="text-h4-m font-medium xl:text-h4-l">Get in touch</h2>
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 text-body2-s sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               <div>
                 <div className="text-white/70">Message</div>
@@ -1219,15 +1219,15 @@ function ContactPage() {
               }}
             >
             <div>
-              <label htmlFor="contact-name" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="contact-name" className="mb-2 block kicker text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <input id="contact-name" required name="name" autoComplete="name" placeholder="Jane Smith" className={field} />
             </div>
             <div>
-              <label htmlFor="contact-email" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Email<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="contact-email" className="mb-2 block kicker text-dark-950">Email<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <input id="contact-email" required type="email" name="email" autoComplete="email" placeholder="you@example.com" className={field} />
             </div>
             <div>
-              <label htmlFor="contact-message" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
+              <label htmlFor="contact-message" className="mb-2 block kicker text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <textarea id="contact-message" required name="message" placeholder="Tell us about your project" rows={5} className={`${field} resize-y`} />
             </div>
               <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
@@ -1373,7 +1373,7 @@ function useHeadingReveal(enabled: boolean, key: string) {
   useEffect(() => {
     const root = ref.current
     if (!enabled || !root) return
-    const headings = [...root.querySelectorAll<HTMLElement>("h1, h2")]
+    const headings = [...root.querySelectorAll<HTMLElement>('h1, h2, h3[class*="text-h2"], h3[class*="text-h3"]')]
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       headings.forEach((heading) => heading.classList.add("is-in"))
       return

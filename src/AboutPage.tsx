@@ -1,6 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import React, { useEffect, useRef, useState, type ReactNode } from "react"
 import { Eyebrow, OutlineButton } from "./App"
+import { Stagger, WordReveal } from "./reveal"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
@@ -84,12 +85,12 @@ function CardBody({ item: t, onClick }: { item: Milestone; onClick: (e: React.Mo
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span
-          className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] ${KIND_CHIP[t.kind]}`}
+          className={`kicker inline-flex rounded-full px-2.5 py-1 ${KIND_CHIP[t.kind]}`}
         >
           {t.kind}
         </span>
         {t.sqft != null && (
-          <span className="text-caption-s uppercase tracking-[0.12em] text-black/50">
+          <span className="kicker text-black/50">
             {t.sqft.toLocaleString("en-US")} sq ft
           </span>
         )}
@@ -567,10 +568,10 @@ export function VideoFeature({
             <path d="M22 13 0 26V0z" />
           </svg>
         </span>
-        <span className="absolute bottom-6 left-6 text-caption-s uppercase tracking-[0.16em] text-white md:bottom-8 md:left-8">
+        <span className="kicker absolute bottom-6 left-6 text-white md:bottom-8 md:left-8">
           {targetId ? cta : "Video coming soon"}
         </span>
-        <span className="absolute bottom-6 right-6 text-caption-s uppercase tracking-[0.16em] text-white/70 md:bottom-8 md:right-8">
+        <span className="kicker absolute bottom-6 right-6 text-white/70 md:bottom-8 md:right-8">
           {targetId ? "2:09" : "02:30"}
         </span>
       </button>
@@ -588,7 +589,10 @@ export function AboutPage() {
           custom profiles, solid wood and veneer cabinets, surfaces and every aspect of architectural millwork, all
           from one shop in the Lehigh Valley, PA.
         </p>
-        <h1 className="text-h2-s xl:text-h2-m leading-[1.1] tracking-[-0.02em] ">About AMC</h1>
+        <h1 className="text-right font-medium leading-[0.92] tracking-[-0.02em] text-[clamp(32px,8.2vw,56px)] md:w-[42%] md:shrink-0 md:text-[clamp(36px,4.5vw,64px)]">
+          <span className="block whitespace-nowrap">American</span>
+          <span className="block whitespace-nowrap">Millwork</span>
+        </h1>
       </section>
       <LoopVideo name="loop06" label="Aerial view of the American Millwork & Cabinetry plant in the Lehigh Valley, PA" className="h-[60vh] max-h-[640px] min-h-[320px] w-full" />
 
@@ -644,18 +648,18 @@ export function AboutPage() {
         <div className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
           <div className="grid gap-10 md:grid-cols-2">
             <Eyebrow>What we stand for</Eyebrow>
-            <blockquote className="text-h3-s md:text-h3-m xl:text-h3-l leading-[1.3] tracking-[-0.02em] ">
-              “Service our clients with consistent quality, on-time deliveries and competitive prices in a one-source
-              solution.”
-            </blockquote>
+            <WordReveal
+              className="text-h3-s leading-[1.3] tracking-[-0.02em] md:text-h3-m xl:text-h3-l"
+              text="“Service our clients with consistent quality, on-time deliveries and competitive prices in a one-source solution.”"
+            />
           </div>
           <div className="mt-20 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map((p, i) => (
-              <div key={p.title} className="border-l border-white/25 pl-5">
-                <span className="text-caption-s text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-h4-m xl:text-h4-l leading-[1.25]">{p.title}</h3>
+              <Stagger key={p.title} delay={i * 120} className="border-l border-white/25 pl-5">
+                <span className="kicker text-white/50">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-6 text-h4-m leading-[1.25] xl:text-h4-l">{p.title}</h3>
                 <p className="mt-4 text-pretty text-body2-s leading-[1.6] text-white/65">{p.body}</p>
-              </div>
+              </Stagger>
             ))}
           </div>
         </div>

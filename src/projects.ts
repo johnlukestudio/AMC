@@ -167,6 +167,7 @@ const PORTFOLIO_ORDER = [
   "washington-crossing",
   "lancaster-history",
   "l-l-bean",
+  "shepherds-crossing",
   "kutztown-cafe",
   "hand-middle-school",
   "phoenixville-photos",

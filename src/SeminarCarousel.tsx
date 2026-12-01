@@ -124,7 +124,7 @@ export function SeminarCarousel({
         >
           Previous
         </button>
-        <p className="text-caption-s text-black/60" aria-live="polite">
+        <p className="kicker text-black/60" aria-live="polite">
           {index + 1} of {count}
         </p>
         <button

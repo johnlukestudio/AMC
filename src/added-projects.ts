@@ -368,4 +368,21 @@ export const ADDED_PROJECTS: Project[] = [
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
   },
+  {
+    slug: "shepherds-crossing",
+    name: "Shepherds Crossing",
+    year: "",
+    categories: ["millwork"],
+    image: "shepherds-crossing-01",
+    alt: "Shepherds Crossing dining room",
+    gallery: [
+      { src: "shepherds-crossing-02", alt: "Shepherds Crossing fireplace lounge" },
+      { src: "shepherds-crossing-03", alt: "Shepherds Crossing seating room" },
+      { src: "shepherds-crossing-04", alt: "Shepherds Crossing wood doors" },
+      { src: "shepherds-crossing-05", alt: "Shepherds Crossing lobby" },
+      { src: "shepherds-crossing-06", alt: "Shepherds Crossing entrance" },
+    ],
+    cls: "md:col-span-6",
+    ratio: "aspect-[3/2]",
+  },
 ]

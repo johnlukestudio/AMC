@@ -483,7 +483,7 @@ function ItemCard({ item, compact = false }: { item: Item; compact?: boolean }) 
         )}
       </div>
       <figcaption className="mt-3">
-        {item.label && <span className="block text-caption-s text-black/50">{item.label}</span>}
+        {item.label && <span className="kicker block text-black/50">{item.label}</span>}
         <span className="mt-1 block text-h4-s leading-tight">{item.title}</span>
         {item.body && <span className="mt-2 block max-w-[420px] text-body2-s text-black/60">{item.body}</span>}
       </figcaption>
@@ -507,7 +507,7 @@ function Faq({ n = "04", items = FAQ }: { n?: string; items?: { q: string; a: st
                 className="flex w-full items-center gap-8 py-6 text-left"
                 aria-expanded={open === i}
               >
-                <span className="text-caption-s text-black/50">{String(i + 1).padStart(2, "0")}</span>
+                <span className="kicker text-black/50">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-h4-m leading-snug ">{f.q}</span>
                 <span className={`text-h4-m transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}>+</span>
               </button>
@@ -565,14 +565,14 @@ export function ServicesOverview() {
             <article key={s.slug} ref={ref(i)}>
               <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end" style={reveal.text}>
                 <div>
-                  <span className="text-caption-s text-black/50">
+                  <span className="kicker text-black/50">
                     [{String(i + 1).padStart(2, "0")}]
                   </span>
                   <h3 className="mt-2 text-h2-s xl:text-h2-m leading-[1.05] tracking-[-0.02em] ">{s.title}</h3>
                   <p className="mt-4 max-w-[480px] text-body2-m leading-[1.6] text-black/60">{s.intro}</p>
                 </div>
                 <div className="flex flex-col gap-4 sm:max-w-[400px] lg:w-[340px]">
-                  <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-caption-s text-black/70">
+                  <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-[12px] font-normal normal-case leading-snug tracking-normal text-black/70">
                     {s.tags.map((t) => (
                       <li key={t} className="flex items-center gap-2">
                         <span className="size-1 rounded-full bg-black" />
@@ -609,7 +609,7 @@ export function ServicesOverview() {
         <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {HOW_A_JOB_MOVES.map((step, i) => (
             <li key={step.title} className="border-t border-black/20 pt-6">
-              <span className="text-caption-s text-black/50">Step {String(i + 1).padStart(2, "0")}</span>
+              <span className="kicker text-black/50">Step {String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 text-h4-m leading-[1.25]">{step.title}</h3>
               <p className="mt-3 text-body2-s leading-[1.6] text-black/60">{step.body}</p>
             </li>
@@ -630,7 +630,7 @@ export function ServicesOverview() {
           <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
             {CAPABILITIES.map((c, i) => (
               <div key={c.title} className="border-l border-white/25 pl-5">
-                <span className="text-caption-s text-white/50">{String(i + 1).padStart(2, "0")}</span>
+                <span className="kicker text-white/50">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-h4-m leading-[1.25]">{c.title}</h3>
                 <p className="mt-4 text-body2-s leading-[1.6] text-white/65">{c.body}</p>
               </div>
@@ -640,7 +640,7 @@ export function ServicesOverview() {
             {SERVICE_QUOTES.map((q) => (
               <blockquote key={q.name}>
                 <p className="text-body2-s leading-[1.6] text-white/80">&ldquo;{q.quote}&rdquo;</p>
-                <footer className="mt-4 text-caption-s uppercase tracking-[0.12em] text-white/45">
+                <footer className="kicker mt-4 text-white/45">
                   {q.name} · {q.role}
                 </footer>
               </blockquote>
@@ -679,7 +679,7 @@ export function ServiceDetail() {
         <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-black/15 pt-5 md:grid-cols-4">
           {s.meta.map((m) => (
             <div key={m.label}>
-              <dt className="text-caption-s text-black/50">{m.label}</dt>
+              <dt className="kicker text-black/50">{m.label}</dt>
               <dd className="mt-1 text-body2-m">{m.value}</dd>
             </div>
           ))}
@@ -743,8 +743,8 @@ export function ServiceDetail() {
           <ol className="border-t border-black/15">
             {s.steps.map((st, i) => (
               <li key={st.title} className="grid grid-cols-[80px_1fr] gap-6 border-b border-black/15 py-8 lg:grid-cols-[140px_200px_1fr]">
-                <span className="text-caption-s text-black/50">Step {i + 1}</span>
-                <span className="text-caption-s text-black/50 max-lg:hidden">{st.title}</span>
+                <span className="kicker text-black/50">Step {i + 1}</span>
+                <span className="kicker text-black/50 max-lg:hidden">{st.title}</span>
                 <div>
                   <h3 className="text-h4-s lg:hidden">{st.title}</h3>
                   <p className="text-body1-s leading-[1.6] max-lg:mt-2 max-lg:text-black/70">{st.body}</p>
@@ -776,7 +776,7 @@ export function ServiceDetail() {
         <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {s.deliverables.map((d, i) => (
             <div key={d.title}>
-              <span className="text-caption-s text-black/50">[{String(i + 1).padStart(2, "0")}]</span>
+              <span className="kicker text-black/50">[{String(i + 1).padStart(2, "0")}]</span>
               <h3 className="mt-3 text-h4-m leading-tight">{d.title}</h3>
               <p className="mt-2 text-body2-s leading-[1.6] text-black/60">{d.body}</p>
             </div>
@@ -789,7 +789,7 @@ export function ServiceDetail() {
       <section className="mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32">
         <a href={`/services/${next.slug}/`} className="group flex items-end justify-between gap-6 border-y border-black/15 py-12">
           <div>
-            <span className="text-caption-s text-black/50">Next service</span>
+            <span className="kicker text-black/50">Next service</span>
             <span className="mt-2 block text-h2-s md:text-h2-m xl:text-h2-l leading-[1] tracking-[-0.03em] ">{next.title}</span>
           </div>
           <span className="mb-4 text-h3-s xl:text-h3-m transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>

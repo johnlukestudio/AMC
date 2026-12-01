@@ -26,7 +26,7 @@ function PageFaq({ items, n = "04" }: { items: FaqItem[]; n?: string }) {
                 className="flex w-full items-center gap-8 py-6 text-left"
                 aria-expanded={open === i}
               >
-                <span className="text-caption-s text-black/50">{String(i + 1).padStart(2, "0")}</span>
+                <span className="kicker text-black/50">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-h4-m leading-snug ">{f.q}</span>
                 <span className={`text-h4-m transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}>+</span>
               </button>
@@ -59,7 +59,7 @@ function RelatedLinks({ links }: { links: { href: string; label: string; note: s
             <li key={l.href} className="border-b border-black/15 sm:border-b-0 sm:border-r sm:last:border-r-0">
               <a href={l.href} className="group flex h-full flex-col justify-between gap-8 px-6 py-10 sm:px-8">
                 <div>
-                  <span className="text-caption-s text-black/50">{l.note}</span>
+                  <span className="kicker text-black/50">{l.note}</span>
                   <span className="mt-2 block text-h4-m leading-snug ">{l.label}</span>
                 </div>
                 <span className="text-h4-s transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
@@ -259,7 +259,7 @@ export function CommercialCaseworkPage() {
             { label: "Plant", value: "Lehigh Valley, PA · ~80k sq ft" },
           ].map((m) => (
             <div key={m.label}>
-              <dt className="text-caption-s text-black/50">{m.label}</dt>
+              <dt className="kicker text-black/50">{m.label}</dt>
               <dd className="mt-1 text-body2-m">{m.value}</dd>
             </div>
           ))}
@@ -336,8 +336,8 @@ export function CommercialCaseworkPage() {
               { t: "Install", b: "AMC Installers puts it in place and closes the punch list." },
             ].map((s, i) => (
               <li key={s.t} className="grid grid-cols-[80px_1fr] gap-6 border-b border-black/15 py-8 lg:grid-cols-[140px_200px_1fr]">
-                <span className="text-caption-s text-black/50">Step {i + 1}</span>
-                <span className="text-caption-s text-black/50 max-lg:hidden">{s.t}</span>
+                <span className="kicker text-black/50">Step {i + 1}</span>
+                <span className="kicker text-black/50 max-lg:hidden">{s.t}</span>
                 <div>
                   <h3 className="text-h4-s lg:hidden">{s.t}</h3>
                   <p className="text-body1-s leading-[1.6] max-lg:mt-2 max-lg:text-black/70">{s.b}</p>
@@ -411,7 +411,7 @@ export function ArchitecturalMillworkPage() {
             { label: "Quality", value: "AWI · QCP certified" },
           ].map((m) => (
             <div key={m.label}>
-              <dt className="text-caption-s text-black/50">{m.label}</dt>
+              <dt className="kicker text-black/50">{m.label}</dt>
               <dd className="mt-1 text-body2-m">{m.value}</dd>
             </div>
           ))}
