@@ -142,9 +142,9 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
     }
   }
 
-  if (id === "concept-05") {
+  if (id === "option-5") {
     return {
-      title: `Concept 05 | ${SITE_NAME}`,
+      title: "AMC · Option 5: Previous Home",
       description:
         "The previous American Millwork & Cabinetry homepage, kept on the beta site for comparison.",
     }

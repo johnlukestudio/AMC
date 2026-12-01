@@ -1,4 +1,4 @@
-/* Shared project data for the AMC homepage concepts.
+/* Shared project data for the AMC homepage options.
    Photos are the site portfolio files. Names, years, and scope follow the portfolio records. */
 window.AMC = (() => {
   const img = (id) => `/media/portfolio/${id}-1920.jpg`;

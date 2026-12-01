@@ -105,8 +105,8 @@ try {
       `Unexpected route list (${indexable.length}): ${indexable.join(", ")}`,
     )
   }
-  if (!paths.includes("/concepts/05")) {
-    throw new Error("Concept 05 was not added to the prerender list")
+  if (!paths.includes("/concepts/5")) {
+    throw new Error("Option 5 was not added to the prerender list")
   }
 
   for (const pathname of paths) {
@@ -182,7 +182,7 @@ exit;
     .map((pathname) => `  <url><loc>${absoluteUrl(pathname)}</loc></url>`)
     .join("\n")
   if (urls.includes("/concepts/")) {
-    throw new Error("Concept pages must stay out of the sitemap")
+    throw new Error("Option pages must stay out of the sitemap")
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
   fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap)
