@@ -1179,8 +1179,11 @@ function Footer() {
           ))}
         </nav>
 
-        <div className="mt-20 text-body2-s text-white/70">
-          © 2026 American Millwork &amp; Cabinetry. All rights reserved.
+        <div className="mt-20 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-body2-s text-white/70">
+          <span>© 2026 American Millwork &amp; Cabinetry. All rights reserved.</span>
+          <a href="https://johnluke.com/" className="no-underline transition-colors hover:text-white">
+            Site by John Luke Studio
+          </a>
         </div>
       </div>
     </footer>
