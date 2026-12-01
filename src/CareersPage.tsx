@@ -171,7 +171,7 @@ export function CareersPage() {
         <div className="w-full md:max-w-[560px] md:justify-self-end">
         <div className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
         <h3 className="text-body1-s font-medium text-dark-950">Application</h3>
-        <p className="mt-1 text-caption-s text-black/50">Fields marked * are required.</p>
+        <p className="mt-1 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">Fields marked * are required.</p>
         {sent ? (
           <p role="status" className="mt-8 rounded-lg border border-black/10 bg-white p-6 text-body2-s leading-[1.6] text-black/70">
             Thanks, your application is in. Our team will review it and get back to you shortly.
@@ -200,9 +200,9 @@ export function CareersPage() {
             </div>
             <div>
               <label htmlFor="apply-resume" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Resume<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
-              <label htmlFor="apply-resume" className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-black/20 bg-white px-4 py-8 text-center transition hover:border-black/40 focus-within:border-dark-950 focus-within:ring-4 focus-within:ring-green-100">
+              <label htmlFor="apply-resume" className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-black/20 bg-white px-4 py-8 text-center transition hover:border-black/40 focus-within:border-dark-950 focus-within:ring-4 focus-within:ring-green-100">
                 <span className="text-body2-s text-dark-950">{file ? file.name : "Choose a file"}</span>
-                <span className="text-caption-s text-black/50">{file ? "Click to replace" : "Click to browse"}</span>
+                <span className="text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">{file ? "Click to replace" : "Click to browse"}</span>
                 <input
                   id="apply-resume"
                   required
@@ -218,8 +218,8 @@ export function CareersPage() {
                   }}
                 />
               </label>
-              <p id="apply-resume-help" className="mt-2 text-caption-s text-black/50">Accepted file types: PDF, DOC, DOCX. Max file size: 50 MB.</p>
-              {fileError && <p role="alert" className="mt-2 text-caption-s text-gold-800">{fileError}</p>}
+              <p id="apply-resume-help" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">Accepted file types: PDF, DOC, DOCX. Max file size: 50 MB.</p>
+              {fileError && <p role="alert" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-gold-800">{fileError}</p>}
             </div>
             <div>
               <label htmlFor="apply-message" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
