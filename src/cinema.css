@@ -49,9 +49,17 @@
   transition: color 0.9s;
 }
 
+/* Same inset as the site header: 24px, 40px from 768px, and centered in the 1750px column. */
 .cinema .pad {
-  padding-left: clamp(20px, 3vw, 48px);
-  padding-right: clamp(20px, 3vw, 48px);
+  padding-left: max(24px, calc((100% - 1750px) / 2 + 24px));
+  padding-right: max(24px, calc((100% - 1750px) / 2 + 24px));
+}
+
+@media (min-width: 768px) {
+  .cinema .pad {
+    padding-left: max(40px, calc((100% - 1750px) / 2 + 40px));
+    padding-right: max(40px, calc((100% - 1750px) / 2 + 40px));
+  }
 }
 
 .cinema .btn {
@@ -198,7 +206,7 @@
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  margin: 8px 0 2px;
+  margin: 0 0 2px;
 }
 
 .cinema .now .pmeta {
@@ -252,7 +260,8 @@
 }
 
 .cinema .statement {
-  padding: 22vh 0 20vh;
+  padding-top: 22vh;
+  padding-bottom: 20vh;
 }
 
 .cinema .statement p {
@@ -297,6 +306,20 @@
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1;
+}
+
+.cinema .stat {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema .stat-sizer,
+.cinema .stat-num {
+  grid-area: 1 / 1;
+}
+
+.cinema .stat-sizer {
+  visibility: hidden;
 }
 
 .cinema .figs span {

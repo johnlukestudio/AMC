@@ -9,7 +9,9 @@ import {
   photoSrc,
   projectUrl,
   type CinemaImage,
+  type CinemaProject,
 } from "./cinema-data"
+import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
 const SLIDE_MS = 6500
@@ -17,6 +19,68 @@ const MOSAIC_INDEXES = [1, 5, 18, 9, 22, 13]
 
 function pad(n: number) {
   return String(n).padStart(2, "0")
+}
+
+/** City, ST from the project record. Nothing is inferred from the name. */
+function projectLocation(slug: string) {
+  const record = projectBySlug(slug)
+  return record?.details?.find((item) => item.label === "Location")?.value
+}
+
+function slideMeta(project: CinemaProject) {
+  const location = projectLocation(project.slug)
+  return location ? `${project.work} · ${location}` : project.work
+}
+
+function StatCount({ value, suffix }: { value: number; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [display, setDisplay] = useState(value)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let alive = true
+    let started = false
+    let frame = 0
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!alive || started || !entries.some((entry) => entry.isIntersecting)) return
+        started = true
+        observer.disconnect()
+        const start = performance.now()
+        const step = (now: number) => {
+          if (!alive) return
+          const t = Math.min(1, (now - start) / 1500)
+          const eased = 1 - Math.pow(1 - t, 3)
+          setDisplay(Math.round(eased * value))
+          if (t < 1) frame = requestAnimationFrame(step)
+        }
+        setDisplay(0)
+        frame = requestAnimationFrame(step)
+      },
+      { threshold: 0.5 },
+    )
+    observer.observe(node)
+    return () => {
+      alive = false
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [value])
+
+  const finalText = `${value}${suffix}`
+  return (
+    <span className="stat" ref={ref}>
+      <span className="stat-sizer" aria-hidden="true">
+        {finalText}
+      </span>
+      <span className="stat-num">
+        {display}
+        {suffix}
+      </span>
+    </span>
+  )
 }
 
 export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => void }) {
@@ -228,13 +292,10 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
             </p>
           </div>
           <div className="now">
-            <div className="lbl">Now showing</div>
             <a className="pname" href={projectUrl(hero.slug)}>
               {hero.name}
             </a>
-            <div className="pmeta">
-              {hero.work} · {hero.year}
-            </div>
+            <div className="pmeta">{slideMeta(hero)}</div>
             <div className="bars">
               {HERO_PICKS.map((project, index) => (
                 <button
@@ -268,15 +329,21 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         <div className="row">
           <div className="figs">
             <div>
-              <b>23+</b>
+              <b>
+                <StatCount value={23} suffix="+" />
+              </b>
               <span>Years in business</span>
             </div>
             <div>
-              <b>5</b>
+              <b>
+                <StatCount value={5} suffix="" />
+              </b>
               <span>States served</span>
             </div>
             <div>
-              <b>100%</b>
+              <b>
+                <StatCount value={100} suffix="%" />
+              </b>
               <span>Custom fabrication</span>
             </div>
           </div>
