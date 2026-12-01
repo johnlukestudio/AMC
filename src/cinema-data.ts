@@ -40,7 +40,7 @@ const PROJECTS_RAW: CinemaProject[] = [
     work: "Millwork",
     scope: "Architectural Millwork",
     year: "2022",
-    photos: ["mattison-library", "mattison-lounge"],
+    photos: ["mattison-lounge", "mattison-library"],
   },
   {
     slug: "lancaster-history",
@@ -231,7 +231,7 @@ export const CINEMA_SERVICES: CinemaService[] = [
   },
 ]
 
-export const HERO_PICKS = [0, 3, 2, 6, 4, 7].map((index) => CINEMA_PROJECTS[index])
+export const HERO_PICKS = [1, 3, 2, 6, 4, 7].map((index) => CINEMA_PROJECTS[index])
 export const FEATURED = [0, 2, 3, 6, 4, 8].map((index) => CINEMA_PROJECTS[index])
 
 export const STATEMENT =

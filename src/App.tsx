@@ -1120,7 +1120,7 @@ function Footer() {
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 text-body2-s sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               <div>
                 <div className="text-white/70">Message</div>
-                <a href="/contact/" className="mt-1 inline-flex items-center gap-2">
+                <a href="/contact/" className="mt-1 inline-flex items-center gap-2 text-caption-s uppercase tracking-wide">
                   Send a message
                   <img src={emailArrow} alt="" className="size-[18px] invert" />
                 </a>

@@ -1,10 +1,13 @@
+import { useRef } from "react"
 import { PortfolioImage } from "./PortfolioImage"
+import { ProjectCarousel } from "./ProjectCarousel"
 import {
+  PORTFOLIO_CARD_SIZES,
   PORTFOLIO_GALLERY_FULL_SIZES,
   PORTFOLIO_GALLERY_HALF_SIZES,
   PORTFOLIO_HERO_SIZES,
 } from "./photos"
-import { projectBySlug, PROJECTS, type ProjectImage } from "./projects"
+import { projectBySlug, projectSlides, PROJECTS, type ProjectImage } from "./projects"
 
 function GalleryPhoto({
   item,
@@ -81,11 +84,65 @@ function Gallery({ items }: { items: ProjectImage[] }) {
   )
 }
 
+function MoreProjects({ current }: { current: string }) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const others = PROJECTS.filter((item) => item.slug !== current)
+  function move(direction: number) {
+    const el = scroller.current
+    const card = el?.querySelector("a")
+    if (!el || !card) return
+    const gap = 16
+    el.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: "smooth" })
+  }
+  return (
+    <section className="pb-16 pt-10" aria-label="More projects">
+      <div className="mx-auto flex max-w-[1750px] items-end justify-between gap-6 px-6 md:px-10">
+        <p className="text-caption-m uppercase tracking-[0.08em] text-black/50">More projects</p>
+        <div className="flex items-center gap-3">
+          <a href="/portfolio/all/" className="text-caption-s uppercase tracking-wide text-black/60 hover:text-black">
+            All projects
+          </a>
+          <button type="button" className="hidden size-10 items-center justify-center rounded-full border border-black/20 md:inline-flex" aria-label="Previous projects" onClick={() => move(-1)}>
+            ←
+          </button>
+          <button type="button" className="hidden size-10 items-center justify-center rounded-full border border-black/20 md:inline-flex" aria-label="Next projects" onClick={() => move(1)}>
+            →
+          </button>
+        </div>
+      </div>
+      <div
+        ref={scroller}
+        className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] md:px-10 [&::-webkit-scrollbar]:hidden"
+      >
+        {others.map((item) => (
+          <a
+            key={item.slug}
+            href={`/portfolio/project/${item.slug}/`}
+            className="w-[83.333%] shrink-0 snap-start md:w-[calc((100%-2rem)/3)]"
+          >
+            <div className="aspect-[3/2] overflow-hidden">
+              <PortfolioImage
+                id={item.image}
+                alt={item.alt}
+                sizes={PORTFOLIO_CARD_SIZES}
+                pictureClassName="block size-full"
+                className="size-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="mt-3 text-body2-s">
+              <span className="capitalize">{item.name}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function ProjectPage({ slug }: { slug: string }) {
   const project = projectBySlug(slug)
   if (!project) return null
-  const index = PROJECTS.findIndex((item) => item.slug === project.slug)
-  const next = PROJECTS[(index + 1) % PROJECTS.length]
   const hasCopy = Boolean(
     project.summary || project.details?.length || project.gallery.length,
   )
@@ -93,16 +150,14 @@ export function ProjectPage({ slug }: { slug: string }) {
   return (
     <>
       <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden text-white">
-        <PortfolioImage
-          id={project.image}
-          alt={project.alt}
+        <ProjectCarousel
+          slides={projectSlides(project).map((item) => ({ id: item.src, alt: item.alt }))}
           sizes={PORTFOLIO_HERO_SIZES}
-          pictureClassName="absolute inset-0 block size-full"
-          className="size-full object-cover"
-          loading="eager"
-          fetchPriority="high"
+          label={project.name}
+          eager
+          veil
+          frameClassName="absolute inset-0"
         />
-        <div className="absolute inset-0 bg-black/35" />
         <div className="absolute inset-x-0 top-[58%] h-px bg-white/50" />
         <div className="relative mx-auto h-full max-w-[1750px]">
           <div className="absolute inset-y-0 left-[75.7%] hidden w-px bg-white/50 md:block" />
@@ -150,36 +205,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         </section>
       )}
 
-      <section className="pb-0">
-        <div className="mx-auto flex max-w-[1750px] items-end justify-between gap-6 px-6 pb-4 md:px-10">
-          <div>
-            <p className="mb-3 text-caption-m uppercase tracking-[0.08em] text-black/50">
-              More projects
-            </p>
-            <h2 className="text-h3-s md:text-h3-m xl:text-h3-l leading-[1.4] ">
-              {next.name}
-            </h2>
-          </div>
-          <a
-            href="/portfolio/all/"
-            className="pb-2 text-body2-s text-black/60 transition-colors hover:text-black"
-          >
-            All projects →
-          </a>
-        </div>
-        <a
-          href={`/portfolio/project/${next.slug}/`}
-          className="group block h-[60vh] max-h-[548px] min-h-[360px] w-full overflow-hidden"
-        >
-          <PortfolioImage
-            id={next.image}
-            alt={next.alt}
-            sizes={PORTFOLIO_HERO_SIZES}
-            pictureClassName="block size-full"
-            className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-        </a>
-      </section>
+      <MoreProjects current={project.slug} />
     </>
   )
 }

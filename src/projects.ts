@@ -178,6 +178,14 @@ export const PROJECTS: Project[] = PORTFOLIO_ORDER.map((slug) => {
   return project
 })
 
+export function projectSlides(project: Project): ProjectImage[] {
+  const slides: ProjectImage[] = [{ src: project.image, alt: project.alt }]
+  for (const item of project.gallery) {
+    if (!slides.some((slide) => slide.src === item.src)) slides.push(item)
+  }
+  return slides
+}
+
 export function projectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug)
 }

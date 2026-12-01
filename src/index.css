@@ -22,27 +22,28 @@
   --color-neutral-100: #dfdfdf;
 
   /* Type system — each role has L / M / S. Smallest size anywhere is 12px. */
-  --text-h1-l: 120px; --text-h1-l--line-height: 0.95; --text-h1-l--letter-spacing: -0.04em;
-  --text-h1-m: 88px;  --text-h1-m--line-height: 0.95; --text-h1-m--letter-spacing: -0.04em;
-  --text-h1-s: 52px;  --text-h1-s--line-height: 1;    --text-h1-s--letter-spacing: -0.035em;
-  --text-h2-l: 64px;  --text-h2-l--line-height: 1.05; --text-h2-l--letter-spacing: -0.03em;
-  --text-h2-m: 48px;  --text-h2-m--line-height: 1.05; --text-h2-m--letter-spacing: -0.03em;
-  --text-h2-s: 36px;  --text-h2-s--line-height: 1.1;  --text-h2-s--letter-spacing: -0.025em;
-  --text-h3-l: 40px;  --text-h3-l--line-height: 1.1;  --text-h3-l--letter-spacing: -0.02em;
-  --text-h3-m: 32px;  --text-h3-m--line-height: 1.15; --text-h3-m--letter-spacing: -0.02em;
-  --text-h3-s: 28px;  --text-h3-s--line-height: 1.2;  --text-h3-s--letter-spacing: -0.015em;
+  /* Option 1 at 1440: H1 144px, H2 92px, both weight 500. Fluid down to the homepage minimums. */
+  --text-h1-l: clamp(56px, 10vw, 176px); --text-h1-l--line-height: 0.9; --text-h1-l--letter-spacing: -0.045em; --text-h1-l--font-weight: 500;
+  --text-h1-m: clamp(56px, 10vw, 176px); --text-h1-m--line-height: 0.9; --text-h1-m--letter-spacing: -0.045em; --text-h1-m--font-weight: 500;
+  --text-h1-s: clamp(56px, 10vw, 176px); --text-h1-s--line-height: 0.9; --text-h1-s--letter-spacing: -0.045em; --text-h1-s--font-weight: 500;
+  --text-h2-l: clamp(44px, 6.4vw, 112px); --text-h2-l--line-height: 0.95; --text-h2-l--letter-spacing: -0.045em; --text-h2-l--font-weight: 500;
+  --text-h2-m: clamp(44px, 6.4vw, 112px); --text-h2-m--line-height: 0.95; --text-h2-m--letter-spacing: -0.045em; --text-h2-m--font-weight: 500;
+  --text-h2-s: clamp(44px, 6.4vw, 112px); --text-h2-s--line-height: 0.95; --text-h2-s--letter-spacing: -0.045em; --text-h2-s--font-weight: 500;
+  --text-h3-l: clamp(28px, 3vw, 48px); --text-h3-l--line-height: 1.1; --text-h3-l--letter-spacing: -0.03em; --text-h3-l--font-weight: 500;
+  --text-h3-m: clamp(28px, 3vw, 48px); --text-h3-m--line-height: 1.1; --text-h3-m--letter-spacing: -0.03em; --text-h3-m--font-weight: 500;
+  --text-h3-s: clamp(28px, 3vw, 48px); --text-h3-s--line-height: 1.1; --text-h3-s--letter-spacing: -0.03em; --text-h3-s--font-weight: 500;
   --text-h4-l: 24px;  --text-h4-l--line-height: 1.25;
   --text-h4-m: 20px;  --text-h4-m--line-height: 1.3;
   --text-h4-s: 18px;  --text-h4-s--line-height: 1.35;
-  --text-body1-l: 22px; --text-body1-l--line-height: 1.5;
-  --text-body1-m: 18px; --text-body1-m--line-height: 1.55;
+  --text-body1-l: 16px; --text-body1-l--line-height: 1.6;
+  --text-body1-m: 16px; --text-body1-m--line-height: 1.6;
   --text-body1-s: 16px; --text-body1-s--line-height: 1.6;
-  --text-body2-l: 16px; --text-body2-l--line-height: 1.6;
+  --text-body2-l: 15px; --text-body2-l--line-height: 1.6;
   --text-body2-m: 15px; --text-body2-m--line-height: 1.6;
-  --text-body2-s: 14px; --text-body2-s--line-height: 1.6;
-  --text-caption-l: 14px; --text-caption-l--line-height: 1.4;
+  --text-body2-s: 15px; --text-body2-s--line-height: 1.6;
+  --text-caption-l: 13px; --text-caption-l--line-height: 1.4;
   --text-caption-m: 13px; --text-caption-m--line-height: 1.4;
-  --text-caption-s: 12px; --text-caption-s--line-height: 1.4;
+  --text-caption-s: 12px; --text-caption-s--line-height: 1.4; --text-caption-s--letter-spacing: 0.16em; --text-caption-s--font-weight: 500;
 }
 
 html {
@@ -80,9 +81,48 @@ html.reveal-ready .page-reveal h2.is-in {
 
 body {
   font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
   background: var(--color-white);
   color: var(--color-black);
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-weight: 500;
+}
+
+/* One scale for React pages, matching Option 1 at 1440 (H1 144px, H2 92px). */
+main h1 {
+  font-size: clamp(56px, 10vw, 176px) !important;
+  font-weight: 500 !important;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+main h2 {
+  font-size: clamp(44px, 6.4vw, 112px) !important;
+  font-weight: 500 !important;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+main h3 {
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+main p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
 }
 
 /* Header over a dark full-bleed hero: white nav text until scroll/hover.

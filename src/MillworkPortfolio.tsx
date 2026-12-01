@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState, type MutableRefObject } from "react"
 import { PortfolioImage } from "./PortfolioImage"
+import { ProjectCarousel } from "./ProjectCarousel"
 import { PORTFOLIO_CARD_SIZES } from "./photos"
-import { projectsInCategory } from "./projects"
+import { projectSlides, projectsInCategory, type Project } from "./projects"
 import { getPathname, resolveRoute } from "./routes"
 
 const asset = "/media"
@@ -133,81 +134,71 @@ export function MillworkPortfolio() {
           className="mt-12 grid grid-cols-1 gap-x-10 gap-y-16 md:cursor-none md:grid-cols-12 md:gap-y-[8vw]"
         >
           {projects.map((p, i) => (
-            <a
-              key={p.slug}
-              href={`/portfolio/project/${p.slug}/`}
-              className="block self-start md:col-span-6"
-            >
-              <div
-                ref={(el) => {
-                  frames.current[i] = el
-                }}
-                className={`relative overflow-hidden ${p.ratio}`}
-              >
-                <PortfolioImage
-                  id={p.image}
-                  alt={p.alt}
-                  sizes={PORTFOLIO_CARD_SIZES}
-                  pictureClassName="absolute inset-0 block size-full"
-                  className="size-full object-cover"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : undefined}
-                />
-                <div
-                  ref={(el) => {
-                    cubes.current[i] = el
-                  }}
-                  className="pointer-events-none absolute left-0 top-0 hidden will-change-transform md:block"
-                  style={{
-                    width: CUBE_W,
-                    height: CUBE_H,
-                    transform: `translate3d(${OFF}px, ${OFF}px, 0)`,
-                  }}
-                >
-                  <PortfolioImage
-                    id={p.image}
-                    alt=""
-                    sizes={PORTFOLIO_CARD_SIZES}
-                    pictureClassName="absolute inset-0 block size-full"
-                    className="size-full object-cover"
-                  />
-                  <img
-                    src={corner}
-                    alt=""
-                    width={19.5}
-                    height={19.5}
-                    className="absolute -left-[5px] -top-[6px]"
-                  />
-                  <img
-                    src={corner}
-                    alt=""
-                    width={19.5}
-                    height={19.5}
-                    className="absolute -right-[5px] -top-[6px] rotate-90"
-                  />
-                  <img
-                    src={corner}
-                    alt=""
-                    width={19.5}
-                    height={19.5}
-                    className="absolute -bottom-[6px] -right-[5px] rotate-180"
-                  />
-                  <img
-                    src={corner}
-                    alt=""
-                    width={19.5}
-                    height={19.5}
-                    className="absolute -bottom-[6px] -left-[5px] -rotate-90"
-                  />
-                </div>
-              </div>
-              <div className="mt-3 text-body2-s">
-                <span className="capitalize">{p.name}</span>
-              </div>
-            </a>
+            <ProjectCard key={p.slug} project={p} index={i} frames={frames} cubes={cubes} />
           ))}
         </div>
       )}
     </section>
+  )
+}
+
+function ProjectCard({
+  project,
+  index,
+  frames,
+  cubes,
+}: {
+  project: Project
+  index: number
+  frames: MutableRefObject<(HTMLDivElement | null)[]>
+  cubes: MutableRefObject<(HTMLDivElement | null)[]>
+}) {
+  const slides = projectSlides(project)
+  const [slide, setSlide] = useState(0)
+  return (
+    <article className="block self-start md:col-span-6">
+      <div
+        ref={(el) => {
+          frames.current[index] = el
+        }}
+        className="relative"
+      >
+        <ProjectCarousel
+          slides={slides.map((item) => ({ id: item.src, alt: item.alt }))}
+          sizes={PORTFOLIO_CARD_SIZES}
+          label={project.name}
+          href={`/portfolio/project/${project.slug}/`}
+          eager={index === 0}
+          frameClassName={project.ratio}
+          onIndex={setSlide}
+        />
+        <div
+          ref={(el) => {
+            cubes.current[index] = el
+          }}
+          className="pointer-events-none absolute left-0 top-0 z-10 hidden will-change-transform md:block"
+          style={{
+            width: CUBE_W,
+            height: CUBE_H,
+            transform: `translate3d(${OFF}px, ${OFF}px, 0)`,
+          }}
+        >
+          <PortfolioImage
+            id={slides[Math.min(slide, slides.length - 1)].src}
+            alt=""
+            sizes={PORTFOLIO_CARD_SIZES}
+            pictureClassName="absolute inset-0 block size-full"
+            className="size-full object-cover"
+          />
+          <img src={corner} alt="" width={19.5} height={19.5} className="absolute -left-[5px] -top-[6px]" />
+          <img src={corner} alt="" width={19.5} height={19.5} className="absolute -right-[5px] -top-[6px] rotate-90" />
+          <img src={corner} alt="" width={19.5} height={19.5} className="absolute -right-[5px] -bottom-[6px] rotate-180" />
+          <img src={corner} alt="" width={19.5} height={19.5} className="absolute -bottom-[6px] -left-[5px] -rotate-90" />
+        </div>
+      </div>
+      <a href={`/portfolio/project/${project.slug}/`} className="mt-3 block text-body2-s">
+        <span className="capitalize">{project.name}</span>
+      </a>
+    </article>
   )
 }
