@@ -12,11 +12,12 @@ import {
   type CinemaProject,
 } from "./cinema-data"
 import { ClosingCta } from "./ClosingCta"
+import { AMC_FILM_ID } from "./YouTubeFacade"
 import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
 const SLIDE_MS = 6500
-const MOSAIC_INDEXES = [1, 5, 18, 9, 22, 13]
+const BRAND_TITLE = "Who We Are | American Millwork & Cabinetry, Custom Millwork Since 2002"
 
 function pad(n: number) {
   return String(n).padStart(2, "0")
@@ -94,7 +95,8 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   const [slide, setSlide] = useState(0)
   const [feature, setFeature] = useState(0)
   const [service, setService] = useState(0)
-  const [lightbox, setLightbox] = useState<number | null>(null)
+  const [filmOpen, setFilmOpen] = useState(false)
+  const closeFilm = useRef<HTMLButtonElement>(null)
   const [reduce, setReduce] = useState(false)
   const [tone, setTone] = useState<"dark" | "light">("dark")
   const featureRef = useRef(0)
@@ -229,28 +231,24 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   }, [reduce])
 
   useEffect(() => {
-    if (lightbox == null) return
+    if (!filmOpen) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightbox(null)
-      if (event.key === "ArrowLeft")
-        setLightbox((current) => (current == null ? current : (current - 1 + CINEMA_IMAGES.length) % CINEMA_IMAGES.length))
-      if (event.key === "ArrowRight")
-        setLightbox((current) => (current == null ? current : (current + 1) % CINEMA_IMAGES.length))
+      if (event.key === "Escape") setFilmOpen(false)
     }
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", onKey)
+    closeFilm.current?.focus()
     return () => {
       document.body.style.overflow = ""
       window.removeEventListener("keydown", onKey)
     }
-  }, [lightbox])
+  }, [filmOpen])
 
   const hero = HERO_PICKS[slide]
   const featured = FEATURED[feature]
   const half = Math.ceil(CINEMA_IMAGES.length / 2)
   const rowA = CINEMA_IMAGES.slice(0, half)
   const rowB = CINEMA_IMAGES.slice(half)
-  const mosaic = MOSAIC_INDEXES.map((index) => CINEMA_IMAGES[index]).filter(Boolean)
   const picRows: { src: string; projectName: string; featureIndex: number; url: string }[] = []
   FEATURED.forEach((project, featureIndex) => {
     project.photos.slice(0, 2).forEach((photo) => {
@@ -262,8 +260,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
       })
     })
   })
-  const openImage = lightbox == null ? null : CINEMA_IMAGES[lightbox]
-
   return (
     <div className="cinema" ref={rootRef} data-tone={tone}>
       <section className="hero" data-tone="dark" aria-roledescription="carousel" aria-label="Selected projects">
@@ -313,6 +309,18 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="brand" data-tone="dark" aria-label="Brand film">
+        {reduce ? (
+          <img src="/media/home/plant.jpg" alt="" />
+        ) : (
+          <video src="/media/home/plant.mp4" poster="/media/home/plant.jpg" autoPlay muted loop playsInline preload="metadata" />
+        )}
+        <button type="button" className="play" onClick={() => setFilmOpen(true)}>
+          <PlayIcon />
+          <span>Play</span>
+        </button>
       </section>
 
       <section className="statement pad" data-tone="dark">
@@ -480,39 +488,13 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
                   Every detail.
                 </h2>
                 <p>Lehigh Valley, PA · Annapolis, MD · Installed across the Northeast</p>
+                <button type="button" className="film-cta" onClick={() => setFilmOpen(true)}>
+                  <PlayIcon />
+                  Watch the brand film
+                </button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="pad" data-tone="dark">
-        <div className="mosaic-h">
-          <h2 className="rv">Up close.</h2>
-          <a className="btn" href="/portfolio/all/">
-            All projects →
-          </a>
-        </div>
-        <div className="mosaic">
-          {mosaic.map((image) => {
-            const index = CINEMA_IMAGES.indexOf(image)
-            return (
-              <a
-                key={image.src + index}
-                href={projectUrl(image.project.slug)}
-                onClick={(event) => {
-                  event.preventDefault()
-                  setLightbox(index)
-                }}
-              >
-                <img loading="lazy" src={image.src} alt={image.project.name} />
-                <div className="cap">
-                  <span>{image.project.name}</span>
-                  <em>{image.project.work}</em>
-                </div>
-              </a>
-            )
-          })}
         </div>
       </section>
 
@@ -520,40 +502,30 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         <ClosingCta dark />
       </section>
 
-      {openImage ? (
-        <div className="lb on" role="dialog" aria-modal="true" aria-label="Photo viewer">
-          <img src={openImage.src} alt={openImage.project.name} />
-          <div className="meta">
-            <b>{openImage.project.name}</b>
-            <span>
-              {openImage.project.work} · {(lightbox ?? 0) + 1} / {CINEMA_IMAGES.length}
-            </span>
-          </div>
-          <button className="x" type="button" aria-label="Close" onClick={() => setLightbox(null)}>
+      {filmOpen ? (
+        <div className="film-box" role="dialog" aria-modal="true" aria-label={BRAND_TITLE} onClick={() => setFilmOpen(false)}>
+          <button ref={closeFilm} className="x" type="button" aria-label="Close" onClick={() => setFilmOpen(false)}>
             ✕
           </button>
-          <button
-            className="p"
-            type="button"
-            aria-label="Previous"
-            onClick={() => setLightbox((current) => (current == null ? 0 : (current - 1 + CINEMA_IMAGES.length) % CINEMA_IMAGES.length))}
-          >
-            ←
-          </button>
-          <button
-            className="n"
-            type="button"
-            aria-label="Next"
-            onClick={() => setLightbox((current) => (current == null ? 0 : (current + 1) % CINEMA_IMAGES.length))}
-          >
-            →
-          </button>
-          <a className="btn go" href={projectUrl(openImage.project.slug)}>
-            Open project →
-          </a>
+          <div className="frame" onClick={(event) => event.stopPropagation()}>
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${AMC_FILM_ID}?autoplay=1&rel=0&modestbranding=1`}
+              title={BRAND_TITLE}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          </div>
         </div>
       ) : null}
     </div>
+  )
+}
+
+function PlayIcon() {
+  return (
+    <svg width="14" height="16" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true">
+      <path d="M22 13 0 26V0z" />
+    </svg>
   )
 }
 

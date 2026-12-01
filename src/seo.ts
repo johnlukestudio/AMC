@@ -253,12 +253,12 @@ const RECRUITING_VIDEO_JSON_LD = {
   name: "Careers at American Millwork & Cabinetry | Now Hiring in Lehigh Valley, PA",
   description: "Careers at American Millwork & Cabinetry. Now hiring in the Lehigh Valley, PA.",
   thumbnailUrl: "https://i.ytimg.com/vi/isCjg7Zgrjs/maxresdefault.jpg",
-  embedUrl: "https://www.youtube.com/embed/isCjg7Zgrjs",
+  embedUrl: "https://www.youtube-nocookie.com/embed/isCjg7Zgrjs",
   contentUrl: "https://www.youtube.com/watch?v=isCjg7Zgrjs",
   uploadDate: "2026-11-10",
 }
 
-const VIDEO_ROUTES = new Set<RouteId>(["about", "careers"])
+const VIDEO_ROUTES = new Set<RouteId>(["about"])
 const RECRUITING_VIDEO_JSON_ID = "amc-recruiting-video-jsonld"
 
 function breadcrumbJsonLd(pathname: string) {

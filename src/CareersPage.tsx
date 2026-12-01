@@ -57,7 +57,7 @@ export function CareersPage() {
         <button
           type="button"
           aria-label="Watch the crew film"
-          onClick={() => playFilmAt("crew-film")}
+          onClick={() => playFilmAt("recruiting-film")}
           className="group relative block aspect-[16/9] w-full overflow-hidden bg-black text-left md:aspect-[21/9]"
         >
           <LoopVideo
@@ -73,7 +73,7 @@ export function CareersPage() {
           </span>
           <span className="absolute left-6 top-6 text-body2-s text-white md:left-8 md:top-8">careers</span>
           <span className="absolute right-6 top-6 text-caption-s uppercase tracking-[0.16em] text-white/70 md:right-8 md:top-8">
-            Video · 2:09
+            Video
           </span>
           <h1 className="absolute bottom-6 left-6 max-w-[900px] text-h3-s sm:text-h2-m md:text-h1-m xl:text-h1-l leading-[1.05] tracking-[-0.02em] text-white md:bottom-10 md:left-8 ">
             We're Hiring
@@ -113,18 +113,6 @@ export function CareersPage() {
             </a>
           </div>
         </div>
-      </section>
-
-      {/* Employee film */}
-      <section id="crew-film" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 pt-20 md:px-10 md:pt-28">
-        <div className="mb-14 grid gap-10 md:grid-cols-2 md:items-end">
-          <Eyebrow>the film</Eyebrow>
-          <div className="md:justify-self-end md:text-right">
-            <h2 className="max-w-[560px] text-h3-s md:text-h3-m xl:text-h3-l leading-[1.15] text-dark-950">Hear it from the crew.</h2>
-            <p className="mt-4 text-body1-s leading-[1.6] text-black/60">Real people, real growth, straight from the shop floor.</p>
-          </div>
-        </div>
-        <YouTubeFacade sectionId="crew-film" />
       </section>
 
       {/* Culture */}
