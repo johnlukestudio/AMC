@@ -1307,7 +1307,7 @@ function NotFoundPage() {
   )
 }
 
-function Concept05Home() {
+function PreviousHome() {
   return (
     <>
       <Hero />
@@ -1410,8 +1410,8 @@ export default function App() {
           <ProjectPage key={route.pathname} slug={route.slug} />
         ) : route.id === "portfolio" ? (
           <MillworkPortfolio key={route.pathname} />
-        ) : route.id === "concept-05" ? (
-          <Concept05Home />
+        ) : route.id === "option-5" ? (
+          <PreviousHome />
         ) : (
           <CinemaHome onTone={setHomeTone} />
         )}

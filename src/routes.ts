@@ -19,6 +19,11 @@ export const ALIASES: Record<string, string> = {
   "/portfolio/project": "/portfolio/all",
   "/insights": "/insights/casework-vs-millwork",
   "/news/pa-construction-may-resume": "/news",
+  "/concepts/01": "/concepts/2",
+  "/concepts/02": "/concepts/3",
+  "/concepts/04": "/concepts/4",
+  "/concepts/05": "/concepts/5",
+  "/concepts/1": "/",
 }
 
 const SERVICE_SLUGS = new Set(["acoustical", "surfaces"])
@@ -66,19 +71,19 @@ export function listIndexablePaths(): string[] {
   return [...STATIC_PATHS, ...newsPaths()]
 }
 
-export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "concept-05" | "not-found"
+export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "option-5" | "not-found"
 
 /** Comparison pages. Prerendered, noindex, and kept out of the sitemap. */
-export const UNINDEXED_PATHS = ["/concepts/05"] as const
+export const UNINDEXED_PATHS = ["/concepts/5"] as const
 
 export function listPrerenderPaths(): string[] {
   return [...listIndexablePaths(), ...UNINDEXED_PATHS]
 }
 
-/** Static concept studies. Full page loads, so the SPA does not swallow them. */
+/** Static option studies. Full page loads, so the SPA does not swallow them. */
 export function isStaticConceptPath(pathname: string): boolean {
   const path = normalizePath(pathname)
-  return path === "/concepts" || path === "/concepts/01" || path === "/concepts/02" || path === "/concepts/04"
+  return path === "/concepts" || path === "/concepts/2" || path === "/concepts/3" || path === "/concepts/4"
 }
 
 export type ResolvedRoute = {
@@ -123,7 +128,7 @@ export function resolveRoute(input: string): ResolvedRoute {
   const pathname = normalizePath(ALIASES[normalized] ?? normalized)
 
   if (pathname === "/") return { id: "home", pathname, slug: "" }
-  if (pathname === "/concepts/05") return { id: "concept-05", pathname, slug: "05" }
+  if (pathname === "/concepts/5") return { id: "option-5", pathname, slug: "5" }
   if (pathname === "/about") return { id: "about", pathname, slug: "" }
   if (pathname === "/careers") return { id: "careers", pathname, slug: "" }
   if (pathname === "/contact") return { id: "contact", pathname, slug: "" }

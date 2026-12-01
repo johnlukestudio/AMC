@@ -71,10 +71,10 @@ function skipAsset(pathname: string) {
   )
 }
 
-/** Gallery and studies 01, 02, and 04 are static files. Concept 05 is the SPA. */
+/** Gallery and options 2, 3, and 4 are static files. Option 5 is the SPA. */
 function serveConceptHtml(pathname: string, res: ServerResponse): boolean {
-  if (pathname === '/concepts/05') return false
-  if (pathname !== '/concepts' && pathname !== '/concepts/01' && pathname !== '/concepts/02' && pathname !== '/concepts/04') {
+  if (pathname === '/concepts/5') return false
+  if (pathname !== '/concepts' && pathname !== '/concepts/2' && pathname !== '/concepts/3' && pathname !== '/concepts/4') {
     return false
   }
   const rel = pathname === '/concepts' ? 'concepts/index.html' : `${pathname.slice(1)}/index.html`

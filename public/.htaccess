@@ -53,6 +53,11 @@
   RewriteRule ^services/millwork/?$ /services/architectural-millwork/ [R=301,L,QSA]
   RewriteRule ^installers/?$ /divisions/amc-installers/ [R=301,L,QSA]
   RewriteRule ^divisions/american-installers/?$ /divisions/amc-installers/ [R=301,L,QSA]
+  RewriteRule ^concepts/01/?$ /concepts/2/ [R=301,L,QSA]
+  RewriteRule ^concepts/02/?$ /concepts/3/ [R=301,L,QSA]
+  RewriteRule ^concepts/04/?$ /concepts/4/ [R=301,L,QSA]
+  RewriteRule ^concepts/05/?$ /concepts/5/ [R=301,L,QSA]
+  RewriteRule ^concepts/1/?$ / [R=301,L,QSA]
   # /about (no slash) is a directory. Leave /about/ alone.
   # Unknown /missing/ still drops the slash before the 404 below.
   RewriteCond %{REQUEST_FILENAME} !-d
