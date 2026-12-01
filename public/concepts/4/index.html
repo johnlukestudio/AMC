@@ -135,7 +135,7 @@ document.getElementById('tick').innerHTML=(projects.map(p=>`<span>${p.name}</spa
 
 // pinned horizontal reel
 const reel=document.getElementById('reel'), lane=document.getElementById('lane');
-lane.innerHTML=projects.slice(0,10).map(p=>`<a class="card" href="${p.url}"><span class="n mono">${p.n}</span><div class="ph"><img loading="lazy" src="${p.cover}" alt="${p.name}"></div><div class="info"><b>${p.name}</b><span class="mono" style="color:var(--mute)">${p.sector} · ${p.year}</span></div></a>`).join('');
+lane.innerHTML=projects.slice(0,10).map(p=>`<a class="card" href="${p.url}"><span class="n mono">${p.n}</span><div class="ph"><img loading="lazy" src="${p.cover}" alt="${p.name}"></div><div class="info"><b>${p.name}</b><span class="mono" style="color:var(--mute)">${p.sector}</span></div></a>`).join('');
 document.getElementById('rt').textContent=String(10).padStart(2,'0');
 function size(){reel.style.height=(lane.scrollWidth-innerWidth+innerHeight+56)+'px'}
 function reelScroll(){const r=reel.getBoundingClientRect();const max=lane.scrollWidth-innerWidth+56;const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));

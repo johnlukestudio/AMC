@@ -192,7 +192,7 @@ bars.innerHTML=heroPicks.map((_,i)=>`<button aria-label="Slide ${i+1}"><i></i></
 let si=-1,timer;
 function go(i){si=(i+heroPicks.length)%heroPicks.length;[...sl.children].forEach((s,k)=>s.classList.toggle('on',k===si));
   [...bars.children].forEach((b,k)=>{b.classList.remove('on','done');void b.offsetWidth;if(k<si)b.classList.add('done');if(k===si)b.classList.add('on')});
-  const p=heroPicks[si];const a=document.getElementById('pname');a.textContent=p.name;a.href=p.url;document.getElementById('pmeta').textContent=`${p.sector} · ${p.year}`;
+  const p=heroPicks[si];const a=document.getElementById('pname');a.textContent=p.name;a.href=p.url;document.getElementById('pmeta').textContent=p.sector;
   clearTimeout(timer);timer=setTimeout(()=>go(si+1),6500);}
 bars.onclick=e=>{const b=e.target.closest('button');if(b)go([...bars.children].indexOf(b))};
 go(0);
@@ -210,7 +210,7 @@ const bento=document.getElementById('bento');
 bento.innerHTML=bentoImgs.map((x,i)=>`<a href="${x.project.url}" data-i="${allImages.indexOf(x)}"><img loading="lazy" src="${x.src}" alt="${x.project.name}"><div class="cap"><span>${x.project.name}</span><em>${x.project.sector}</em></div></a>`).join('');
 const lb=document.getElementById('lb');let li=0;
 function show(i){li=(i+allImages.length)%allImages.length;const x=allImages[li];const im=document.getElementById('lbimg');im.src=x.src;im.style.animation='none';void im.offsetWidth;im.style.animation='';
-  document.getElementById('lbname').textContent=x.project.name;document.getElementById('lbsec').textContent=`${x.project.sector} · ${x.project.year} · ${li+1} / ${allImages.length}`;document.getElementById('lbopen').href=x.project.url;lb.classList.add('on');}
+  document.getElementById('lbname').textContent=x.project.name;document.getElementById('lbsec').textContent=`${x.project.sector} · ${li+1} / ${allImages.length}`;document.getElementById('lbopen').href=x.project.url;lb.classList.add('on');}
 bento.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.dataset.i)};
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=()=>show(li-1);lb.querySelector('.nx').onclick=()=>show(li+1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});

@@ -394,8 +394,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
               <dd>{featured.work}</dd>
               <dt>Scope</dt>
               <dd>{featured.scope}</dd>
-              <dt>Year</dt>
-              <dd>{featured.year}</dd>
             </dl>
             <a className="btn" href={projectUrl(featured.slug)}>
               View project →
@@ -542,7 +540,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
           <div className="meta">
             <b>{openImage.project.name}</b>
             <span>
-              {openImage.project.work} · {openImage.project.year} · {(lightbox ?? 0) + 1} / {CINEMA_IMAGES.length}
+              {openImage.project.work} · {(lightbox ?? 0) + 1} / {CINEMA_IMAGES.length}
             </span>
           </div>
           <button className="x" type="button" aria-label="Close" onClick={() => setLightbox(null)}>

@@ -48,7 +48,7 @@ header .cta{justify-self:end;font-size:13px;border:1px solid currentColor;border
 .filters button.on,.toggle button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters button:hover{color:var(--ink)}
 .toggle{display:flex;gap:4px}
-.list .row{display:grid;grid-template-columns:60px 2.4fr 1.2fr 1.6fr 70px 90px;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .45s cubic-bezier(.2,.7,.1,1),color .3s}
+.list .row{display:grid;grid-template-columns:60px 2.4fr 1.2fr 1.6fr 90px;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .45s cubic-bezier(.2,.7,.1,1),color .3s}
 .list .row .n{color:var(--mute);font-size:12px}
 .list .row .name{font-size:clamp(20px,1.9vw,30px);letter-spacing:-.02em}
 .list .row .meta{color:#5b574e;font-size:14px}
@@ -100,7 +100,7 @@ footer a.mail{display:inline-block;margin-top:30px;font-size:18px;border-bottom:
  header nav{display:none}header{grid-template-columns:1fr 1fr}
  .hero h1,.hero .side{grid-column:1/-1;justify-self:start}
  .strip{grid-template-columns:1fr 1fr;height:auto}.strip figure{aspect-ratio:4/5}.strip figure:nth-child(n+5){display:none}
- .list .row{grid-template-columns:34px 1fr 60px}.list .row .meta,.list .row .view{display:none}.list .row .yr{justify-self:end}
+ .list .row{grid-template-columns:34px 1fr}.list .row .meta,.list .row .view{display:none}
  .grid{grid-template-columns:1fr 1fr}.statement p{grid-column:1/-1}.figs{grid-template-columns:1fr 1fr}.peek{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
@@ -170,8 +170,8 @@ let tick=0; setInterval(()=>{const f=strip.children[tick%strip.children.length];
 
 // list + grid
 const list=document.getElementById('list'), grid=document.getElementById('grid');
-list.innerHTML = projects.map(p=>`<a class="row" href="${p.url}" data-s="${p.sector}" data-i="${projects.indexOf(p)}"><span class="n">${p.n}</span><span class="name">${p.name}</span><span class="meta">${p.sector}</span><span class="meta">${p.scope}</span><span class="meta yr">${p.year}</span><span class="view">View</span></a>`).join('');
-grid.innerHTML = projects.map(p=>`<a class="card" href="${p.url}" data-s="${p.sector}"><div class="ph"><img loading="lazy" src="${p.cover}" alt="${p.name}"></div><div class="cap">${p.name}<span>${p.year}</span></div></a>`).join('');
+list.innerHTML = projects.map(p=>`<a class="row" href="${p.url}" data-s="${p.sector}" data-i="${projects.indexOf(p)}"><span class="n">${p.n}</span><span class="name">${p.name}</span><span class="meta">${p.sector}</span><span class="meta">${p.scope}</span><span class="view">View</span></a>`).join('');
+grid.innerHTML = projects.map(p=>`<a class="card" href="${p.url}" data-s="${p.sector}"><div class="ph"><img loading="lazy" src="${p.cover}" alt="${p.name}"></div><div class="cap">${p.name}</div></a>`).join('');
 document.getElementById('count').textContent = `(${projects.length})`;
 
 // filters
