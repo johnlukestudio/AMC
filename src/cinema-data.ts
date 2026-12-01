@@ -231,7 +231,7 @@ export const CINEMA_SERVICES: CinemaService[] = [
   },
 ]
 
-export const HERO_PICKS = [1, 3, 2, 6, 4, 7].map((index) => CINEMA_PROJECTS[index])
+export const HERO_PICKS = [1, 3, 2, 6, 4, 8].map((index) => CINEMA_PROJECTS[index])
 export const FEATURED = [0, 2, 3, 6, 4, 8].map((index) => CINEMA_PROJECTS[index])
 
 export const STATEMENT =
