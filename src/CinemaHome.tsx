@@ -284,9 +284,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
                 <span>Millwork</span>
               </span>
             </h1>
-            <p className="sub">
-              Custom architectural millwork, casework, acoustical products and countertops, built in our Lehigh Valley shop since 2002.
-            </p>
           </div>
           <div className="now">
             <a className="pname" href={projectUrl(hero.slug)}>
