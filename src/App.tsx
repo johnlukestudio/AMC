@@ -1119,9 +1119,9 @@ function Footer() {
             <h2 className="text-h4-m font-bold xl:text-h4-l">Get in touch</h2>
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 text-body2-s sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
               <div>
-                <div className="text-white/70">Email</div>
-                <a href="mailto:info@amcmillwork.com" className="mt-1 inline-flex items-center gap-2">
-                  info@amcmillwork.com
+                <div className="text-white/70">Message</div>
+                <a href="/contact/" className="mt-1 inline-flex items-center gap-2">
+                  Send a message
                   <img src={emailArrow} alt="" className="size-[18px] invert" />
                 </a>
               </div>

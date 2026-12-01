@@ -150,7 +150,7 @@ export const DIVISION_PAGES: Division[] = [
       { eyebrow: "Our mission", title: "Integrity from beginning to end.", body: ["We strive to serve our clients with integrity from the beginning to the end of a project, offering industry-leading expertise and creativity to achieve your goals.", "The team at American Surfaces has decades of experience in local and international projects, and we enjoy one another’s camaraderie as we work together to serve you."] },
     ],
     quote: { text: "I love to transform interiors for clients and give them the “wow” experience to show off their property to others. Solid surfaces can achieve that!", name: "Arton Metolli", role: "Founder, American Surfaces" },
-    contact: ["846-5 Broad St, Emmaus, PA 18049", "484-597-2430", "design@american-surfaces.com"],
+    contact: ["846-5 Broad St, Emmaus, PA 18049", "484-597-2430"],
     site: { label: "Visit american-surfaces.com", href: "https://american-surfaces.com/" },
   },
 ]

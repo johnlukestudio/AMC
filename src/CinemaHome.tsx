@@ -530,8 +530,8 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
           <a className="btn gold" href="/contact/">
             Contact us →
           </a>
-          <a className="btn" href="mailto:info@amcmillwork.com">
-            info@amcmillwork.com
+          <a className="btn" href="/contact/">
+            Send a message
           </a>
         </div>
       </section>

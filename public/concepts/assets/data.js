@@ -56,5 +56,5 @@ window.AMC = (() => {
     ["News", "/news/"],
   ];
 
-  return { img, projects, allImages, sectors, services, nav, contact: "/contact/", email: "info@amcmillwork.com" };
+  return { img, projects, allImages, sectors, services, nav, contact: "/contact/" };
 })();
