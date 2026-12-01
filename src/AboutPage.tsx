@@ -653,14 +653,22 @@ export function AboutPage() {
               text="“Service our clients with consistent quality, on-time deliveries and competitive prices in a one-source solution.”"
             />
           </div>
-          <div className="mt-20 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((p, i) => (
-              <Stagger key={p.title} delay={i * 120} className="border-l border-white/25 pl-5">
-                <span className="kicker text-white/50">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-h4-m leading-[1.25] xl:text-h4-l">{p.title}</h3>
-                <p className="mt-4 text-pretty text-body2-s leading-[1.6] text-white/65">{p.body}</p>
-              </Stagger>
-            ))}
+          <div className="mt-20 border border-white/20">
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              {PILLARS.map((p, i) => (
+                <Stagger
+                  key={p.title}
+                  delay={i * 120}
+                  className={`flex flex-col justify-end p-7 transition-colors duration-300 hover:bg-white/[0.045] md:aspect-[2/1] md:p-9 ${
+                    i < 3 ? "border-b border-white/20" : ""
+                  } ${i === 2 ? "md:border-b-0" : ""} ${i % 2 === 0 ? "md:border-r md:border-white/20" : ""}`}
+                >
+                  <span className="kicker mb-auto text-white/50">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-8 max-w-[16ch] font-medium leading-[1.05] tracking-[-0.03em] text-[clamp(28px,3vw,48px)]">{p.title}</h3>
+                  <p className="mt-3 max-w-[46ch] text-pretty text-[15px] font-normal leading-[1.55] tracking-normal text-white/60">{p.body}</p>
+                </Stagger>
+              ))}
+            </div>
           </div>
         </div>
       </section>
