@@ -1,6 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useEffect, useRef, useState } from "react"
-import { Eyebrow, OutlineButton } from "./App"
+import { Eyebrow } from "./App"
+import { ClosingCta } from "./ClosingCta"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { acousticalPhoto, CARD_SIZES_3, HERO_SIZES, serviceHero } from "./photos"
@@ -525,25 +526,6 @@ function Faq({ n = "04", items = FAQ }: { n?: string; items?: { q: string; a: st
   )
 }
 
-function Cta() {
-  return (
-    <section className="mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32">
-      <div className="border-t border-black/15 pt-16 md:pt-20">
-        <h2 className="text-h1-s md:text-h1-m xl:text-h1-l uppercase leading-[0.95] tracking-[-0.04em] ">
-          <span className="block">Let's build</span>
-          <span className="block md:pl-[18%]">something</span>
-          <span className="flex flex-wrap items-end justify-between gap-6">
-            lasting.
-            <a href="/contact/" tabIndex={-1} className="mb-3">
-              <OutlineButton>Get a quote</OutlineButton>
-            </a>
-          </span>
-        </h2>
-      </div>
-    </section>
-  )
-}
-
 /* ---------- Overview: #/services ---------- */
 export function ServicesOverview() {
   const ref = useRowReveal(SERVICE_DATA.length)
@@ -668,7 +650,7 @@ export function ServicesOverview() {
       </section>
 
       <Faq />
-      <Cta />
+      <ClosingCta />
     </>
   )
 }
@@ -814,7 +796,7 @@ export function ServiceDetail() {
         </a>
       </section>
 
-      <Cta />
+      <ClosingCta />
     </>
   )
 }

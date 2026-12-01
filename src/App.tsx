@@ -1230,7 +1230,7 @@ function ContactPage() {
               <label htmlFor="contact-message" className="mb-2 block text-caption-s font-medium uppercase tracking-[0.08em] text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <textarea id="contact-message" required name="message" placeholder="Tell us about your project" rows={5} className={`${field} resize-y`} />
             </div>
-              <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-body2-s font-medium capitalize text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
+              <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
                 Send message
               </button>
             </form>
@@ -1368,10 +1368,37 @@ function useRoute() {
   return route
 }
 
+function useHeadingReveal(enabled: boolean, key: string) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const root = ref.current
+    if (!enabled || !root) return
+    const headings = [...root.querySelectorAll<HTMLElement>("h1, h2")]
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      headings.forEach((heading) => heading.classList.add("is-in"))
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          entry.target.classList.add("is-in")
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.15 },
+    )
+    headings.forEach((heading) => observer.observe(heading))
+    return () => observer.disconnect()
+  }, [enabled, key])
+  return ref
+}
+
 export default function App() {
   const route = useRoute()
   const [homeTone, setHomeTone] = useState<"dark" | "light">("dark")
   const home = route.id === "home"
+  const pageRef = useHeadingReveal(!home, route.pathname)
   useEffect(() => {
     applySeo(route.pathname)
   }, [route.pathname])
@@ -1384,7 +1411,7 @@ export default function App() {
         overDark={route.id === "project" || route.id === "division"}
         tone={home ? homeTone : undefined}
       />
-      <main>
+      <main className={home ? undefined : "page-reveal"} ref={pageRef}>
         {route.id === "not-found" ? (
           <NotFoundPage />
         ) : route.id === "insight" ? (

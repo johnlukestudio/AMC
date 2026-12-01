@@ -1,6 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
-import { Eyebrow, OutlineButton } from "./App"
+import { Eyebrow } from "./App"
+import { ClosingCta } from "./ClosingCta"
 import { PortfolioImage } from "./PortfolioImage"
 import { CARD_SIZES } from "./photos"
 
@@ -45,22 +46,7 @@ function PageFaq({ items, n = "04" }: { items: FaqItem[]; n?: string }) {
 }
 
 function PageCta({ line1 = "Ready to talk", line2 = "about your", line3 = "project?" }: { line1?: string; line2?: string; line3?: string }) {
-  return (
-    <section className="mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32">
-      <div className="border-t border-black/15 pt-16 md:pt-20">
-        <h2 className="text-h1-s md:text-h1-m xl:text-h1-l uppercase leading-[0.95] tracking-[-0.04em] ">
-          <span className="block">{line1}</span>
-          <span className="block md:pl-[18%]">{line2}</span>
-          <span className="flex flex-wrap items-end justify-between gap-6">
-            {line3}
-            <a href="/contact/" tabIndex={-1} className="mb-3">
-              <OutlineButton>Contact us</OutlineButton>
-            </a>
-          </span>
-        </h2>
-      </div>
-    </section>
-  )
+  return <ClosingCta line1={line1} line2={line2} line3={line3} label="Contact us" />
 }
 
 function RelatedLinks({ links }: { links: { href: string; label: string; note: string }[] }) {
@@ -538,7 +524,7 @@ export function ArchitecturalMillworkPage() {
           { href: "/contact/", label: "Visit the shop", note: "840 Broad St, Emmaus" },
         ]}
       />
-      <PageCta line1="Let's build" line2="something" line3="lasting." />
+      <ClosingCta />
     </>
   )
 }
