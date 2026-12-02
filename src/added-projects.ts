@@ -8,7 +8,7 @@ function gallery(prefix: string, count: number, alt: string) {
   }))
 }
 
-/** Projects added from the live amcmillwork.com portfolio. Galleries are the photos on each live project page. Those pages have no written descriptions. */
+/** Projects added from the live amcmillwork.com portfolio. Galleries are the photos on each live project page. */
 export const ADDED_PROJECTS: Project[] = [
   {
     slug: "st-lukes-quakertown",
@@ -17,6 +17,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["casework"],
     image: "st-lukes-quakertown-01",
     alt: "St. Lukes Quakertown",
+    summary: "AMC provided healthcare casework for St. Lukes in Quakertown.",
     gallery: [
       { src: "st-lukes-quakertown-02", alt: "St. Lukes Quakertown" },
       { src: "st-lukes-quakertown-03", alt: "St. Lukes Quakertown" },
@@ -39,6 +40,8 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "lvhn-childrens-hospital-01",
     alt: "LVHN Children's Hospital",
+    summary:
+      "AMC provided architectural millwork for LVHN Children's Hospital.",
     gallery: [
       { src: "lvhn-childrens-hospital-02", alt: "LVHN Children's Hospital" },
       { src: "lvhn-childrens-hospital-03", alt: "LVHN Children's Hospital" },
@@ -64,6 +67,8 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "mount-airy-casino-01",
     alt: "Mount Airy Casino",
+    summary:
+      "AMC provided architectural millwork and acoustical panels for Mount Airy Casino, including the bar, guest rooms, poker room, sports book, teller counter, and feature walls shown in the project gallery.",
     gallery: [
       {
         src: "mount-airy-casino-02",
@@ -127,6 +132,8 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "altitude-marketing-01",
     alt: "Altitude Marketing",
+    summary:
+      "AMC produced commercial architectural millwork for Altitude Marketing, including the cafe, award cabinet, and beverage station shown in the project gallery.",
     gallery: [
       {
         src: "altitude-marketing-02",
@@ -159,6 +166,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "torre-restaurant-01",
     alt: "Torre Restaurant",
+    summary: "AMC provided architectural millwork for Torre Restaurant.",
     gallery: [
       { src: "torre-restaurant-02", alt: "Torre Restaurant" },
       { src: "torre-restaurant-03", alt: "Torre Restaurant" },
@@ -203,6 +211,8 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "bay-head-yacht-club-01",
     alt: "Bay Head Yacht Club",
+    summary:
+      "AMC fabricated and installed the architectural millwork in the public spaces of the renovated Bay Head Yacht Club clubhouse in New Jersey, including the Commodore and Barnegat Room bars, ceilings, wainscot, trim, and glass trophy cases. The project was later featured in Design Solutions magazine.",
     gallery: [
       { src: "bay-head-yacht-club-02", alt: "Bay Head Yacht Club" },
       { src: "bay-head-yacht-club-03", alt: "Bay Head Yacht Club" },
@@ -231,6 +241,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "the-hearth-at-drexel-01",
     alt: "The Hearth at Drexel",
+    summary: "AMC provided millwork for The Hearth at Drexel.",
     gallery: [
       { src: "the-hearth-at-drexel-02", alt: "The Hearth at Drexel" },
       { src: "the-hearth-at-drexel-03", alt: "The Hearth at Drexel" },
@@ -274,6 +285,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "lehigh-country-club-01",
     alt: "Lehigh Country Club",
+    summary: "AMC provided commercial millwork for Lehigh Country Club.",
     gallery: [
       { src: "lehigh-country-club-02", alt: "Lehigh Country Club" },
       { src: "lehigh-country-club-03", alt: "Lehigh Country Club" },
@@ -300,6 +312,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["casework"],
     image: "lancaster-history-01",
     alt: "Lancaster History",
+    summary: "AMC provided commercial casework for Lancaster History.",
     gallery: [
       { src: "lancaster-history-02", alt: "Lancaster History" },
       { src: "lancaster-history-03", alt: "Lancaster History" },
@@ -331,6 +344,8 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "ll-bean-01",
     alt: "L.L. Bean storefront",
+    summary:
+      "AMC provided commercial millwork for the L.L. Bean store at The Promenade Shops at Saucon Valley in Center Valley, Pennsylvania.",
     gallery: [
       { src: "ll-bean-02", alt: "Atrium wall at L.L. Bean" },
       { src: "ll-bean-05", alt: "Kayaks and totes at L.L. Bean" },
@@ -350,6 +365,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "kutztown-cafe-01",
     alt: "Kutztown Cafe",
+    summary: "AMC provided millwork for Kutztown Cafe.",
     gallery: gallery("kutztown-cafe", 15, "Kutztown Cafe"),
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
@@ -361,6 +377,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["casework"],
     image: "hand-middle-school-01",
     alt: "Hand Middle School",
+    summary: "AMC provided educational casework for Hand Middle School.",
     gallery: gallery("hand-middle-school", 13, "Hand Middle School"),
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
@@ -372,6 +389,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["casework"],
     image: "phoenixville-photos-01",
     alt: "Phoenixville Photos",
+    summary: "AMC provided commercial casework for this Phoenixville project.",
     gallery: gallery("phoenixville-photos", 8, "Phoenixville Photos"),
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
@@ -383,6 +401,7 @@ export const ADDED_PROJECTS: Project[] = [
     categories: ["millwork"],
     image: "shepherds-crossing-01",
     alt: "Shepherds Crossing dining room",
+    summary: "AMC provided residential millwork for Shepherds Crossing.",
     gallery: [
       { src: "shepherds-crossing-02", alt: "Shepherds Crossing fireplace lounge" },
       { src: "shepherds-crossing-03", alt: "Shepherds Crossing seating room" },

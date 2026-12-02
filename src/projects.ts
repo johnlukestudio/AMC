@@ -32,6 +32,8 @@ const LISTED: Project[] = [
     categories: ["millwork", "casework"],
     image: "cheston-school",
     alt: "Cheston Elementary School",
+    summary:
+      "AMC provided casework and architectural millwork for Cheston Elementary School.",
     gallery: [
       { src: "cheston-interior", alt: "Cheston Elementary School interior" },
     ],
@@ -48,7 +50,7 @@ const LISTED: Project[] = [
     image: "ave-blue-bell",
     alt: "AVE Blue Bell exterior",
     summary:
-      "A 400-plus residence luxury rental community in Montgomery County, where AMC fabricated and installed the interior millwork for every shared space, from the double-height lobby and fireplace lounge to the co-working suite, fitness center and resident clubroom bar. Built in our Lehigh Valley shop, delivered on a phased schedule while units stayed open for move-ins.",
+      "AMC provided architectural millwork for AVE Blue Bell, a luxury apartment complex. The project earned AMC an AWI Award of Excellence and was featured in Design Solutions magazine.",
     details: [
       { label: "Duration", value: "18 Months" },
       { label: "Location", value: "Blue Bell, PA" },
@@ -89,6 +91,8 @@ const LISTED: Project[] = [
     categories: ["millwork"],
     image: "mattison-lounge",
     alt: "Mattison Estates lounge",
+    summary:
+      "AMC provided architectural millwork for Mattison Estates, including the lobby, bars, library, theater, dining room, and paneled corridor shown in the project gallery.",
     gallery: [{ src: "mattison-library", alt: "Mattison Estates library" }],
     cls: "md:col-span-6",
     ratio: "aspect-[610/433]",
@@ -100,6 +104,8 @@ const LISTED: Project[] = [
     categories: ["millwork"],
     image: "kalahari-entrance",
     alt: "Kalahari Resort entrance",
+    summary:
+      "AMC was the millwork contractor for Kalahari Resorts and Convention Center in Tobyhanna Township in the Poconos. The company supplied architectural millwork for the destination resort as it was built.",
     gallery: [{ src: "kalahari-interior", alt: "Kalahari Resort interior" }],
     cls: "md:col-span-6 md:col-start-7 md:mt-[8vw]",
     ratio: "aspect-[610/433]",
@@ -111,6 +117,8 @@ const LISTED: Project[] = [
     categories: ["millwork", "casework"],
     image: "milford-village",
     alt: "Milford Village",
+    summary:
+      "AMC provided casework and architectural millwork for Milford Village.",
     gallery: [{ src: "milford-residences", alt: "Milford Village residences" }],
     cls: "md:col-span-6 md:col-start-4",
     ratio: "aspect-[690/488]",
@@ -122,6 +130,8 @@ const LISTED: Project[] = [
     categories: ["millwork"],
     image: "waugh-chapel",
     alt: "Waugh Chapel Monarch Clubhouse",
+    summary:
+      "AMC provided architectural millwork for Waugh Chapel Monarch Clubhouse.",
     gallery: [
       { src: "waugh-atrium", alt: "Waugh Chapel Monarch Clubhouse atrium" },
     ],
@@ -135,6 +145,7 @@ const LISTED: Project[] = [
     categories: ["millwork"],
     image: "washington-hall",
     alt: "Washington Crossing hall",
+    summary: "AMC provided commercial millwork for Washington Crossing.",
     gallery: [
       { src: "washington-wall", alt: "Washington Crossing wood wall" },
       { src: "washington-interior", alt: "Washington Crossing interior" },
