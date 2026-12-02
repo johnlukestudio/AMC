@@ -171,7 +171,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       aria-hidden={!open}
       inert={!open}
     >
-      <div className="flex items-center justify-between border-b border-black/10 px-6 py-5 max-md:pt-[64px] md:px-10">
+      <div className="flex items-center justify-between border-b border-black/10 px-6 pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-6 md:px-10 md:py-5">
         <a href="/" aria-label="American Millwork & Cabinetry">
           <img src={logo} alt="American Millwork & Cabinetry" className="h-[26px] w-auto md:h-[31px]" />
         </a>
@@ -323,7 +323,7 @@ function Header({ overDark = false, tone }: { overDark?: boolean; tone?: "dark" 
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         data-light={light || undefined}
-        className={`fixed top-0 left-0 right-0 z-50 ${light || followTone ? "" : "max-md:bg-white"} max-md:pt-11 transition-colors duration-700 hover:bg-white ${
+        className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top,0px)] ${light || followTone ? "" : "max-md:bg-white"} transition-colors duration-700 hover:bg-white ${
           scrolled
             ? light
               ? "bg-[#1e1e1e]/85 text-white backdrop-blur-md"
@@ -333,7 +333,7 @@ function Header({ overDark = false, tone }: { overDark?: boolean; tone?: "dark" 
               : ""
         }`}
       >
-        <div className="mx-auto flex max-w-[1750px] items-center justify-between px-6 py-4 md:px-10 lg:py-5">
+        <div className="mx-auto flex max-w-[1750px] items-center justify-between px-6 py-6 md:px-10 md:py-4 lg:py-5">
           <a href="/" className="flex items-center" aria-label="American Millwork & Cabinetry">
             <img
               src={light ? logoWhite : logo}
@@ -1093,8 +1093,8 @@ const FOOTER_COLUMNS: { title: string; href?: string; links: NavLink[] }[] = [
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-green-400 text-white">
-      <div className="relative mx-auto max-w-[1750px] px-6 py-20 md:px-10 md:py-28">
+    <footer className="relative overflow-hidden bg-green-400 pb-[env(safe-area-inset-bottom,0px)] text-white">
+      <div className="relative mx-auto max-w-[1750px] px-6 pt-20 pb-6 md:px-10 md:py-28">
         {/* Same 5-column grid + gap as the sitemap below, so columns line up */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:items-start lg:grid-cols-5 lg:gap-x-6">
           <div className="lg:col-span-2">
@@ -1179,9 +1179,11 @@ function Footer() {
           ))}
         </nav>
 
-        <div className="mt-20 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-body2-s text-white/70">
-          <span>© 2026 American Millwork &amp; Cabinetry. All rights reserved.</span>
-          <a href="https://johnluke.com/" title="John Luke Studio" className="no-underline transition-colors hover:text-white">
+        <div className="mt-12 border-t border-white/25 pt-5 text-[13px] leading-normal text-white/70 md:mt-20 md:flex md:flex-wrap md:items-baseline md:gap-x-6 md:gap-y-2 md:border-t-0 md:pt-0 md:text-body2-s md:leading-[1.6]">
+          <p>
+            © 2026 American Millwork &amp; Cabinetry.<br className="md:hidden" /><span className="hidden md:inline"> </span>All rights reserved.
+          </p>
+          <a href="https://johnluke.com/" title="John Luke Studio" className="mt-3 inline-block no-underline transition-colors hover:text-white md:mt-0">
             Site by JOHN LUKE
           </a>
         </div>

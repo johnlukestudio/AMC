@@ -55,6 +55,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Canvas behind the page. iOS Safari paints this under the bottom toolbar
+     and on overscroll. A transparent html background would pass the body
+     color (#f5f5f5) through, which is the light strip under the footer.
+     The top half stays the page color so a pull at the top does not flash olive. */
+  background-color: var(--color-green-400);
+  background-image: linear-gradient(var(--color-white), var(--color-white));
+  background-repeat: no-repeat;
+  background-size: 100% 50%;
 }
 
 /* Same heading reveal as the homepage (.rv): 28px rise, 1s, ease-out cubic.
