@@ -43,6 +43,9 @@ export type Service = {
   stepsTitle?: string
   stepsAside?: string
   stepsImg: string
+  stepsSrcSet?: string
+  stepsWebpSrcSet?: string
+  stepsAlt?: string
   deliverables: { title: string; body: string }[]
   deliverablesImg: string
   deliverablesPhoto?: PortfolioPhotoId
@@ -217,7 +220,10 @@ export const SERVICE_DATA: Service[] = [
     ],
     stepsTitle: "Our services",
     stepsAside: "From the first consultation to long-term care.",
-    stepsImg: `${asset}/factory/11af8e22_image.png`,
+    stepsImg: `${asset}/factory/sanding-a-cabinet-2560.jpg`,
+    stepsSrcSet: `${asset}/factory/sanding-a-cabinet-640.jpg 640w, ${asset}/factory/sanding-a-cabinet-1280.jpg 1280w, ${asset}/factory/sanding-a-cabinet-1920.jpg 1920w, ${asset}/factory/sanding-a-cabinet-2560.jpg 2560w`,
+    stepsWebpSrcSet: `${asset}/factory/sanding-a-cabinet-640.webp 640w, ${asset}/factory/sanding-a-cabinet-1280.webp 1280w, ${asset}/factory/sanding-a-cabinet-1920.webp 1920w, ${asset}/factory/sanding-a-cabinet-2560.webp 2560w`,
+    stepsAlt: "AMC craftsman sanding a cabinet",
     deliverables: [
       { title: "NRC / SAA compliance", body: "Products that meet or exceed the acoustic requirements of your project." },
       { title: "Wood & fabric finishes", body: "A wide range of wood species, fabrics and finishes to create your own unique space." },
@@ -656,6 +662,9 @@ export function ServicesOverview() {
 }
 
 /* ---------- Detail: #/services/<slug> ---------- */
+/** Steps photo. About 40% of the content column on large screens, capped near 680px. */
+const STEPS_IMG_SIZES = "(min-width: 1800px) 680px, (min-width: 1024px) 40vw, calc(100vw - 3rem)"
+
 export function ServiceDetail() {
   const slug = resolveRoute(getPathname()).slug
   const detailServices = SERVICE_DATA.filter((x) => !x.hubHref)
@@ -753,7 +762,20 @@ export function ServiceDetail() {
             ))}
           </ol>
           <div className="aspect-[4/5] overflow-hidden max-lg:max-h-[520px] max-lg:w-full lg:aspect-auto">
-            <img src={s.stepsImg} alt={`${s.title} fabrication process`} className="size-full object-cover" />
+            {s.stepsWebpSrcSet ? (
+              <picture className="block size-full">
+                <source type="image/webp" srcSet={s.stepsWebpSrcSet} sizes={STEPS_IMG_SIZES} />
+                <img
+                  src={s.stepsImg}
+                  srcSet={s.stepsSrcSet}
+                  sizes={STEPS_IMG_SIZES}
+                  alt={s.stepsAlt ?? `${s.title} fabrication process`}
+                  className="size-full object-cover"
+                />
+              </picture>
+            ) : (
+              <img src={s.stepsImg} alt={s.stepsAlt ?? `${s.title} fabrication process`} className="size-full object-cover" />
+            )}
           </div>
         </div>
       </section>
