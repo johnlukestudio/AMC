@@ -4,6 +4,7 @@ import { Eyebrow } from "./App"
 import { ClosingCta } from "./ClosingCta"
 import { PortfolioImage } from "./PortfolioImage"
 import { CARD_SIZES } from "./photos"
+import { SERVICE_DATA, STEPS_IMG_SIZES } from "./ServicesPage"
 
 const asset = "/media"
 
@@ -388,6 +389,50 @@ const MILL_FAQ: FaqItem[] = [
   },
 ]
 
+function MillworkHowItWorks() {
+  const s = SERVICE_DATA.find((item) => item.slug === "millwork")
+  if (!s) return null
+  const alt = s.stepsAlt ?? `${s.title} fabrication process`
+  return (
+    <section className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <h2 className="text-h2-s md:text-h2-m xl:text-h2-l leading-[1] tracking-[-0.03em] ">
+          How it works
+        </h2>
+        <p className="max-w-[360px] text-body2-s leading-[1.6] text-black/60 md:text-right">
+          One team from bid day to final punch list.
+        </p>
+      </div>
+      <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_40%]">
+        <ol className="border-t border-black/15">
+          {s.steps.map((st, i) => (
+            <li key={st.title} className="grid grid-cols-[80px_1fr] gap-6 border-b border-black/15 py-8 lg:grid-cols-[140px_200px_1fr]">
+              <span className="kicker text-black/50">Step {i + 1}</span>
+              <span className="kicker text-black/50 max-lg:hidden">{st.title}</span>
+              <div>
+                <h3 className="text-h4-s lg:hidden">{st.title}</h3>
+                <p className="text-body1-s leading-[1.6] max-lg:mt-2 max-lg:text-black/70">{st.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="aspect-[4/5] overflow-hidden max-lg:max-h-[520px] max-lg:w-full lg:aspect-auto">
+          <picture className="block size-full">
+            <source type="image/webp" srcSet={s.stepsWebpSrcSet} sizes={STEPS_IMG_SIZES} />
+            <img
+              src={s.stepsImg}
+              srcSet={s.stepsSrcSet}
+              sizes={STEPS_IMG_SIZES}
+              alt={alt}
+              className="size-full object-cover"
+            />
+          </picture>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function ArchitecturalMillworkPage() {
   return (
     <>
@@ -516,6 +561,7 @@ export function ArchitecturalMillworkPage() {
         </p>
       </section>
 
+      <MillworkHowItWorks />
       <PageFaq items={MILL_FAQ} n="03" />
       <RelatedLinks
         links={[

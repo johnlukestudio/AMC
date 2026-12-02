@@ -44,6 +44,8 @@ export type Service = {
   stepsAside?: string
   stepsImg: string
   stepsPhoto?: PortfolioPhotoId
+  stepsSrcSet?: string
+  stepsWebpSrcSet?: string
   stepsAlt?: string
   deliverables: { title: string; body: string }[]
   deliverablesImg: string
@@ -100,7 +102,10 @@ export const SERVICE_DATA: Service[] = [
       { label: "Shared spaces", title: "Custom Fixtures", img: `${asset}/185d7.png` },
     ],
     steps: STEPS_DEFAULT,
-    stepsImg: `${asset}/factory/6cf042d6_image.png`,
+    stepsImg: `${asset}/factory/operator-at-the-machine-2560.jpg`,
+    stepsSrcSet: `${asset}/factory/operator-at-the-machine-640.jpg 640w, ${asset}/factory/operator-at-the-machine-1280.jpg 1280w, ${asset}/factory/operator-at-the-machine-1920.jpg 1920w, ${asset}/factory/operator-at-the-machine-2560.jpg 2560w`,
+    stepsWebpSrcSet: `${asset}/factory/operator-at-the-machine-640.webp 640w, ${asset}/factory/operator-at-the-machine-1280.webp 1280w, ${asset}/factory/operator-at-the-machine-1920.webp 1920w, ${asset}/factory/operator-at-the-machine-2560.webp 2560w`,
+    stepsAlt: "An AMC operator feeding a wood rail through a machine",
     deliverables: [
       { title: "Shop drawings", body: "Detailed submittals in packets so architects can review details early, not after 150 pages land at once." },
       { title: "Finish samples", body: "Laminate, veneer, stain and sheen samples matched to the spec before production starts." },
@@ -661,7 +666,7 @@ export function ServicesOverview() {
 
 /* ---------- Detail: #/services/<slug> ---------- */
 /** Steps photo. About 40% of the content column on large screens, capped near 680px. */
-const STEPS_IMG_SIZES = "(min-width: 1800px) 680px, (min-width: 1024px) 40vw, calc(100vw - 3rem)"
+export const STEPS_IMG_SIZES = "(min-width: 1800px) 680px, (min-width: 1024px) 40vw, calc(100vw - 3rem)"
 
 export function ServiceDetail() {
   const slug = resolveRoute(getPathname()).slug
@@ -768,6 +773,17 @@ export function ServiceDetail() {
                 pictureClassName="block size-full"
                 className="size-full object-cover"
               />
+            ) : s.stepsWebpSrcSet ? (
+              <picture className="block size-full">
+                <source type="image/webp" srcSet={s.stepsWebpSrcSet} sizes={STEPS_IMG_SIZES} />
+                <img
+                  src={s.stepsImg}
+                  srcSet={s.stepsSrcSet}
+                  sizes={STEPS_IMG_SIZES}
+                  alt={s.stepsAlt ?? `${s.title} fabrication process`}
+                  className="size-full object-cover"
+                />
+              </picture>
             ) : (
               <img src={s.stepsImg} alt={s.stepsAlt ?? `${s.title} fabrication process`} className="size-full object-cover" />
             )}
