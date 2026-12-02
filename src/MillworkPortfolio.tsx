@@ -161,7 +161,7 @@ function ProjectCard({
         ref={(el) => {
           frames.current[index] = el
         }}
-        className="relative"
+        className="relative overflow-clip"
       >
         <ProjectCarousel
           slides={slides.map((item) => ({ id: item.src, alt: item.alt }))}
