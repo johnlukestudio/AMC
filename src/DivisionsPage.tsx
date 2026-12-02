@@ -63,9 +63,9 @@ export const DIVISION_PAGES: Division[] = [
     heroVideo: "loop03",
     cardsTitle: "What we install",
     cards: [
-      { title: "Architectural millwork", img: `${asset}/cat-millwork.png`, body: "Our installation company installs millwork, casework and fixtures using open, prevailing or union craftsmen." },
-      { title: "AmeriCase casework", img: `${asset}/cat-casework.png`, body: "Installed with the same attention to detail as our fabrication." },
-      { title: "Acoustical panels and ceilings", img: `${asset}/cat-acoustics.png`, body: "Our skilled team ensures precise and efficient installation of acoustical panels, ceilings and other elements." },
+      { title: "Architectural Millwork", img: `${asset}/cat-millwork.png`, body: "Our installation company installs millwork, casework and fixtures using open, prevailing or union craftsmen." },
+      { title: "AmeriCase Casework", img: `${asset}/cat-casework.png`, body: "Installed with the same attention to detail as our fabrication." },
+      { title: "Acoustical Panels and Ceilings", img: `${asset}/cat-acoustics.png`, body: "Our skilled team ensures precise and efficient installation of acoustical panels, ceilings and other elements." },
       // Still unconfirmed with George: the exact solid-surface install scope.
       { title: "Countertops", img: `${asset}/surfaces/bath-counters-1122.jpg`, srcSet: `${asset}/surfaces/bath-counters-640.jpg 640w, ${asset}/surfaces/bath-counters-1122.jpg 1122w`, sizes: CARD_SIZES, width: 1122, height: 1122, body: "Solid surface countertops, including Corian, installed with the rest of the package." },
     ],
