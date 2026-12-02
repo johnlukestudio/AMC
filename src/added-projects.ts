@@ -394,14 +394,25 @@ export const ADDED_PROJECTS: Project[] = [
     ratio: "aspect-[3/2]",
   },
   {
-    // Year, description, scope, architect, GC, and credit were not provided.
+    // No year and no photographer credit. Project records have no owner field.
     slug: "pa-archives",
     name: "Pennsylvania State Archives",
     year: "",
     place: "Harrisburg, Pennsylvania",
-    categories: ["millwork", "casework"],
+    categories: ["millwork", "casework", "acoustics"],
     image: "pa-archives-01",
     alt: "Pennsylvania State Archives reading room",
+    summary:
+      "The new 146,000 sq ft Pennsylvania State Archives building in Harrisburg opened in December 2023 and houses the Commonwealth's archival collections. All interior woodwork is ash. AMC provided the architectural millwork and casework, and its AMC Acoustical division supplied the custom wood ceiling and wall panels, as one combined package.",
+    details: [
+      { label: "Location", value: "Harrisburg, PA" },
+      { label: "Architect", value: "HGA with Vitetta" },
+      { label: "General Contractor", value: "Mascaro Construction" },
+      {
+        label: "Scope of work",
+        value: "Architectural Millwork, Casework, Acoustical",
+      },
+    ],
     gallery: [
       { src: "pa-archives-02", alt: "Pennsylvania State Archives mezzanine" },
       {
