@@ -393,4 +393,57 @@ export const ADDED_PROJECTS: Project[] = [
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
   },
+  {
+    // No year and no photographer credit. Project records have no owner field.
+    slug: "pa-archives",
+    name: "Pennsylvania State Archives",
+    year: "",
+    place: "Harrisburg, Pennsylvania",
+    categories: ["millwork", "casework", "acoustics"],
+    image: "pa-archives-01",
+    alt: "Pennsylvania State Archives reading room",
+    summary:
+      "The new 146,000 sq ft Pennsylvania State Archives building in Harrisburg opened in December 2023 and houses the Commonwealth's archival collections. All interior woodwork is ash. AMC provided the architectural millwork and casework, and its AMC Acoustical division supplied the custom wood ceiling and wall panels, as one combined package.",
+    details: [
+      { label: "Location", value: "Harrisburg, PA" },
+      { label: "Architect", value: "HGA with Vitetta" },
+      { label: "General Contractor", value: "Mascaro Construction" },
+      {
+        label: "Scope of work",
+        value: "Architectural Millwork, Casework, Acoustical",
+      },
+    ],
+    gallery: [
+      { src: "pa-archives-02", alt: "Pennsylvania State Archives mezzanine" },
+      {
+        src: "pa-archives-03",
+        alt: "Pennsylvania State Archives reading room toward the windows",
+      },
+      { src: "pa-archives-04", alt: "Pennsylvania State Archives entry lobby" },
+      {
+        src: "pa-archives-05",
+        alt: "Pennsylvania State Archives reading room",
+      },
+      {
+        src: "pa-archives-06",
+        alt: "Pennsylvania State Archives perforated wood ceiling",
+      },
+      {
+        src: "pa-archives-07",
+        alt: "Pennsylvania State Archives wood paneled lobby",
+      },
+      {
+        src: "pa-archives-08",
+        alt: "Pennsylvania State Archives mezzanine lounge",
+      },
+      { src: "pa-archives-09", alt: "Pennsylvania State Archives corridor" },
+      { src: "pa-archives-10", alt: "Pennsylvania State Archives lockers" },
+      {
+        src: "pa-archives-11",
+        alt: "Pennsylvania State Archives wood door and wall panel",
+      },
+    ],
+    cls: "md:col-span-6",
+    ratio: "aspect-[3/2]",
+  },
 ]
