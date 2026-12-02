@@ -148,8 +148,9 @@ const LISTED: Project[] = [
   },
 ]
 
-/** Same order as the current amcmillwork.com portfolio. */
+/** Live amcmillwork.com order, with PA Archives added at the front. */
 const PORTFOLIO_ORDER = [
+  "pa-archives",
   "mattison-estates",
   "st-lukes-quakertown",
   "cheston-elementary-school",

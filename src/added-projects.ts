@@ -393,4 +393,31 @@ export const ADDED_PROJECTS: Project[] = [
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",
   },
+  {
+    // Title and photographs only. Location, year, description, scope, architect, GC, and credit were not provided.
+    slug: "pa-archives",
+    name: "PA Archives",
+    year: "",
+    place: "Location to be confirmed",
+    categories: ["millwork", "casework"],
+    image: "pa-archives-01",
+    alt: "PA Archives reading room",
+    gallery: [
+      { src: "pa-archives-02", alt: "PA Archives mezzanine" },
+      {
+        src: "pa-archives-03",
+        alt: "PA Archives reading room toward the windows",
+      },
+      { src: "pa-archives-04", alt: "PA Archives entry lobby" },
+      { src: "pa-archives-05", alt: "PA Archives reading room" },
+      { src: "pa-archives-06", alt: "PA Archives perforated wood ceiling" },
+      { src: "pa-archives-07", alt: "PA Archives wood paneled lobby" },
+      { src: "pa-archives-08", alt: "PA Archives mezzanine lounge" },
+      { src: "pa-archives-09", alt: "PA Archives corridor" },
+      { src: "pa-archives-10", alt: "PA Archives lockers" },
+      { src: "pa-archives-11", alt: "PA Archives wood door and wall panel" },
+    ],
+    cls: "md:col-span-6",
+    ratio: "aspect-[3/2]",
+  },
 ]
