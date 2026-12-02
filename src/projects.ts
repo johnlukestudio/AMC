@@ -148,7 +148,7 @@ const LISTED: Project[] = [
   },
 ]
 
-/** Live amcmillwork.com order, with PA Archives added at the front. */
+/** Live amcmillwork.com order, with Pennsylvania State Archives added at the front. */
 const PORTFOLIO_ORDER = [
   "pa-archives",
   "mattison-estates",
