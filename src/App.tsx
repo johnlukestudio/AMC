@@ -753,10 +753,22 @@ const REACH = [
   "Washington, D.C.",
 ]
 
-const FACTORY = [
+/** Four-up shop stills under the locations film. The widest cell is about 230px. */
+const FACTORY_SIZES = "(min-width: 1830px) 230px, (min-width: 768px) 190px, 22vw"
+
+const FACTORY: {
+  src: string
+  alt: string
+  srcSet?: string
+  webpSrcSet?: string
+}[] = [
   {
-    src: "/media/factory/11af8e22_image.png",
-    alt: "AMC craftsman measuring a panel",
+    src: "/media/factory/craftsman-at-the-countertops-2560.jpg",
+    srcSet:
+      "/media/factory/craftsman-at-the-countertops-480.jpg 480w, /media/factory/craftsman-at-the-countertops-960.jpg 960w, /media/factory/craftsman-at-the-countertops-2560.jpg 2560w",
+    webpSrcSet:
+      "/media/factory/craftsman-at-the-countertops-480.webp 480w, /media/factory/craftsman-at-the-countertops-960.webp 960w, /media/factory/craftsman-at-the-countertops-2560.webp 2560w",
+    alt: "AMC craftsman finishing a countertop",
   },
   { src: "/media/factory/bc70d6ea_image.png", alt: "AMC shop floor" },
   {
@@ -827,15 +839,29 @@ function Locations() {
               </span>
             </div>
             <div className="grid shrink-0 grid-cols-4 gap-3">
-              {FACTORY.map((p) => (
-                <div key={p.src} className="overflow-hidden">
+              {FACTORY.map((p) => {
+                const img = (
                   <img
                     src={p.src}
+                    srcSet={p.srcSet}
+                    sizes={p.srcSet ? FACTORY_SIZES : undefined}
                     alt={p.alt}
                     className="aspect-[4/3] w-full object-cover opacity-80 transition duration-500 hover:opacity-100"
                   />
-                </div>
-              ))}
+                )
+                return (
+                  <div key={p.src} className="overflow-hidden">
+                    {p.webpSrcSet ? (
+                      <picture className="block w-full">
+                        <source type="image/webp" srcSet={p.webpSrcSet} sizes={FACTORY_SIZES} />
+                        {img}
+                      </picture>
+                    ) : (
+                      img
+                    )}
+                  </div>
+                )
+              })}
             </div>
           </div>
           <div className="flex flex-col justify-center md:col-span-5">
