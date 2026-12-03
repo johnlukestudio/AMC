@@ -27,8 +27,8 @@ export function ClosingCta({
 }) {
   const rows = (lines ?? [line1, line2, line3]).filter((line) => line.length > 0)
   return (
-    <section className={`mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32 ${dark ? "text-white" : ""}`}>
-      <div className={`border-t pt-16 md:pt-20 ${dark ? "border-white/15" : "border-black/15"}`}>
+    <section className={`mx-auto max-w-[1750px] px-6 pb-16 md:px-10 md:pb-24 ${dark ? "text-white" : ""}`}>
+      <div className={`border-t pt-12 md:pt-14 ${dark ? "border-white/15" : "border-black/15"}`}>
         <h2 className="closing-cta-title text-h1-s uppercase leading-[0.95] tracking-[-0.04em] md:text-h1-m xl:text-h1-l">
           {rows.map((line, index) => {
             const last = index === rows.length - 1
