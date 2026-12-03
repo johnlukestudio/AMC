@@ -1,7 +1,7 @@
 /* State outlines from the U.S. Census cartographic boundaries published in
    us-atlas 3.0.1 (states-10m.json, public domain). Projected with a d3
    Albers conic: standard parallels 38.8 N and 42.6 N, central meridian 77.2 W.
-   Points are the same projection of coordinates for places named in the repo. */
+   The plant and Annapolis pins use the same projection. */
 
 export const NORTHEAST_VIEW = { width: 1020, height: 740 }
 
@@ -96,51 +96,3 @@ export const NORTHEAST_STATES: NortheastState[] = [
 export const PLANT_PIN = { x: 626, y: 391.4 }
 
 export const ANNAPOLIS_PIN = { x: 568.8, y: 511.9 }
-
-export const PROJECT_DOTS: { name: string; x: number; y: number }[] = [
-  {
-    name: "Pennsylvania State Archives, Harrisburg",
-    x: 544.8,
-    y: 412.6,
-  },
-  {
-    name: "Ember @ Berwyn",
-    x: 630.2,
-    y: 428.5,
-  },
-  {
-    name: "AVE Blue Bell",
-    x: 640,
-    y: 420.5,
-  },
-  {
-    name: "St. Lukes Quakertown",
-    x: 635.5,
-    y: 397.9,
-  },
-  {
-    name: "Kutztown Cafe",
-    x: 609.8,
-    y: 392.6,
-  },
-  {
-    name: "Phoenixville",
-    x: 625.6,
-    y: 421.9,
-  },
-  {
-    name: "Bay Head Yacht Club",
-    x: 712.1,
-    y: 424.3,
-  },
-  {
-    name: "Kalahari Resort, Tobyhanna Township",
-    x: 629.8,
-    y: 341.2,
-  },
-  {
-    name: "Lancaster History",
-    x: 579.2,
-    y: 430,
-  },
-]

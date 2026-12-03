@@ -4,7 +4,6 @@ import {
   NORTHEAST_STATES,
   NORTHEAST_VIEW,
   PLANT_PIN,
-  PROJECT_DOTS,
 } from "./northeast-map-data"
 
 const reduceMotion = () =>
@@ -74,7 +73,7 @@ export function NortheastMap() {
             Pennsylvania, New Jersey, New York, Delaware, and Maryland are the
             states American Millwork and Cabinetry serves. Neighboring states
             are lighter. A pin marks the Lehigh Valley plant at 840 Broad St,
-            and dots mark selected projects.
+            and a ring marks the Annapolis office.
           </desc>
           {NORTHEAST_STATES.map((state, index) => (
             <path
@@ -93,22 +92,6 @@ export function NortheastMap() {
                 {state.served ? ", served" : ""}
               </title>
             </path>
-          ))}
-          {PROJECT_DOTS.map((dot) => (
-            <circle
-              key={dot.name}
-              className="ne-piece"
-              style={{ transitionDelay: "520ms" }}
-              cx={dot.x}
-              cy={dot.y}
-              r={3.5}
-              fill="#f6f6f4"
-              stroke="#c19b28"
-              strokeWidth={1.25}
-              vectorEffect="non-scaling-stroke"
-            >
-              <title>{dot.name}</title>
-            </circle>
           ))}
           <circle
             className="ne-piece"
@@ -164,10 +147,6 @@ export function NortheastMap() {
         <li className="flex items-center gap-2">
           <span className="size-2.5 bg-green-200" />
           Neighboring states
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="size-2 rounded-full border border-gold-600 bg-green-50" />
-          Projects
         </li>
         <li className="flex items-center gap-2">
           <span className="size-2.5 rounded-full border border-gold-600" />

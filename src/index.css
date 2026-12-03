@@ -110,7 +110,7 @@ html.reveal-ready .page-reveal h3[class*="text-h3"].is-in {
   transform: none;
 }
 
-/* Contact map: states, project dots, and the plant pin fade in on scroll. */
+/* Contact map: states and the plant and office pins fade in on scroll. */
 .ne-reveal.is-armed .ne-piece {
   opacity: 0;
   transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
