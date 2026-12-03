@@ -403,7 +403,10 @@ export const ADDED_PROJECTS: Project[] = [
     alt: "Shepherds Crossing dining room",
     summary: "AMC provided residential millwork for Shepherds Crossing.",
     gallery: [
-      { src: "shepherds-crossing-02", alt: "Shepherds Crossing fireplace lounge" },
+      {
+        src: "shepherds-crossing-02",
+        alt: "Shepherds Crossing fireplace lounge",
+      },
       { src: "shepherds-crossing-03", alt: "Shepherds Crossing seating room" },
       { src: "shepherds-crossing-04", alt: "Shepherds Crossing wood doors" },
       { src: "shepherds-crossing-05", alt: "Shepherds Crossing lobby" },
@@ -461,6 +464,57 @@ export const ADDED_PROJECTS: Project[] = [
         src: "pa-archives-11",
         alt: "Pennsylvania State Archives wood door and wall panel",
       },
+    ],
+    cls: "md:col-span-6",
+    ratio: "aspect-[3/2]",
+  },
+  {
+    // Card and hero are the reception desk (02). That frame is also in the
+    // gallery, so the carousel keeps this order and starts with the lounge.
+    slug: "ember-berwyn",
+    name: "Ember @ Berwyn",
+    year: "",
+    place: "Berwyn, Pennsylvania",
+    type: "Multifamily Residential",
+    categories: ["millwork"],
+    image: "ember-berwyn-02",
+    alt: "Ember @ Berwyn reception desk with shelving and a world map",
+    summary:
+      "AMC provided architectural millwork for Ember @ Berwyn. The project was featured on the cover of AWI Design Solutions magazine, Spring 2024.",
+    details: [
+      { label: "Location", value: "Berwyn, PA" },
+      { label: "Scope of work", value: "Architectural Millwork" },
+    ],
+    gallery: [
+      {
+        src: "ember-berwyn-01",
+        alt: "Ember @ Berwyn lounge looking through to the courtyard",
+      },
+      {
+        src: "ember-berwyn-02",
+        alt: "Ember @ Berwyn reception desk with shelving and a world map",
+      },
+      {
+        src: "ember-berwyn-03",
+        alt: "Ember @ Berwyn lounge with curved seating",
+      },
+      {
+        src: "ember-berwyn-04",
+        alt: "Ember @ Berwyn coworking desks beside the courtyard",
+      },
+      { src: "ember-berwyn-05", alt: "Ember @ Berwyn lobby feature wall" },
+      {
+        src: "ember-berwyn-06",
+        alt: "Ember @ Berwyn coworking counter and banquettes",
+      },
+      { src: "ember-berwyn-07", alt: "Ember @ Berwyn coffee bar" },
+      { src: "ember-berwyn-08", alt: "Ember @ Berwyn mail center counter" },
+      { src: "ember-berwyn-09", alt: "Ember @ Berwyn mail center corridor" },
+      { src: "ember-berwyn-10", alt: "Ember @ Berwyn fitness room" },
+      { src: "ember-berwyn-11", alt: "Ember @ Berwyn community kitchen" },
+      { src: "ember-berwyn-12", alt: "Ember @ Berwyn meeting room" },
+      { src: "ember-berwyn-13", alt: "Ember @ Berwyn stair hall" },
+      { src: "ember-berwyn-14", alt: "Ember @ Berwyn courtyard pergola" },
     ],
     cls: "md:col-span-6",
     ratio: "aspect-[3/2]",

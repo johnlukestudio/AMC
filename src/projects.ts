@@ -159,9 +159,10 @@ const LISTED: Project[] = [
   },
 ]
 
-/** Live amcmillwork.com order, with Pennsylvania State Archives added at the front. */
+/** Live amcmillwork.com order, with Pennsylvania State Archives and Ember @ Berwyn at the front. */
 const PORTFOLIO_ORDER = [
   "pa-archives",
+  "ember-berwyn",
   "mattison-estates",
   "st-lukes-quakertown",
   "cheston-elementary-school",
