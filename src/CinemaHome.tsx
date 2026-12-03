@@ -317,7 +317,8 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
           {WORDS.map((word, index) => (
             <span className="w" key={`${word}-${index}`}>
               {word}
-              {index < WORDS.length - 1 ? " " : ""}
+              {/* Keep the last two words together so the line never ends on "matters." */}
+              {index < WORDS.length - 1 ? (word === "craftsmanship" ? "\u00A0" : " ") : ""}
             </span>
           ))}
         </p>
