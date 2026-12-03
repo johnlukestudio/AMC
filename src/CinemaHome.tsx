@@ -553,7 +553,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
       </section>
 
       <section data-tone="dark" className="bg-dark-950">
-        <ClosingCta dark lines={TAGLINE_LINES.A} />
+        <ClosingCta dark lines={TAGLINE_LINES.D} />
       </section>
 
       {filmOpen ? (
