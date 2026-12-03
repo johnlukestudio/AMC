@@ -260,12 +260,28 @@
   padding-bottom: 20vh;
 }
 
-.cinema .statement p {
+.cinema .statement .lead {
   font-size: clamp(30px, 4.2vw, 68px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.035em;
   max-width: 1300px;
+}
+
+.cinema .statement .support {
+  margin-top: 28px;
+  max-width: 1300px;
+  color: var(--mute);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+@media (min-width: 768px) {
+  .cinema .statement .support {
+    font-size: 18px;
+  }
 }
 
 .cinema .statement p .w {

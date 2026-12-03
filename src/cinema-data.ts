@@ -28,6 +28,14 @@ const PROJECTS_RAW: CinemaProject[] = [
     photos: ["pa-archives-01", "pa-archives-02", "pa-archives-06"],
   },
   {
+    slug: "ember-berwyn",
+    name: "Ember @ Berwyn",
+    work: "Millwork",
+    scope: "Architectural Millwork",
+    year: "",
+    photos: ["ember-berwyn-02", "ember-berwyn-01", "ember-berwyn-04"],
+  },
+  {
     slug: "torre-restaurant",
     name: "Torre Restaurant",
     work: "Millwork",
@@ -107,11 +115,7 @@ const PROJECTS_RAW: CinemaProject[] = [
     work: "Millwork",
     scope: "Architectural Millwork",
     year: "2019",
-    photos: [
-      "lvhn-childrens-hospital-08",
-      "lvhn-childrens-hospital-03",
-      "lvhn-childrens-hospital-06",
-    ],
+    photos: ["lvhn-childrens-hospital-08", "lvhn-childrens-hospital-06"],
   },
   {
     slug: "kalahari-resort",
@@ -239,8 +243,11 @@ export const CINEMA_SERVICES: CinemaService[] = [
   },
 ]
 
-export const HERO_PICKS = [0, 2, 4, 3, 7, 5, 9].map((index) => CINEMA_PROJECTS[index])
-export const FEATURED = [0, 1, 3, 4, 7, 5, 9].map((index) => CINEMA_PROJECTS[index])
+export const HERO_PICKS = [0, 1, 3, 5, 8, 6, 10].map((index) => CINEMA_PROJECTS[index])
+export const FEATURED = [0, 1, 2, 4, 5, 8, 6, 10].map((index) => CINEMA_PROJECTS[index])
 
 export const STATEMENT =
-  "American Millwork & Cabinetry and our subsidiaries provide high-quality custom architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces."
+  "Architects and builders choose American Millwork & Cabinetry when craftsmanship matters."
+
+export const STATEMENT_SUPPORT =
+  "Institutions, offices, luxury residential, resorts, healthcare and retail."
