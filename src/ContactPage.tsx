@@ -39,13 +39,9 @@ export function ContactPage() {
           }}
         />
         <div className="relative mx-auto flex min-h-[70vh] max-w-[1750px] flex-col justify-end px-6 pt-28 pb-10 md:min-h-[84vh] md:px-10 md:pt-32 md:pb-16">
-          <Eyebrow>contact</Eyebrow>
-          <h1 className="mt-4 max-w-[12ch] text-h2-s leading-[0.95] text-white md:text-h2-m">
+          <h1 className="max-w-[12ch] text-h2-s leading-[0.95] text-white md:text-h2-m">
             How to Find Us
           </h1>
-          <p className="mt-5 max-w-[36ch] text-body1-s leading-[1.5] text-white/80">
-            Shop and main office in the Lehigh Valley, Pennsylvania.
-          </p>
         </div>
       </section>
 
