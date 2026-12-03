@@ -1264,7 +1264,7 @@ function ContactPage() {
         <div className="-mr-6 overflow-hidden md:-mr-10 md:ml-[20%]">
           <img
             src={`${asset}/loops/loop06.jpg`}
-            alt="Aerial view of the American Millwork & Cabinetry plant in Emmaus, Pennsylvania"
+            alt="Aerial view of the American Millwork & Cabinetry plant in the Lehigh Valley, Pennsylvania"
             width={1920}
             height={1080}
             className="aspect-[4/5] w-full object-cover object-[30%_center]"
