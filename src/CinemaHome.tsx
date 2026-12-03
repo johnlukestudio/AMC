@@ -30,9 +30,14 @@ function projectLocation(slug: string) {
   return record?.details?.find((item) => item.label === "Location")?.value
 }
 
+/** Homepage hero drops the Pennsylvania abbreviation. Other states stay. Years stay off this line. */
+function heroLocation(location: string) {
+  return location.endsWith(", PA") ? location.slice(0, -", PA".length) : location
+}
+
 function slideMeta(project: CinemaProject) {
   const location = projectLocation(project.slug)
-  return location ? `${project.work} · ${location}` : project.work
+  return location ? `${project.work} · ${heroLocation(location)}` : project.work
 }
 
 function StatCount({ value, suffix }: { value: number; suffix: string }) {
