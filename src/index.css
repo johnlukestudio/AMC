@@ -216,3 +216,12 @@ header[data-light] nav > div > a {
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+/* The closing CTA stays the large all-caps headline. On a phone the longest
+   approved word (craftsmanship) does not fit the 56px floor, so the size
+   steps down only there. Tracking and case stay on the heading. */
+@media (max-width: 639px) {
+  h2.closing-cta-title {
+    font-size: 36px;
+  }
+}

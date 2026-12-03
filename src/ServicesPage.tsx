@@ -1,7 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useEffect, useRef, useState } from "react"
 import { Eyebrow } from "./App"
-import { ClosingCta } from "./ClosingCta"
+import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { acousticalPhoto, CARD_SIZES_3, HERO_SIZES, serviceHero } from "./photos"
@@ -659,7 +659,7 @@ export function ServicesOverview() {
       </section>
 
       <Faq />
-      <ClosingCta />
+      <ClosingCta lines={TAGLINE_LINES.B} />
     </>
   )
 }
@@ -829,7 +829,7 @@ export function ServiceDetail() {
         </a>
       </section>
 
-      <ClosingCta />
+      <ClosingCta lines={s.slug === "acoustical" ? TAGLINE_LINES.D : TAGLINE_LINES.A} />
     </>
   )
 }

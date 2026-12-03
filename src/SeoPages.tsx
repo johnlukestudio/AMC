@@ -1,7 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
 import { Eyebrow } from "./App"
-import { ClosingCta } from "./ClosingCta"
+import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { PortfolioImage } from "./PortfolioImage"
 import { CARD_SIZES } from "./photos"
 import { SERVICE_DATA, STEPS_IMG_SIZES } from "./ServicesPage"
@@ -570,7 +570,7 @@ export function ArchitecturalMillworkPage() {
           { href: "/contact/", label: "Visit the shop", note: "840 Broad St, Emmaus" },
         ]}
       />
-      <ClosingCta />
+      <ClosingCta lines={TAGLINE_LINES.C} />
     </>
   )
 }

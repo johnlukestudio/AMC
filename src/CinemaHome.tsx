@@ -12,7 +12,7 @@ import {
   type CinemaImage,
   type CinemaProject,
 } from "./cinema-data"
-import { ClosingCta } from "./ClosingCta"
+import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { AMC_FILM_ID } from "./YouTubeFacade"
 import { projectBySlug } from "./projects"
 
@@ -498,7 +498,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
       </section>
 
       <section data-tone="dark" className="bg-dark-950">
-        <ClosingCta dark />
+        <ClosingCta dark lines={TAGLINE_LINES.A} />
       </section>
 
       {filmOpen ? (
