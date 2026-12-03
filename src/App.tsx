@@ -15,6 +15,7 @@ import { AMC_FILM_ID, YouTubeFacade } from "./YouTubeFacade"
 import { DivisionPage } from "./DivisionsPage"
 import { getPathname, NAVIGATE_EVENT, resolveRoute } from "./routes"
 import { CinemaHome } from "./CinemaHome"
+import { ContactPage } from "./ContactPage"
 
 const asset = "/media"
 
@@ -1216,106 +1217,6 @@ function Footer() {
   )
 }
 
-/* ---------- Contact page ---------- */
-function ContactPage() {
-  const [sent, setSent] = useState(false)
-  const field =
-    "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-body2-s text-black outline-none transition placeholder:text-black/30 hover:border-black/40 focus:border-dark-950 focus:ring-4 focus:ring-green-100"
-  return (
-    <>
-      <section className="mx-auto grid max-w-[1750px] grid-cols-1 gap-16 px-6 pt-32 md:grid-cols-2 md:px-10 md:pt-[140px]">
-        <div className="flex flex-col justify-center pb-4">
-          <Eyebrow>contact</Eyebrow>
-          <h1 className="mt-6 text-h3-s md:text-h3-m xl:text-h3-l leading-[1.4] text-dark-950 ">
-            How to Find Us
-          </h1>
-          <div className="mt-10 rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
-          {sent ? (
-            <p role="status" className="rounded-lg border border-black/10 bg-white p-6 text-body2-s leading-[1.6] text-black/70">
-              Thanks, your message is on its way. Our team will get back to you shortly.
-            </p>
-          ) : (
-            <form
-              className="flex flex-col gap-6"
-              onSubmit={(e) => {
-                e.preventDefault()
-                setSent(true)
-              }}
-            >
-            <div>
-              <label htmlFor="contact-name" className="mb-2 block kicker text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
-              <input id="contact-name" required name="name" autoComplete="name" placeholder="Jane Smith" className={field} />
-            </div>
-            <div>
-              <label htmlFor="contact-email" className="mb-2 block kicker text-dark-950">Email<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
-              <input id="contact-email" required type="email" name="email" autoComplete="email" placeholder="you@example.com" className={field} />
-            </div>
-            <div>
-              <label htmlFor="contact-message" className="mb-2 block kicker text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
-              <textarea id="contact-message" required name="message" placeholder="Tell us about your project" rows={5} className={`${field} resize-y`} />
-            </div>
-              <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
-                Send message
-              </button>
-            </form>
-          )}
-          </div>
-        </div>
-        <div className="-mr-6 overflow-hidden md:-mr-10 md:ml-[20%]">
-          <img
-            src={`${asset}/loops/loop06.jpg`}
-            alt="Aerial view of the American Millwork & Cabinetry plant in the Lehigh Valley, Pennsylvania"
-            width={1920}
-            height={1080}
-            className="aspect-[4/5] w-full object-cover object-[30%_center]"
-            loading="eager"
-            decoding="auto"
-          />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1750px] px-6 py-20 md:px-10">
-        <div className="grid grid-cols-1 gap-6 text-body2-s md:grid-cols-12">
-          <div className="capitalize text-dark-950 md:col-span-4">
-            American Millwork &amp; Cabinetry Inc
-          </div>
-          <div className="space-y-4 leading-[1.6] text-dark-950/60 md:col-span-8">
-            <p>
-              Phone.{" "}
-              <a
-                href="tel:+16109650040"
-                className="text-dark-950 underline underline-offset-2"
-              >
-                (610) 965-0040
-              </a>
-            </p>
-            <p>
-              Directions.{" "}
-              <a
-                href="https://maps.google.com/?q=840+Broad+St+Emmaus+PA+18049"
-                target="_blank"
-                rel="noreferrer"
-                className="text-dark-950 underline underline-offset-2"
-              >
-                840 Broad St Emmaus, PA 18049
-              </a>
-            </p>
-          </div>
-        </div>
-        <div className="mt-12 h-[283px] overflow-hidden rounded-[9px] md:h-[360px]">
-          <iframe
-            title="American Millwork & Cabinetry, 840 Broad St, Emmaus, PA"
-            src="https://www.google.com/maps?q=840+Broad+St,+Emmaus,+PA+18049&z=15&output=embed"
-            className="size-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </div>
-      </section>
-    </>
-  )
-}
-
 function NotFoundPage() {
   return (
     <section className="mx-auto flex min-h-[70vh] max-w-[1750px] flex-col justify-center px-6 py-32 md:px-10">
@@ -1434,7 +1335,7 @@ export default function App() {
   return (
     <div className={home ? `home-tone home-tone-${homeTone}` : "bg-white text-black"}>
       <Header
-        overDark={route.id === "project" || route.id === "division"}
+        overDark={route.id === "project" || route.id === "division" || route.id === "contact"}
         tone={home ? homeTone : undefined}
       />
       <main className={home ? undefined : "page-reveal"} ref={pageRef}>
