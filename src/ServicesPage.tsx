@@ -829,7 +829,8 @@ export function ServiceDetail() {
         </a>
       </section>
 
-      <ClosingCta lines={s.slug === "acoustical" ? TAGLINE_LINES.D : TAGLINE_LINES.A} />
+      {/* Acoustical is not next to About, so it uses that line. Countertops is the next service, so it does not. */}
+      <ClosingCta lines={s.slug === "acoustical" ? TAGLINE_LINES.A : TAGLINE_LINES.B} />
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import React, { useEffect, useRef, useState, type ReactNode } from "react"
 import { Eyebrow, OutlineButton } from "./App"
+import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { Stagger, WordReveal } from "./reveal"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 import { PortfolioImage } from "./PortfolioImage"
@@ -759,6 +760,8 @@ export function AboutPage() {
           </ul>
         </div>
       </section>
+
+      <ClosingCta lines={TAGLINE_LINES.A} />
     </>
   )
 }
