@@ -372,7 +372,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
             </h2>
           </div>
           <p className="rv">
-            Six projects from the portfolio. Scroll the photos, and the details stay with you.
+            Seven projects from the portfolio. Scroll the photos, and the details stay with you.
           </p>
         </div>
         <section className="split pad" aria-label="Featured projects">

@@ -20,6 +20,14 @@ export type CinemaService = {
 
 const PROJECTS_RAW: CinemaProject[] = [
   {
+    slug: "pa-archives",
+    name: "Pennsylvania State Archives",
+    work: "Millwork, Casework & Acoustics",
+    scope: "Architectural Millwork, Casework, Acoustical",
+    year: "",
+    photos: ["pa-archives-01", "pa-archives-02", "pa-archives-06"],
+  },
+  {
     slug: "torre-restaurant",
     name: "Torre Restaurant",
     work: "Millwork",
@@ -222,7 +230,7 @@ export const CINEMA_SERVICES: CinemaService[] = [
   {
     name: "Acoustical",
     url: "/services/acoustical/",
-    photo: "washington-interior",
+    photo: "pa-archives-06",
   },
   {
     name: "Countertops",
@@ -231,8 +239,8 @@ export const CINEMA_SERVICES: CinemaService[] = [
   },
 ]
 
-export const HERO_PICKS = [1, 3, 2, 6, 4, 8].map((index) => CINEMA_PROJECTS[index])
-export const FEATURED = [0, 2, 3, 6, 4, 8].map((index) => CINEMA_PROJECTS[index])
+export const HERO_PICKS = [0, 2, 4, 3, 7, 5, 9].map((index) => CINEMA_PROJECTS[index])
+export const FEATURED = [0, 1, 3, 4, 7, 5, 9].map((index) => CINEMA_PROJECTS[index])
 
 export const STATEMENT =
   "American Millwork & Cabinetry and our subsidiaries provide high-quality custom architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces."
