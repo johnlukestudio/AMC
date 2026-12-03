@@ -5,6 +5,13 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# Deploys upload the whole dist tree and do not delete remote files.
+# Overlapping runs clobber each other, so a slower older build can
+# overwrite a newer one. Queue them instead.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
