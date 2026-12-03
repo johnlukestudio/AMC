@@ -717,18 +717,30 @@ export function ArticlePage() {
             </a>
           )}
           {post.slug === "ember-berwyn-design-solutions-cover" && (
-            <a
-              href="https://www.nxtbook.com/nxtbooks/awi/designsolutions_2024spring/index.php?startid=11#/p/Intro"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-14 flex items-center justify-between border-y border-black/10 py-6 text-body1-s transition-colors hover:text-black/60"
-            >
-              <span>
-                <span className="kicker block text-black/50">Read the issue</span>
-                AWI Design Solutions, Spring 2024
-              </span>
-              <span className="text-h4-s">↗</span>
-            </a>
+            <>
+              <a
+                href="/portfolio/project/ember-berwyn/"
+                className="mt-14 flex items-center justify-between border-y border-black/10 py-6 text-body1-s transition-colors hover:text-black/60"
+              >
+                <span>
+                  <span className="kicker block text-black/50">View the project</span>
+                  Ember @ Berwyn, Berwyn PA
+                </span>
+                <span className="text-h4-s">↗</span>
+              </a>
+              <a
+                href="https://www.nxtbook.com/nxtbooks/awi/designsolutions_2024spring/index.php?startid=11#/p/Intro"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between border-b border-black/10 py-6 text-body1-s transition-colors hover:text-black/60"
+              >
+                <span>
+                  <span className="kicker block text-black/50">Read the issue</span>
+                  AWI Design Solutions, Spring 2024
+                </span>
+                <span className="text-h4-s">↗</span>
+              </a>
+            </>
           )}
         </div>
       </article>
