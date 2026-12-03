@@ -6,12 +6,13 @@ import {
   FEATURED,
   HERO_PICKS,
   STATEMENT,
+  STATEMENT_SUPPORT,
   photoSrc,
   projectUrl,
   type CinemaImage,
   type CinemaProject,
 } from "./cinema-data"
-import { ClosingCta } from "./ClosingCta"
+import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { AMC_FILM_ID } from "./YouTubeFacade"
 import { projectBySlug } from "./projects"
 
@@ -308,23 +309,11 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         </div>
       </section>
 
-      <section className="brand" data-tone="dark" aria-label="Brand film">
-        {reduce ? (
-          <img src="/media/home/plant.jpg" alt="" />
-        ) : (
-          <video src="/media/home/plant.mp4" poster="/media/home/plant.jpg" autoPlay muted loop playsInline preload="metadata" />
-        )}
-        <button type="button" className="play" onClick={() => setFilmOpen(true)}>
-          <PlayIcon />
-          <span>Play</span>
-        </button>
-      </section>
-
       <section className="statement pad" data-tone="dark">
         <div className="lbl" style={{ marginBottom: 28 }}>
           About us
         </div>
-        <p ref={wordsRef}>
+        <p className="lead" ref={wordsRef}>
           {WORDS.map((word, index) => (
             <span className="w" key={`${word}-${index}`}>
               {word}
@@ -332,6 +321,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
             </span>
           ))}
         </p>
+        <p className="support">{STATEMENT_SUPPORT}</p>
         <div className="row">
           <div className="figs">
             <div>
@@ -359,6 +349,18 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         </div>
       </section>
 
+      <section className="brand" data-tone="dark" aria-label="Brand film">
+        {reduce ? (
+          <img src="/media/home/plant.jpg" alt="" />
+        ) : (
+          <video src="/media/home/plant.mp4" poster="/media/home/plant.jpg" autoPlay muted loop playsInline preload="metadata" />
+        )}
+        <button type="button" className="play" onClick={() => setFilmOpen(true)}>
+          <PlayIcon />
+          <span>Play</span>
+        </button>
+      </section>
+
       <div data-tone="light" id="work">
         <div className="day-head pad">
           <div>
@@ -372,7 +374,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
             </h2>
           </div>
           <p className="rv">
-            Seven projects from the portfolio. Scroll the photos, and the details stay with you.
+            Eight projects from the portfolio. Scroll the photos, and the details stay with you.
           </p>
         </div>
         <section className="split pad" aria-label="Featured projects">
@@ -496,7 +498,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
       </section>
 
       <section data-tone="dark" className="bg-dark-950">
-        <ClosingCta dark />
+        <ClosingCta dark lines={TAGLINE_LINES.A} />
       </section>
 
       {filmOpen ? (
