@@ -11,8 +11,14 @@ const SERVED = [
   "Maryland",
 ]
 
-function Eyebrow({ children }: { children: string }) {
-  return <span className="kicker leading-none text-current">{children}</span>
+function Eyebrow({
+  children,
+  className = "text-current",
+}: {
+  children: string
+  className?: string
+}) {
+  return <span className={`kicker leading-none ${className}`}>{children}</span>
 }
 
 export function ContactPage() {
@@ -39,7 +45,7 @@ export function ContactPage() {
           }}
         />
         <div className="relative mx-auto flex min-h-[70vh] max-w-[1750px] flex-col justify-end px-6 pt-28 pb-10 md:min-h-[84vh] md:px-10 md:pt-32 md:pb-16">
-          <Eyebrow>contact</Eyebrow>
+          <Eyebrow className="text-white">contact</Eyebrow>
           <h1 className="mt-4 max-w-[12ch] text-h2-s leading-[0.95] text-white md:text-h2-m">
             How to Find Us
           </h1>
