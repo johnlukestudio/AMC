@@ -110,6 +110,16 @@ html.reveal-ready .page-reveal h3[class*="text-h3"].is-in {
   transform: none;
 }
 
+/* Contact map: states and the plant and office pins fade in on scroll. */
+.ne-reveal.is-armed .ne-piece {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.ne-reveal.is-armed.is-in .ne-piece {
+  opacity: 1;
+}
+
 /* One small label: 12px, medium, 0.08em, uppercase. Same as RESUME and MESSAGE. */
 .kicker {
   font-size: 12px;
@@ -125,7 +135,8 @@ html.reveal-ready .page-reveal h3[class*="text-h3"].is-in {
   html.reveal-ready .page-reveal h3[class*="text-h2"],
   html.reveal-ready .page-reveal h3[class*="text-h3"],
   .word-reveal.is-armed .w,
-  .stagger.is-armed {
+  .stagger.is-armed,
+  .ne-reveal.is-armed .ne-piece {
     opacity: 1;
     transform: none;
     transition: none;
