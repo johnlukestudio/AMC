@@ -7,8 +7,10 @@ import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { PORTFOLIO_MARQUEE_SIZES } from "./photos"
 
-/* Full-bleed horizontal scroller: items peek past the page margins, while the
-   custom progress bar stays aligned to the 1750px content grid.
+/* Horizontal scroller on the same left edge as the 1750px page grid.
+   The track inset is --g (the content gutter), not a centering lead-in,
+   so the first marker starts flush at rest and the last card can still
+   scroll fully into view. The progress bar uses that same grid.
    Auto-drifts while in view; pauses on hover, focus, or drag.
    Light treatments: scroll-snap + active scale, giant years. */
 type Milestone = {
@@ -309,7 +311,7 @@ function TimelineScroller({ items }: { items: Milestone[] }) {
           snapOn ? "snap-x snap-proximity" : ""
         } ${bar.size < 0.999 ? (dragging ? "cursor-grabbing select-none" : "cursor-grab") : ""}`}
       >
-        <ol className="flex w-max min-w-full px-[max(var(--g),calc(50vw-105px))] py-6 md:px-[max(var(--g),calc(50vw-120px))]">
+        <ol className="flex w-max min-w-full px-[var(--g)] py-6">
           {items.map((t, i) => {
             const above = i % 2 === 1
             const isActive = i === active
