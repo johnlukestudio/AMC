@@ -14,8 +14,6 @@ import { applySeo } from "./seo"
 import { AMC_FILM_ID, YouTubeFacade } from "./YouTubeFacade"
 import { DivisionPage } from "./DivisionsPage"
 import { getPathname, NAVIGATE_EVENT, resolveRoute } from "./routes"
-import { PortfolioImage } from "./PortfolioImage"
-import { PORTFOLIO_CARD_SIZES } from "./photos"
 import { CinemaHome } from "./CinemaHome"
 
 const asset = "/media"
@@ -1219,8 +1217,6 @@ function Footer() {
 }
 
 /* ---------- Contact page ---------- */
-const contactPhoto = "ave-blue-bell" as const
-
 function ContactPage() {
   const [sent, setSent] = useState(false)
   const field =
@@ -1266,12 +1262,14 @@ function ContactPage() {
           </div>
         </div>
         <div className="-mr-6 overflow-hidden md:-mr-10 md:ml-[20%]">
-          <PortfolioImage
-            id={contactPhoto}
-            alt="AMC millwork project exterior"
-            sizes={PORTFOLIO_CARD_SIZES}
-            className="aspect-[4/5] w-full object-cover"
+          <img
+            src={`${asset}/loops/loop06.jpg`}
+            alt="Aerial view of the American Millwork & Cabinetry plant in Emmaus, Pennsylvania"
+            width={1920}
+            height={1080}
+            className="aspect-[4/5] w-full object-cover object-[30%_center]"
             loading="eager"
+            decoding="auto"
           />
         </div>
       </section>
