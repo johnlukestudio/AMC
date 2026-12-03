@@ -217,11 +217,14 @@ header[data-light] nav > div > a {
   background: transparent;
 }
 
-/* The closing CTA stays the large all-caps headline. On a phone the longest
-   approved word (craftsmanship) does not fit the 56px floor, so the size
-   steps down only there. Tracking and case stay on the heading. */
+/* Closing band headline, about a third smaller than the page H1.
+   Phones stay at 28px so REMEMBERED. and CRAFTSMANSHIP. fit one line.
+   Tracking, case, and weight stay on the heading. */
+h2.closing-cta-title {
+  font-size: clamp(28px, 6.7vw, 118px);
+}
 @media (max-width: 639px) {
   h2.closing-cta-title {
-    font-size: 36px;
+    font-size: 28px;
   }
 }

@@ -13,7 +13,7 @@ import {
   type CinemaProject,
 } from "./cinema-data"
 import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
-import { AMC_FILM_ID } from "./YouTubeFacade"
+import { AMC_FILM_ID, AMC_FILM_POSTER } from "./YouTubeFacade"
 import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
@@ -97,7 +97,11 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   const [feature, setFeature] = useState(0)
   const [service, setService] = useState(0)
   const [filmOpen, setFilmOpen] = useState(false)
-  const closeFilm = useRef<HTMLButtonElement>(null)
+  const [filmPlaying, setFilmPlaying] = useState(false)
+  const filmDialogRef = useRef<HTMLDivElement>(null)
+  const closeFilmBtn = useRef<HTMLButtonElement>(null)
+  const filmPlayBtn = useRef<HTMLButtonElement>(null)
+  const filmReturnRef = useRef<HTMLButtonElement>(null)
   const [reduce, setReduce] = useState(false)
   const [tone, setTone] = useState<"dark" | "light">("dark")
   const featureRef = useRef(0)
@@ -231,17 +235,73 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
     }
   }, [reduce])
 
+  function openFilm(opener: HTMLButtonElement) {
+    filmReturnRef.current = opener
+    setFilmPlaying(!reduce)
+    setFilmOpen(true)
+  }
+
+  function closeFilm() {
+    setFilmOpen(false)
+    setFilmPlaying(false)
+  }
+
   useEffect(() => {
     if (!filmOpen) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFilmOpen(false)
+    const dialog = filmDialogRef.current
+    if (!dialog) return
+    const inerted: HTMLElement[] = []
+    let node: HTMLElement | null = dialog
+    while (node.parentElement && node.parentElement !== document.body) {
+      const parent = node.parentElement
+      for (const child of parent.children) {
+        if (child !== node && child instanceof HTMLElement && !child.hasAttribute("inert")) {
+          child.setAttribute("inert", "")
+          inerted.push(child)
+        }
+      }
+      node = parent
     }
+    const html = document.documentElement
+    const prevBody = document.body.style.overflow
+    const prevHtml = html.style.overflow
     document.body.style.overflow = "hidden"
-    window.addEventListener("keydown", onKey)
-    closeFilm.current?.focus()
+    html.style.overflow = "hidden"
+    ;(filmPlayBtn.current ?? closeFilmBtn.current)?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeFilm()
+        return
+      }
+      if (event.key !== "Tab") return
+      const focusable = [...dialog.querySelectorAll<HTMLElement>("button, iframe, a[href], [tabindex]:not([tabindex='-1'])")]
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey && (active === first || !dialog.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    const onFocus = (event: FocusEvent) => {
+      if (dialog.contains(event.target as Node)) return
+      ;(filmPlayBtn.current ?? closeFilmBtn.current)?.focus()
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("focusin", onFocus)
     return () => {
-      document.body.style.overflow = ""
-      window.removeEventListener("keydown", onKey)
+      inerted.forEach((el) => el.removeAttribute("inert"))
+      document.body.style.overflow = prevBody
+      html.style.overflow = prevHtml
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("focusin", onFocus)
+      filmReturnRef.current?.focus()
+      filmReturnRef.current = null
     }
   }, [filmOpen])
 
@@ -344,22 +404,16 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
               <span>Custom fabrication</span>
             </div>
           </div>
-          <a className="btn" href="/about/">
-            Explore more →
-          </a>
+          <div className="actions">
+            <button type="button" className="btn" onClick={(event) => openFilm(event.currentTarget)}>
+              <PlayIcon small />
+              Watch video
+            </button>
+            <a className="btn" href="/about/">
+              Explore more →
+            </a>
+          </div>
         </div>
-      </section>
-
-      <section className="brand" data-tone="dark" aria-label="Brand film">
-        {reduce ? (
-          <img src="/media/home/plant.jpg" alt="" />
-        ) : (
-          <video src="/media/home/plant.mp4" poster="/media/home/plant.jpg" autoPlay muted loop playsInline preload="metadata" />
-        )}
-        <button type="button" className="play" onClick={() => setFilmOpen(true)}>
-          <PlayIcon />
-          <span>Play</span>
-        </button>
       </section>
 
       <div data-tone="light" id="work">
@@ -488,7 +542,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
                   Every detail.
                 </h2>
                 <p>Lehigh Valley, PA · Annapolis, MD · Installed across the Northeast</p>
-                <button type="button" className="film-cta" onClick={() => setFilmOpen(true)}>
+                <button type="button" className="film-cta" onClick={(event) => openFilm(event.currentTarget)}>
                   <PlayIcon />
                   Watch the brand film
                 </button>
@@ -503,17 +557,49 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
       </section>
 
       {filmOpen ? (
-        <div className="film-box" role="dialog" aria-modal="true" aria-label={BRAND_TITLE} onClick={() => setFilmOpen(false)}>
-          <button ref={closeFilm} className="x" type="button" aria-label="Close" onClick={() => setFilmOpen(false)}>
+        <div
+          className="film-box"
+          role="dialog"
+          aria-modal="true"
+          aria-label={BRAND_TITLE}
+          ref={filmDialogRef}
+          onClick={closeFilm}
+        >
+          <button
+            ref={closeFilmBtn}
+            className="x"
+            type="button"
+            aria-label="Close"
+            onClick={(event) => {
+              event.stopPropagation()
+              closeFilm()
+            }}
+          >
             ✕
           </button>
           <div className="frame" onClick={(event) => event.stopPropagation()}>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${AMC_FILM_ID}?autoplay=1&rel=0&modestbranding=1`}
-              title={BRAND_TITLE}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
+            <img src={AMC_FILM_POSTER} alt="" />
+            {filmPlaying ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${AMC_FILM_ID}?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1`}
+                title={BRAND_TITLE}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            ) : (
+              <button
+                ref={filmPlayBtn}
+                type="button"
+                className="poster-play"
+                aria-label={`Play video: ${BRAND_TITLE}`}
+                onClick={() => setFilmPlaying(true)}
+              >
+                <span className="mark">
+                  <PlayIcon />
+                </span>
+              </button>
+            )}
           </div>
         </div>
       ) : null}
@@ -521,9 +607,9 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   )
 }
 
-function PlayIcon() {
+function PlayIcon({ small = false }: { small?: boolean }) {
   return (
-    <svg width="14" height="16" viewBox="0 0 22 26" fill="currentColor" aria-hidden="true">
+    <svg width={small ? 10 : 14} height={small ? 12 : 16} viewBox="0 0 22 26" fill="currentColor" aria-hidden="true">
       <path d="M22 13 0 26V0z" />
     </svg>
   )
