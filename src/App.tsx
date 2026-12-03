@@ -338,7 +338,7 @@ function Header({ overDark = false, tone }: { overDark?: boolean; tone?: "dark" 
             <img
               src={light ? logoWhite : logo}
               alt="American Millwork & Cabinetry"
-              className="h-[26px] w-auto md:h-[31px]"
+              className="h-[32.5px] w-auto md:h-[31px]"
             />
           </a>
           <nav className="hidden items-center gap-8 lg:flex">
