@@ -35,21 +35,16 @@ export function ContactPage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgb(30 30 30 / 0.55) 0%, rgb(30 30 30 / 0.08) 18%, rgb(30 30 30 / 0) 42%, rgb(30 30 30 / 0.28) 70%, rgb(30 30 30 / 0.78) 100%)",
+              "linear-gradient(to bottom, rgb(30 30 30 / 0.5) 0%, rgb(30 30 30 / 0.08) 14%, rgb(30 30 30 / 0) 32%)",
           }}
         />
-        <div className="relative mx-auto flex min-h-[70vh] max-w-[1750px] flex-col justify-end px-6 pt-28 pb-10 md:min-h-[84vh] md:px-10 md:pt-32 md:pb-16">
-          <Eyebrow>contact</Eyebrow>
-          <h1 className="mt-4 max-w-[12ch] text-h2-s leading-[0.95] text-white md:text-h2-m">
-            How to Find Us
-          </h1>
-          <p className="mt-5 max-w-[36ch] text-body1-s leading-[1.5] text-white/80">
-            Shop and main office in the Lehigh Valley, Pennsylvania.
-          </p>
-        </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1750px] items-start gap-12 px-6 py-16 md:grid-cols-2 md:gap-20 md:px-10 md:py-28">
+      <section className="mx-auto max-w-[1750px] px-6 pt-14 pb-16 md:px-10 md:pt-20 md:pb-28">
+        <h1 className="max-w-[12ch] text-h2-s leading-[0.95] text-dark-950 md:text-h2-m">
+          How to Find Us
+        </h1>
+        <div className="mt-10 grid items-start gap-12 md:mt-14 md:grid-cols-2 md:gap-20">
         <div className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
           {sent ? (
             <p
@@ -172,6 +167,7 @@ export function ContactPage() {
               </dd>
             </div>
           </dl>
+        </div>
         </div>
       </section>
 
