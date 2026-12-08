@@ -40,6 +40,31 @@ function slideMeta(project: CinemaProject) {
   return location ? `${project.work} · ${heroLocation(location)}` : project.work
 }
 
+/** Last word and chevron stay together if a long project name wraps. */
+function HeroProjectName({ name }: { name: string }) {
+  const words = name.trim().split(/\s+/)
+  const last = words.pop() ?? name
+  const lead = words.join(" ")
+  return (
+    <>
+      {lead ? <>{lead} </> : null}
+      <span className="pname-end">
+        {last}
+        <svg className="parrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path
+            d="M3.15 1.35 13.15 8 3.15 14.65"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.55"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+    </>
+  )
+}
+
 function StatCount({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [display, setDisplay] = useState(value)
@@ -353,7 +378,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
           </div>
           <div className="now">
             <a className="pname" href={projectUrl(hero.slug)}>
-              {hero.name}
+              <HeroProjectName name={hero.name} />
             </a>
             <div className="pmeta">{slideMeta(hero)}</div>
             <div className="bars">

@@ -199,10 +199,31 @@
 
 .cinema .now .pname {
   display: block;
+  width: fit-content;
+  max-width: 100%;
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.02em;
   margin: 0 0 2px;
+}
+
+.cinema .now .pname-end {
+  white-space: nowrap;
+}
+
+.cinema .now .parrow {
+  display: inline-block;
+  width: 15px;
+  height: 16px;
+  margin-left: 8px;
+  /* Bottom of the chevron sits on the type baseline, so it lines up with the capitals. */
+  vertical-align: baseline;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.cinema .now .pname:hover .parrow,
+.cinema .now .pname:focus-visible .parrow {
+  transform: translateX(3px);
 }
 
 .cinema .now .pmeta {
