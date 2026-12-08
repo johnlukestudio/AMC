@@ -18,7 +18,13 @@ import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
 const SLIDE_MS = 6500
+const SWIPE_SLOP_PX = 12
+const HERO_SWIPE_PX = 48
 const BRAND_TITLE = "Who We Are | American Millwork & Cabinetry, Custom Millwork Since 2002"
+
+function directPointer(event: PointerEvent) {
+  return event.isPrimary && (event.pointerType === "touch" || event.pointerType === "pen")
+}
 
 function pad(n: number) {
   return String(n).padStart(2, "0")
@@ -123,6 +129,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   const wordsRef = useRef<HTMLParagraphElement>(null)
   const picsRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
   const [slide, setSlide] = useState(0)
   const [feature, setFeature] = useState(0)
   const [service, setService] = useState(0)
@@ -172,6 +179,104 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
     const id = window.setTimeout(() => setSlide((current) => (current + 1) % HERO_PICKS.length), SLIDE_MS)
     return () => window.clearTimeout(id)
   }, [slide, reduce])
+
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return
+    const count = HERO_PICKS.length
+    let tracking = false
+    let horizontal = false
+    let pointerId = -1
+    let startX = 0
+    let startY = 0
+    let dx = 0
+    let suppressClick = false
+    let suppressTimer = 0
+
+    const armSuppress = () => {
+      suppressClick = true
+      window.clearTimeout(suppressTimer)
+      suppressTimer = window.setTimeout(() => {
+        suppressClick = false
+      }, 700)
+    }
+
+    const reset = () => {
+      tracking = false
+      horizontal = false
+      pointerId = -1
+    }
+
+    const classify = (event: PointerEvent) => {
+      if (!tracking || event.pointerId !== pointerId) return
+      dx = event.clientX - startX
+      const dy = event.clientY - startY
+      if (horizontal) return
+      if (Math.abs(dx) < SWIPE_SLOP_PX && Math.abs(dy) < SWIPE_SLOP_PX) return
+      if (Math.abs(dx) < Math.abs(dy) * 1.25) {
+        tracking = false
+        return
+      }
+      horizontal = true
+      try {
+        hero.setPointerCapture(event.pointerId)
+      } catch {
+        // The pointer can end before the browser accepts capture.
+      }
+    }
+
+    const onDown = (event: PointerEvent) => {
+      if (!directPointer(event)) return
+      // A swipe from the left edge belongs to the browser back gesture.
+      if (event.clientX < 24) return
+      pointerId = event.pointerId
+      startX = event.clientX
+      startY = event.clientY
+      dx = 0
+      tracking = true
+      horizontal = false
+    }
+
+    const onUp = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return
+      classify(event)
+      if (tracking && horizontal) {
+        armSuppress()
+        if (Math.abs(dx) >= HERO_SWIPE_PX) {
+          const dir = dx < 0 ? 1 : -1
+          setSlide((current) => (current + dir + count) % count)
+        }
+      }
+      reset()
+    }
+
+    const onCancel = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return
+      reset()
+    }
+
+    const onClick = (event: MouseEvent) => {
+      if (!suppressClick) return
+      suppressClick = false
+      window.clearTimeout(suppressTimer)
+      event.preventDefault()
+      event.stopPropagation()
+    }
+
+    hero.addEventListener("pointerdown", onDown)
+    hero.addEventListener("pointermove", classify)
+    hero.addEventListener("pointerup", onUp)
+    hero.addEventListener("pointercancel", onCancel)
+    hero.addEventListener("click", onClick, true)
+    return () => {
+      window.clearTimeout(suppressTimer)
+      hero.removeEventListener("pointerdown", onDown)
+      hero.removeEventListener("pointermove", classify)
+      hero.removeEventListener("pointerup", onUp)
+      hero.removeEventListener("pointercancel", onCancel)
+      hero.removeEventListener("click", onClick, true)
+    }
+  }, [])
 
   useEffect(() => {
     const root = rootRef.current
@@ -353,13 +458,20 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   })
   return (
     <div className="cinema" ref={rootRef} data-tone={tone}>
-      <section className="hero" data-tone="dark" aria-roledescription="carousel" aria-label="Selected projects">
+      <section
+        className="hero"
+        ref={heroRef}
+        data-tone="dark"
+        aria-roledescription="carousel"
+        aria-label="Selected projects"
+      >
         <div>
           {HERO_PICKS.map((project, index) => (
             <div className={index === slide ? "slide on" : "slide"} key={project.slug}>
               <img
                 src={photoSrc(project.photos[0])}
                 alt={index === slide ? project.name : ""}
+                draggable={false}
                 fetchPriority={index === 0 ? "high" : "auto"}
               />
             </div>
@@ -646,15 +758,216 @@ function PlayIcon({ small = false }: { small?: boolean }) {
 }
 
 function Marquee({ images, reverse = false }: { images: CinemaImage[]; reverse?: boolean }) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const viewport = viewportRef.current
+    const track = trackRef.current
+    if (!viewport || !track) return
+
+    const duration = reverse ? 95 : 80
+    const direction = reverse ? 1 : -1
+    const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const fineHoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
+    let reduce = reduceQuery.matches
+    let span = 1
+    let offset = 0
+    let hover = fineHoverQuery.matches && viewport.matches(":hover")
+    let dragging = false
+    let inView = true
+    let raf = 0
+    let last = performance.now()
+    let tracking = false
+    let horizontal = false
+    let pointerId = -1
+    let startX = 0
+    let startY = 0
+    let startOffset = 0
+    let suppressClick = false
+    let suppressTimer = 0
+    let touchedAt = 0
+
+    const measure = () => {
+      const width = track.offsetWidth
+      span = width > 1 ? width / 2 : 1
+    }
+
+    const wrap = (x: number) => {
+      let n = x % span
+      if (n > 0) n -= span
+      if (n <= -span) n += span
+      return n
+    }
+
+    const readX = () => {
+      const value = getComputedStyle(track).transform
+      if (!value || value === "none") return 0
+      return new DOMMatrix(value).m41
+    }
+
+    const paint = () => {
+      track.style.transform = `translate3d(${offset}px,0,0)`
+    }
+
+    // Continue from the CSS marquee's current frame, then drive the same drift in script
+    // so a finger can move the strip and let go without a jump.
+    measure()
+    offset = wrap(readX())
+    track.style.animation = "none"
+    paint()
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      if (!reduce && !hover && !dragging) {
+        offset = wrap(offset + (span / duration) * direction * dt)
+        if (inView) paint()
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      if (inView) paint()
+    })
+    io.observe(viewport)
+
+    const ro = new ResizeObserver(() => {
+      measure()
+      offset = wrap(offset)
+      if (inView) paint()
+    })
+    ro.observe(track)
+
+    const onReduce = () => {
+      reduce = reduceQuery.matches
+    }
+
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return
+      if (performance.now() - touchedAt < 700) return
+      hover = true
+    }
+
+    const onLeave = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return
+      hover = false
+    }
+
+    const armSuppress = () => {
+      suppressClick = true
+      window.clearTimeout(suppressTimer)
+      suppressTimer = window.setTimeout(() => {
+        suppressClick = false
+      }, 700)
+    }
+
+    const endGesture = (suppress: boolean) => {
+      if (suppress && horizontal) armSuppress()
+      dragging = false
+      horizontal = false
+      tracking = false
+      pointerId = -1
+    }
+
+    const onDown = (event: PointerEvent) => {
+      if (!directPointer(event)) return
+      if (tracking) endGesture(false)
+      touchedAt = performance.now()
+      hover = false
+      pointerId = event.pointerId
+      startX = event.clientX
+      startY = event.clientY
+      startOffset = offset
+      tracking = true
+      horizontal = false
+    }
+
+    const follow = (event: PointerEvent) => {
+      if (!tracking || event.pointerId !== pointerId) return
+      const dx = event.clientX - startX
+      const dy = event.clientY - startY
+      if (!horizontal) {
+        if (Math.abs(dx) < SWIPE_SLOP_PX && Math.abs(dy) < SWIPE_SLOP_PX) return
+        if (Math.abs(dx) < Math.abs(dy) * 1.25) {
+          tracking = false
+          return
+        }
+        horizontal = true
+        dragging = true
+        try {
+          viewport.setPointerCapture(event.pointerId)
+        } catch {
+          // The pointer can end before the browser accepts capture.
+        }
+      }
+      offset = wrap(startOffset + dx)
+      paint()
+    }
+
+    const onUp = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return
+      follow(event)
+      endGesture(true)
+    }
+
+    const onCancel = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return
+      endGesture(false)
+    }
+
+    const onClick = (event: MouseEvent) => {
+      if (!suppressClick) return
+      suppressClick = false
+      window.clearTimeout(suppressTimer)
+      event.preventDefault()
+      event.stopPropagation()
+    }
+
+    reduceQuery.addEventListener("change", onReduce)
+    viewport.addEventListener("pointerenter", onEnter)
+    viewport.addEventListener("pointerleave", onLeave)
+    viewport.addEventListener("pointerdown", onDown)
+    viewport.addEventListener("pointermove", follow)
+    viewport.addEventListener("pointerup", onUp)
+    viewport.addEventListener("pointercancel", onCancel)
+    viewport.addEventListener("click", onClick, true)
+    raf = requestAnimationFrame(tick)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(suppressTimer)
+      reduceQuery.removeEventListener("change", onReduce)
+      io.disconnect()
+      ro.disconnect()
+      viewport.removeEventListener("pointerenter", onEnter)
+      viewport.removeEventListener("pointerleave", onLeave)
+      viewport.removeEventListener("pointerdown", onDown)
+      viewport.removeEventListener("pointermove", follow)
+      viewport.removeEventListener("pointerup", onUp)
+      viewport.removeEventListener("pointercancel", onCancel)
+      viewport.removeEventListener("click", onClick, true)
+      track.style.animation = ""
+      track.style.transform = ""
+    }
+  }, [reverse])
+
   const tiles = (copy: "a" | "b") =>
     images.map((image) => (
-      <a key={`${copy}-${image.src}`} href={projectUrl(image.project.slug)} aria-hidden={copy === "b" ? true : undefined} tabIndex={copy === "b" ? -1 : undefined}>
-        <img loading="lazy" src={image.src} alt={copy === "a" ? image.project.name : ""} />
+      <a
+        key={`${copy}-${image.src}`}
+        href={projectUrl(image.project.slug)}
+        aria-hidden={copy === "b" ? true : undefined}
+        tabIndex={copy === "b" ? -1 : undefined}
+      >
+        <img loading="lazy" src={image.src} alt={copy === "a" ? image.project.name : ""} draggable={false} />
       </a>
     ))
+
   return (
-    <div className={reverse ? "m rev" : "m"}>
-      <div className="t">
+    <div className={reverse ? "m rev" : "m"} ref={viewportRef}>
+      <div className="t" ref={trackRef}>
         {tiles("a")}
         {tiles("b")}
       </div>
