@@ -6,6 +6,7 @@ import path from 'node:path'
 import type { ServerResponse } from 'node:http'
 
 import siteConfiguration from './.figma/make/site.json'
+import { GA_MEASUREMENT_ID } from './src/analytics.ts'
 import { robotsTxt } from './src/launch.ts'
 import { ALIASES, aliasTarget, normalizePath, publicPath } from './src/routes.ts'
 
@@ -94,11 +95,67 @@ function redirect(res: ServerResponse, location: string) {
   res.end()
 }
 
+/**
+ * Local stand-in for public/forms/send.php. It checks the same fields and
+ * never sends mail. The host script is what delivers to info@amcmillwork.com.
+ */
+function previewForm(req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) {
+  const url = (req.url || '').split('?')[0]
+  if (url !== '/forms/send.php') return next()
+  const fail = (status: number, error: string) => {
+    res.statusCode = status
+    res.setHeader('Content-Type', 'application/json; charset=UTF-8')
+    res.setHeader('X-AMC-Form', 'local-preview')
+    res.end(JSON.stringify({ ok: false, error }))
+  }
+  if (req.method !== 'POST') return fail(405, 'Use the form on the site to send a message.')
+  const chunks: Buffer[] = []
+  req.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)))
+  req.on('end', () => {
+    const body = Buffer.concat(chunks).toString('utf8')
+    const field = (name: string) => {
+      const marker = `name="${name}"`
+      const at = body.indexOf(marker)
+      if (at < 0) return ''
+      const rest = body.slice(at)
+      const split = rest.indexOf('\r\n\r\n')
+      if (split < 0) return ''
+      return rest.slice(split + 4).split('\r\n')[0] ?? ''
+    }
+    const resumeAt = body.indexOf('name="resume"')
+    const resumeName = resumeAt >= 0 ? (/filename="([^"]*)"/.exec(body.slice(resumeAt, resumeAt + 400))?.[1] ?? '') : ''
+    if (field('website').trim()) {
+      res.statusCode = 200
+      res.setHeader('Content-Type', 'application/json; charset=UTF-8')
+      res.setHeader('X-AMC-Form', 'local-preview')
+      res.end(JSON.stringify({ ok: true }))
+      return
+    }
+    const started = Number(field('started'))
+    const age = Math.floor(Date.now() / 1000) - started
+    if (!started || age < 3 || age > 172800) return fail(400, 'Please wait a moment and try again.')
+    const email = field('email').trim()
+    const kind = field('form')
+    if (!field('name').trim() || !email || !field('message').trim() || (kind !== 'contact' && kind !== 'careers')) {
+      return fail(400, 'Check the required fields and try again.')
+    }
+    if (kind === 'careers' && !resumeName) return fail(400, 'Add a resume as a PDF, DOC, or DOCX under 10 MB.')
+    if (email === 'fail@example.com') {
+      return fail(502, "We couldn't send that. Please try again, or email info@amcmillwork.com.")
+    }
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'application/json; charset=UTF-8')
+    res.setHeader('X-AMC-Form', 'local-preview')
+    res.end(JSON.stringify({ ok: true }))
+  })
+}
+
 /** Dev/preview redirects for aliases, plus preview serving of prerendered HTML. */
 function amcRouting(): Plugin {
   const hashScript = `<script data-amc-hash-redirect>(function(){var aliases=${JSON.stringify(ALIASES)};var h=location.hash||"";if(h.slice(0,2)!=="#/")return;var rest=h.slice(1),anchor="",cut=rest.indexOf("#");if(cut>=0){anchor=rest.slice(cut);rest=rest.slice(0,cut)}var q=rest.indexOf("?"),search=q>=0?rest.slice(q):"",path=q>=0?rest.slice(0,q):rest;if(!path||path.charAt(0)!=="/")path="/"+path;if(path.length>1)path=path.replace(/\\/+$/,"");if(aliases[path])path=aliases[path];if(path.length>1&&path.charAt(path.length-1)!=="/")path+="/";location.replace(path+search+anchor)})();</script>`
 
   const onDev: Connect.NextHandleFunction = (req, res, next) => {
+    if ((req.url || '').split('?')[0] === '/forms/send.php') return previewForm(req, res, next)
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)
@@ -111,6 +168,7 @@ function amcRouting(): Plugin {
   }
 
   const onPreview: Connect.NextHandleFunction = (req, res, next) => {
+    if ((req.url || '').split('?')[0] === '/forms/send.php') return previewForm(req, res, next)
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)
@@ -201,12 +259,16 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const favicon = config.icons?.icon ?? ''
   const socialImage = config.openGraph?.image ?? ''
   const language = sanitizeHtmlValue(config.language) || 'en'
-  const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
+  const configuredAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
+  const googleAnalyticsId = sanitizeHtmlValue(GA_MEASUREMENT_ID)
+  if (configuredAnalyticsId && configuredAnalyticsId !== googleAnalyticsId) {
+    throw new Error(`site.json analytics id ${configuredAnalyticsId} does not match ${googleAnalyticsId}`)
+  }
   const headStart = config.customScripts?.headStart ?? ''
   const headEnd = config.customScripts?.headEnd ?? ''
   const bodyStart = config.customScripts?.bodyStart ?? ''
   const bodyEnd = config.customScripts?.bodyEnd ?? ''
-  const robotsBody = config.robots?.index === false ? robotsTxt() : ''
+  const robotsBody = robotsTxt()
 
   return {
     name: 'figma-site-configuration',
@@ -278,7 +340,11 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', ${JSON.stringify(googleAnalyticsId)});
+  gtag('config', ${JSON.stringify(googleAnalyticsId)}, {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
 `,
               injectTo: 'head',
             },

@@ -10,6 +10,7 @@ import {
 } from "./SeoPages"
 import { ArticlePage, NewsPage } from "./NewsPage"
 import { ServiceDetail, ServicesOverview, useRowReveal } from "./ServicesPage"
+import { trackPageView } from "./analytics"
 import { applySeo } from "./seo"
 import { AMC_FILM_ID, YouTubeFacade } from "./YouTubeFacade"
 import { DivisionPage } from "./DivisionsPage"
@@ -1328,6 +1329,7 @@ export default function App() {
   const pageRef = useHeadingReveal(!home, route.pathname)
   useEffect(() => {
     applySeo(route.pathname)
+    trackPageView()
   }, [route.pathname])
   useEffect(() => {
     if (!home) setHomeTone("dark")

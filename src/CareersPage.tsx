@@ -1,12 +1,13 @@
 import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
 import { Eyebrow, OutlineButton } from "./App"
+import { FormError, FormGuards, useSiteForm } from "./form-submit"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 
 const field =
   "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-body2-s text-black outline-none transition placeholder:text-black/30 hover:border-black/40 focus:border-dark-950 focus:ring-4 focus:ring-green-100"
 
-const MAX_BYTES = 50 * 1024 * 1024
+const MAX_BYTES = 10 * 1024 * 1024
 
 const RECRUITING_VIDEO_ID = "isCjg7Zgrjs"
 const RECRUITING_VIDEO_TITLE = "Careers at American Millwork & Cabinetry | Now Hiring in Lehigh Valley, PA"
@@ -46,9 +47,9 @@ const CULTURE = [
 ]
 
 export function CareersPage() {
-  const [sent, setSent] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
+  const { sent, error, pending, onSubmit } = useSiteForm(() => fileError)
 
   return (
     <>
@@ -177,13 +178,8 @@ export function CareersPage() {
             Thanks, your application is in. Our team will review it and get back to you shortly.
           </p>
         ) : (
-          <form
-            className="mt-8 flex flex-col gap-6"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (!fileError) setSent(true)
-            }}
-          >
+          <form className="mt-8 flex flex-col gap-6" onSubmit={onSubmit}>
+            <FormGuards form="careers" />
             <div>
               <label htmlFor="apply-name" className="mb-2 block kicker text-dark-950">Name<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <input id="apply-name" required name="name" autoComplete="name" placeholder="Jane Smith" className={field} />
@@ -214,19 +210,25 @@ export function CareersPage() {
                   onChange={(e) => {
                     const f = e.target.files?.[0] ?? null
                     setFile(f)
-                    setFileError(f && f.size > MAX_BYTES ? "File exceeds 50 MB." : "")
+                    setFileError(f && f.size > MAX_BYTES ? "File exceeds 10 MB." : "")
                   }}
                 />
               </label>
-              <p id="apply-resume-help" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">Accepted file types: PDF, DOC, DOCX. Max file size: 50 MB.</p>
+              <p id="apply-resume-help" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">Accepted file types: PDF, DOC, DOCX. Max file size: 10 MB.</p>
               {fileError && <p role="alert" className="mt-1.5 text-[14px] font-normal normal-case leading-snug tracking-normal text-gold-800">{fileError}</p>}
             </div>
             <div>
               <label htmlFor="apply-message" className="mb-2 block kicker text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <textarea id="apply-message" required name="message" placeholder="Tell us about your experience or the role you want" rows={5} className={`${field} resize-y`} />
             </div>
-            <button type="submit" className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200">
-              Submit application
+            <FormError>{error}</FormError>
+            <button
+              type="submit"
+              disabled={pending}
+              aria-busy={pending}
+              className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200 disabled:cursor-wait disabled:opacity-70"
+            >
+              {pending ? "Sending…" : "Submit application"}
             </button>
           </form>
         )}

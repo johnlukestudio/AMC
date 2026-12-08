@@ -341,7 +341,7 @@ function removeMeta(attr: "name" | "property", key: string) {
   document.head.querySelector(`meta[${attr}="${key}"]`)?.remove()
 }
 
-/** Update document title and meta tags for the current path. Keeps noindex. */
+/** Update document title and meta tags for the current path. */
 export function applySeo(pathname: string) {
   const { title, description, canonical, image, type } = seoForPath(pathname)
   const route = resolveRoute(pathname)

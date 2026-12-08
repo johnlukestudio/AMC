@@ -3,7 +3,10 @@
   "description": "American Millwork & Cabinetry builds custom architectural millwork, cabinetry and countertops in the Lehigh Valley, PA. Founded in 2002.",
   "language": "en",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "analytics": {
+    "googleAnalyticsId": "G-S3E18PTBY9"
   },
   "openGraph": {
     "image": "/media/factory/bc70d6ea_image.png"
