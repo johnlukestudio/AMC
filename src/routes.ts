@@ -1,4 +1,4 @@
-/** Path routing for the beta site. Hash URLs (#/about) never reach the server. */
+/** Path routing. Hash URLs (#/about) never reach the server. */
 
 import { SITE_LAUNCH } from "./launch"
 import { projectPathnames, PROJECTS } from "./projects"

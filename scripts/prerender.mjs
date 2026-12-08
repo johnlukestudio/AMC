@@ -1,6 +1,7 @@
 import { createServer } from "vite"
 import fs from "node:fs"
 import path from "node:path"
+import { loadLegacyRedirects } from "./legacy-redirects.mjs"
 
 const dist = path.resolve("dist")
 const templatePath = path.join(dist, "index.html")
@@ -39,7 +40,7 @@ function stripMeta(html, attr, key) {
   return html.replace(re, "")
 }
 
-function applyHead(html, seo, jsonLd) {
+function applyHead(html, seo, jsonLd, robots) {
   let next = html.replace(
     /<title>[^<]*<\/title>/,
     `<title>${escapeText(seo.title)}</title>`,
@@ -59,10 +60,13 @@ function applyHead(html, seo, jsonLd) {
   next = next.replace(/\s*<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "")
 
   const tags = [
+    `<meta name="robots" content="${escapeAttr(robots)}" />`,
     `<meta name="description" content="${escapeAttr(seo.description)}" />`,
     `<meta property="og:title" content="${escapeAttr(seo.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(seo.description)}" />`,
-    `<meta property="og:type" content="${seo.type === "article" ? "article" : "website"}" />`,
+    `<meta property="og:type" content="${
+      seo.type === "article" ? "article" : "website"
+    }" />`,
     `<meta property="og:site_name" content="American Millwork &amp; Cabinetry" />`,
     `<meta name="twitter:title" content="${escapeAttr(seo.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(seo.description)}" />`,
@@ -75,7 +79,9 @@ function applyHead(html, seo, jsonLd) {
   }
   if (seo.image) {
     tags.push(`<meta property="og:image" content="${escapeAttr(seo.image)}" />`)
-    tags.push(`<meta name="twitter:image" content="${escapeAttr(seo.image)}" />`)
+    tags.push(
+      `<meta name="twitter:image" content="${escapeAttr(seo.image)}" />`,
+    )
   }
   for (const block of jsonLd) {
     tags.push(
@@ -94,9 +100,18 @@ function writeHtml(file, html) {
 
 try {
   const { render } = await vite.ssrLoadModule("/src/entry-server.tsx")
-  const { listIndexablePaths, listPrerenderPaths, absoluteUrl, ALIASES, publicPath } =
-    await vite.ssrLoadModule("/src/routes.ts")
+  const {
+    listIndexablePaths,
+    listPrerenderPaths,
+    absoluteUrl,
+    ALIASES,
+    publicPath,
+    normalizePath,
+  } = await vite.ssrLoadModule("/src/routes.ts")
   const { seoForPath, jsonLdForPath } = await vite.ssrLoadModule("/src/seo.ts")
+  const { ROBOTS_META, SITE_LAUNCH } =
+    await vite.ssrLoadModule("/src/launch.ts")
+  const { GA_MEASUREMENT_ID } = await vite.ssrLoadModule("/src/analytics.ts")
 
   const indexable = listIndexablePaths()
   const paths = listPrerenderPaths()
@@ -107,6 +122,34 @@ try {
   }
   if (!paths.includes("/concepts/5")) {
     throw new Error("Option 5 was not added to the prerender list")
+  }
+  if (
+    !SITE_LAUNCH.indexable ||
+    SITE_LAUNCH.origin !== "https://amcmillwork.com"
+  ) {
+    throw new Error("Launch switch is not set to the live apex origin")
+  }
+  if (
+    !template.includes(GA_MEASUREMENT_ID) ||
+    !template.includes("send_page_view: false")
+  ) {
+    throw new Error("GA4 snippet missing from the HTML shell")
+  }
+  if (
+    template.includes("allow_ad_personalization_signals: true") ||
+    template.includes("AW-")
+  ) {
+    throw new Error("Ads tag found in the HTML shell")
+  }
+  const robotsFile = fs.readFileSync(path.join(dist, "robots.txt"), "utf8")
+  if (
+    !robotsFile.includes("Allow: /") ||
+    !robotsFile.includes("Sitemap: https://amcmillwork.com/sitemap.xml")
+  ) {
+    throw new Error(`robots.txt is not ready to index:\n${robotsFile}`)
+  }
+  if (robotsFile.includes("Disallow: /")) {
+    throw new Error("robots.txt still disallows the site")
   }
 
   for (const pathname of paths) {
@@ -123,19 +166,10 @@ try {
     )
     if (!html.includes(body.slice(0, 40)))
       throw new Error(`Failed to inject markup for ${pathname}`)
-    html = applyHead(html, seo, jsonLdForPath(pathname))
-    if (pathname.startsWith("/concepts")) {
-      html = html.replace(
-        /<meta\s+name=["']robots["']\s+content=["'][^"']*["']\s*\/?>/i,
-        '<meta name="robots" content="noindex, nofollow" />',
-      )
-      if (!html.includes('name="robots" content="noindex, nofollow"')) {
-        html = html.replace(
-          "</head>",
-          `    <meta name="robots" content="noindex, nofollow" />\n</head>`,
-        )
-      }
-    }
+    const robots = pathname.startsWith("/concepts")
+      ? "noindex, nofollow"
+      : ROBOTS_META
+    html = applyHead(html, seo, jsonLdForPath(pathname), robots)
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
     if (decode(title ?? "") !== seo.title) {
       throw new Error(
@@ -145,8 +179,17 @@ try {
     if (!html.includes(`rel="canonical" href="${seo.canonical}"`)) {
       throw new Error(`Canonical missing for ${pathname}`)
     }
-    if (!html.includes('name="robots" content="noindex, nofollow"')) {
-      throw new Error(`robots noindex missing for ${pathname}`)
+    const expectedRobots = pathname.startsWith("/concepts")
+      ? "noindex, nofollow"
+      : ROBOTS_META
+    if (!html.includes(`name="robots" content="${expectedRobots}"`)) {
+      throw new Error(`robots meta for ${pathname} is not ${expectedRobots}`)
+    }
+    if (html.includes("beta.amcmillwork.com")) {
+      throw new Error(`beta origin still present in ${pathname}`)
+    }
+    if (!html.includes(GA_MEASUREMENT_ID)) {
+      throw new Error(`GA4 snippet missing for ${pathname}`)
     }
     const file =
       pathname === "/"
@@ -161,22 +204,97 @@ try {
     /<div id="root">\s*<\/div>/,
     `<div id="root">${notFoundBody}</div>`,
   )
-  notFoundHtml = applyHead(notFoundHtml, notFoundSeo, jsonLdForPath("/404"))
+  notFoundHtml = applyHead(
+    notFoundHtml,
+    notFoundSeo,
+    jsonLdForPath("/404"),
+    "noindex, nofollow",
+  )
   if (!notFoundHtml.includes("Page Not Found"))
     throw new Error("404 page is missing its heading")
   writeHtml(path.join(dist, "404.html"), notFoundHtml)
 
-  for (const [from, to] of Object.entries(ALIASES)) {
-    const dest = publicPath(to)
-    const php = `<?php
-header("Location: ${dest}", true, 301);
+  const realPages = new Set(paths.map((pathname) => normalizePath(pathname)))
+  const indexableTargets = new Set(
+    indexable.map((pathname) => publicPath(pathname)),
+  )
+  const written = new Map()
+
+  function redirectPhp(location) {
+    const safe =
+      location === "/" ||
+      /^\/(?:[A-Za-z0-9._~-]+\/)+(?:#[A-Za-z0-9._~-]+)?$/.test(location)
+    if (!safe) throw new Error(`Unsafe redirect target: ${location}`)
+    return `<?php
+header("Location: ${location}", true, 301);
 header("X-Robots-Tag: noindex");
+header("Cache-Control: public, max-age=86400");
 exit;
 `
-    const file = path.join(dist, from.slice(1), "index.php")
+  }
+
+  function gonePhp() {
+    return `<?php
+http_response_code(410);
+header("Content-Type: text/plain; charset=UTF-8");
+header("X-Robots-Tag: noindex");
+header("Cache-Control: no-store");
+echo "Gone\\n";
+`
+  }
+
+  function writeStatusPhp(fromPath, php) {
+    const rel = fromPath.replace(/^\/|\/$/g, "")
+    if (!rel || rel.includes("..") || rel.includes("\\")) {
+      throw new Error(`Unsafe redirect path: ${fromPath}`)
+    }
+    if (realPages.has(normalizePath(fromPath))) {
+      throw new Error(`Redirect would hide a real page: ${fromPath}`)
+    }
+    const file = path.join(dist, rel, "index.php")
+    const html = path.join(dist, rel, "index.html")
+    if (fs.existsSync(html))
+      throw new Error(`Redirect would hide HTML: ${fromPath}`)
+    const previous = written.get(file)
+    if (previous && previous !== php)
+      throw new Error(`Conflicting redirect for ${fromPath}`)
     fs.mkdirSync(path.dirname(file), { recursive: true })
     fs.writeFileSync(file, php)
+    written.set(file, php)
   }
+
+  for (const [from, to] of Object.entries(ALIASES)) {
+    writeStatusPhp(from, redirectPhp(publicPath(to)))
+  }
+
+  const legacy = loadLegacyRedirects(
+    path.resolve("deploy/wordpress-redirects.csv"),
+  )
+  const legacySources = new Set(
+    [...legacy.redirects.map((rule) => rule.from), ...legacy.gone].map((from) =>
+      normalizePath(from),
+    ),
+  )
+  for (const rule of legacy.redirects) {
+    const target = rule.to.split("#")[0]
+    if (target === "/" || !indexableTargets.has(target)) {
+      throw new Error(
+        `Legacy redirect ${rule.from} points at unknown ${rule.to}`,
+      )
+    }
+    if (legacySources.has(normalizePath(target))) {
+      throw new Error(`Legacy redirect chain ${rule.from} -> ${rule.to}`)
+    }
+    writeStatusPhp(rule.from, redirectPhp(rule.to))
+  }
+  for (const from of legacy.gone) writeStatusPhp(from, gonePhp())
+  const company = legacy.untouched.find(
+    (item) => item.from === "/company-directory/",
+  )
+  if (!company) throw new Error("company-directory was given a destination")
+  console.log(
+    `Legacy URLs: ${legacy.redirects.length} redirects, ${legacy.gone.length} gone, ${legacy.untouched.length} left alone`,
+  )
 
   const urls = indexable
     .map((pathname) => `  <url><loc>${absoluteUrl(pathname)}</loc></url>`)
@@ -185,6 +303,12 @@ exit;
     throw new Error("Option pages must stay out of the sitemap")
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+  if (
+    sitemap.includes("beta.amcmillwork.com") ||
+    !sitemap.includes("https://amcmillwork.com/")
+  ) {
+    throw new Error("Sitemap origin is not https://amcmillwork.com")
+  }
   fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap)
   console.log(`Prerendered ${paths.length} routes + 404, wrote sitemap.xml`)
 } finally {

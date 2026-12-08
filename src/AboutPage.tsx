@@ -688,7 +688,7 @@ export function AboutPage() {
       </section>
 
       {/* Leadership team */}
-      <section className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
+      <section id="leadership" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Eyebrow>Leadership team</Eyebrow>
           <h2 className="max-w-[520px] text-h3-s leading-[1.1] md:text-right md:text-h3-m xl:text-h3-l">The people behind the shop.</h2>
@@ -746,7 +746,7 @@ export function AboutPage() {
       </section>
 
       {/* Certifications */}
-      <section className="mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
+      <section id="certifications" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 py-24 md:px-10 md:py-32">
         <div className="grid gap-10 md:grid-cols-[35%_1fr]">
           <Eyebrow>Certifications &amp; Recognition</Eyebrow>
           <ul>

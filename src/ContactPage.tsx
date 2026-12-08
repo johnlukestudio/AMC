@@ -1,5 +1,5 @@
-import { useState } from "react"
 import { NortheastMap } from "./NortheastMap"
+import { FormError, FormGuards, useSiteForm } from "./form-submit"
 
 const asset = "/media"
 const MAPS_HREF = "https://maps.google.com/?q=840+Broad+St+Emmaus+PA+18049"
@@ -16,7 +16,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 export function ContactPage() {
-  const [sent, setSent] = useState(false)
+  const { sent, error, pending, onSubmit } = useSiteForm()
   const field =
     "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-body2-s text-black outline-none transition placeholder:text-black/30 hover:border-black/40 focus:border-dark-950 focus:ring-4 focus:ring-green-100"
   return (
@@ -56,13 +56,8 @@ export function ContactPage() {
               shortly.
             </p>
           ) : (
-            <form
-              className="flex flex-col gap-6"
-              onSubmit={(e) => {
-                e.preventDefault()
-                setSent(true)
-              }}
-            >
+            <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+              <FormGuards form="contact" />
               <div>
                 <label
                   htmlFor="contact-name"
@@ -121,11 +116,14 @@ export function ContactPage() {
                   className={`${field} resize-y`}
                 />
               </div>
+              <FormError>{error}</FormError>
               <button
                 type="submit"
-                className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200"
+                disabled={pending}
+                aria-busy={pending}
+                className="mt-2 h-[52px] w-full rounded-full bg-dark-950 text-caption-s font-medium uppercase tracking-wide text-white transition-colors duration-300 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200 disabled:cursor-wait disabled:opacity-70"
               >
-                Send message
+                {pending ? "Sending…" : "Send message"}
               </button>
             </form>
           )}

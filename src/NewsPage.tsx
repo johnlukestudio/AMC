@@ -594,7 +594,7 @@ function AboutAmc() {
           <dt className="kicker text-black/50">Web</dt>
           <dd className="mt-1 text-body2-s">
             <a
-              href="https://www.amcmillwork.com"
+              href="https://amcmillwork.com"
               className="underline decoration-black/25 underline-offset-4 hover:decoration-black"
             >
               amcmillwork.com
