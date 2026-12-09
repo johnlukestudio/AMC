@@ -146,7 +146,8 @@ function keepDevStatus404(res: ServerResponse) {
 
 /**
  * Local stand-in for public/forms/send.php. It checks the same fields and
- * never sends mail. The host script is what delivers to info@amcmillwork.com.
+ * never sends mail. The host script posts an accepted submission to
+ * https://johnluke.com/api/amc-forms, which delivers it to info@amcmillwork.com.
  */
 function previewForm(req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) {
   const url = (req.url || '').split('?')[0]
