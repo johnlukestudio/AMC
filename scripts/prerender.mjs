@@ -210,9 +210,16 @@ try {
     jsonLdForPath("/404"),
     "noindex, nofollow",
   )
-  if (!notFoundHtml.includes("Page Not Found"))
+  if (!notFoundHtml.includes("Looking for something?"))
     throw new Error("404 page is missing its heading")
+  if (!notFoundHtml.includes('name="robots" content="noindex, nofollow"'))
+    throw new Error("404 page is missing noindex")
+  if (notFoundHtml.includes("\u2014"))
+    throw new Error("404 page contains an em dash")
   writeHtml(path.join(dist, "404.html"), notFoundHtml)
+  const indexPhp = fs.readFileSync(path.join(dist, "index.php"), "utf8")
+  if (!indexPhp.includes('"/404.html"') || !indexPhp.includes(": 404)"))
+    throw new Error("index.php does not keep status 404")
 
   const realPages = new Set(paths.map((pathname) => normalizePath(pathname)))
   const indexableTargets = new Set(

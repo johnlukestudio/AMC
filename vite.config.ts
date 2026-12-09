@@ -8,7 +8,7 @@ import type { ServerResponse } from 'node:http'
 import siteConfiguration from './.figma/make/site.json'
 import { GA_MEASUREMENT_ID } from './src/analytics.ts'
 import { robotsTxt } from './src/launch.ts'
-import { ALIASES, aliasTarget, normalizePath, publicPath } from './src/routes.ts'
+import { ALIASES, aliasTarget, normalizePath, publicPath, resolveRoute } from './src/routes.ts'
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -95,6 +95,55 @@ function redirect(res: ServerResponse, location: string) {
   res.end()
 }
 
+function viteInternal(pathname: string) {
+  return (
+    pathname.startsWith('/@') ||
+    pathname.startsWith('/src/') ||
+    pathname.startsWith('/node_modules/') ||
+    pathname.startsWith('/__') ||
+    pathname.startsWith('/.figma')
+  )
+}
+
+/** Branded 404 document. Status stays 404 so the URL is not a real page. */
+function sendNotFound(res: ServerResponse) {
+  const notFound = path.resolve(__dirname, 'dist/404.html')
+  if (!fs.existsSync(notFound)) return false
+  res.statusCode = 404
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate')
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  fs.createReadStream(notFound).pipe(res)
+  return true
+}
+
+function fileIn(rootDir: string, pathname: string) {
+  if (pathname.includes('\0') || pathname.split('/').includes('..')) return null
+  const root = path.resolve(__dirname, rootDir)
+  const file = path.resolve(root, pathname.replace(/^\/+/, ''))
+  if (file !== root && !file.startsWith(root + path.sep)) return null
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null
+  return file
+}
+
+function distAsset(pathname: string) {
+  return fileIn('dist', pathname)
+}
+
+function publicFile(pathname: string) {
+  return fileIn('public', pathname)
+}
+
+/** Dev serves the SPA shell for an unknown route, but the HTTP status stays 404. */
+function keepDevStatus404(res: ServerResponse) {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+  const origEnd = res.end.bind(res) as (...args: unknown[]) => ServerResponse
+  res.end = ((...args: unknown[]) => {
+    if (!res.headersSent && res.statusCode === 200) res.statusCode = 404
+    return origEnd(...args)
+  }) as typeof res.end
+}
+
 /**
  * Local stand-in for public/forms/send.php. It checks the same fields and
  * never sends mail. The host script is what delivers to info@amcmillwork.com.
@@ -159,11 +208,15 @@ function amcRouting(): Plugin {
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)
-    if (skipAsset(pathname)) return next()
+    if (skipAsset(pathname)) {
+      if (!viteInternal(pathname) && !publicFile(pathname)) keepDevStatus404(res)
+      return next()
+    }
     const normalized = normalizePath(pathname)
     const alias = aliasTarget(normalized)
     if (alias) return redirect(res, publicPath(alias) + search)
     if (serveConceptHtml(normalized, res)) return
+    if (resolveRoute(normalized).id === 'not-found') keepDevStatus404(res)
     next()
   }
 
@@ -172,10 +225,16 @@ function amcRouting(): Plugin {
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)
-    if (skipAsset(pathname)) return next()
+    if (viteInternal(pathname)) return next()
     const normalized = normalizePath(pathname)
     const alias = aliasTarget(normalized)
     if (alias) return redirect(res, publicPath(alias) + search)
+    // A missing file (an image, a script, an old .html URL) is a 404, not the homepage.
+    if (path.posix.basename(pathname).includes('.')) {
+      if (distAsset(pathname)) return next()
+      if (sendNotFound(res)) return
+      return next()
+    }
     if (normalized !== '/' && !pathname.endsWith('/')) return redirect(res, publicPath(normalized) + search)
     if (normalized === '/') return next()
     const file = path.resolve(__dirname, 'dist', normalized.slice(1), 'index.html')
@@ -186,14 +245,7 @@ function amcRouting(): Plugin {
       fs.createReadStream(file).pipe(res)
       return
     }
-    const notFound = path.resolve(__dirname, 'dist/404.html')
-    if (fs.existsSync(notFound)) {
-      res.statusCode = 404
-      res.setHeader('Content-Type', 'text/html; charset=utf-8')
-      res.setHeader('Cache-Control', 'no-cache, must-revalidate')
-      fs.createReadStream(notFound).pipe(res)
-      return
-    }
+    if (sendNotFound(res)) return
     next()
   }
 
