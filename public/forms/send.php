@@ -1,11 +1,16 @@
 <?php
 /**
  * Contact and careers delivery for the static site.
- * Mail is sent from hello@johnluke.com through Google Workspace SMTP
- * (smtp.gmail.com, port 587, STARTTLS) and delivered to info@amcmillwork.com.
- * Reply-To is the address the visitor entered. PHP mail() is not used.
  *
- * Credentials live outside the web root. See deploy/amc-form-mail.example.php.
+ * A checked submission is posted as JSON to https://johnluke.com/api/amc-forms.
+ * That studio route sends one message through Resend from hello@johnluke.com
+ * to info@amcmillwork.com, with Reply-To set to the visitor. This server does
+ * not log into a mailbox, and it does not write to the visitor.
+ *
+ * The request shape is documented in deploy/amc-forms-relay.md.
+ * AMC_FORM_ENDPOINT may point at that same host, or at http://127.0.0.1
+ * or http://localhost for a local stand-in. No secret is read from the
+ * environment or from private_html.
  */
 declare(strict_types=1);
 
@@ -13,6 +18,10 @@ const AMC_FORM_HOSTS = ["amcmillwork.com", "www.amcmillwork.com", "beta.amcmillw
 const AMC_FORM_MIN_SECONDS = 3;
 const AMC_FORM_MAX_AGE = 172800;
 const AMC_RESUME_BYTES = 10485760;
+const AMC_FORM_ENDPOINT = "https://johnluke.com/api/amc-forms";
+const AMC_FORM_TO = "info@amcmillwork.com";
+const AMC_FORM_FROM = "AMC Millwork website <hello@johnluke.com>";
+const AMC_FORM_SEND_ERROR = "We couldn't send that. Please try again, or email info@amcmillwork.com.";
 const AMC_RESUME_TYPES = [
     "pdf" => "application/pdf",
     "doc" => "application/msword",
@@ -64,26 +73,12 @@ function amc_form_handle(): void
             $resume = amc_form_resume();
         }
 
-        $config = amc_form_config();
-        if ($config === null) {
-            amc_form_json(503, ["ok" => false, "error" => "The form is not set up to send mail yet. Please email info@amcmillwork.com."]);
-        }
-
-        $subject = $kind === "careers" ? "Careers application from $name" : "Website message from $name";
-        $lines = [
-            $kind === "careers" ? "Careers application" : "Website message",
-            "Name: $name",
-            "Email: $email",
-        ];
-        if ($phone !== "") $lines[] = "Phone: $phone";
-        $lines[] = "";
-        $lines[] = $message;
-        amc_smtp_send($config, $subject, implode("\r\n", $lines), $email, $resume);
+        amc_form_deliver(amc_form_relay_payload($kind, $name, $email, $phone, $message, $resume));
         amc_form_json(200, ["ok" => true]);
     } catch (RuntimeException $error) {
         amc_form_json(502, ["ok" => false, "error" => $error->getMessage()]);
     } catch (Throwable $error) {
-        amc_form_json(500, ["ok" => false, "error" => "We couldn't send that. Please try again, or email info@amcmillwork.com."]);
+        amc_form_json(500, ["ok" => false, "error" => AMC_FORM_SEND_ERROR]);
     }
 }
 
@@ -193,129 +188,149 @@ function amc_form_resume(): array
     ];
 }
 
-function amc_form_config(): ?array
+function amc_form_relay_payload(string $kind, string $name, string $email, string $phone, string $message, ?array $resume): array
 {
-    $username = getenv("AMC_SMTP_USERNAME");
-    $password = getenv("AMC_SMTP_PASSWORD");
-    if (is_string($username) && $username !== "" && is_string($password) && $password !== "") {
-        $config = [
-            "host" => getenv("AMC_SMTP_HOST") ?: "smtp.gmail.com",
-            "port" => (int) (getenv("AMC_SMTP_PORT") ?: 587),
-            "encryption" => getenv("AMC_SMTP_ENCRYPTION") ?: "starttls",
-            "username" => $username,
-            "password" => $password,
-            "from" => getenv("AMC_SMTP_FROM") ?: $username,
-            "to" => getenv("AMC_SMTP_TO") ?: "info@amcmillwork.com",
-        ];
-    } else {
-        $path = dirname(__DIR__, 2) . "/private_html/amc-form-mail.php";
-        if (!is_file($path)) return null;
-        $loaded = include $path;
-        if (!is_array($loaded)) return null;
-        $config = $loaded;
-    }
-    foreach (["host", "username", "password", "from", "to"] as $key) {
-        if (!is_string($config[$key] ?? null) || $config[$key] === "") return null;
-    }
-    if (!amc_form_email($config["from"]) || !amc_form_email($config["to"])) return null;
-    // The studio mailbox may send. Delivery stays on an @amcmillwork.com address.
-    $from = strtolower($config["from"]);
-    $senderOk = substr($from, -strlen("@johnluke.com")) === "@johnluke.com"
-        || substr($from, -strlen("@amcmillwork.com")) === "@amcmillwork.com";
-    if (!$senderOk) return null;
-    if (substr(strtolower($config["to"]), -strlen("@amcmillwork.com")) !== "@amcmillwork.com") return null;
-    if ($from !== strtolower($config["username"])) return null;
-    if (($config["password"] ?? "") === "REPLACE_WITH_THE_MAILBOX_PASSWORD") return null;
-    $config["port"] = (int) ($config["port"] ?? 587);
-    $config["encryption"] = (string) ($config["encryption"] ?? "starttls");
-    if (!in_array($config["encryption"], ["starttls", "none"], true)) return null;
-    return $config;
-}
-
-function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume): void
-{
-    $encodedSubject = preg_match("/[^\x20-\x7E]/", $subject)
-        ? "=?UTF-8?B?" . base64_encode($subject) . "?="
-        : $subject;
-    $headers = [
-        "Date: " . date(DATE_RFC2822),
-        "From: AMC Millwork website <" . $config["from"] . ">",
-        "To: <" . $config["to"] . ">",
-        "Reply-To: <" . $replyTo . ">",
-        "Subject: " . $encodedSubject,
-        "Message-ID: <" . bin2hex(random_bytes(16)) . "@amcmillwork.com>",
-        "MIME-Version: 1.0",
+    $subject = $kind === "careers" ? "Careers application from $name" : "Website message from $name";
+    $lines = [
+        $kind === "careers" ? "Careers application" : "Website message",
+        "Name: $name",
+        "Email: $email",
     ];
-    if ($resume === null) {
-        $headers[] = "Content-Type: text/plain; charset=UTF-8";
-        $headers[] = "Content-Transfer-Encoding: 8bit";
-        $body = $text;
-    } else {
-        $boundary = "amc-" . bin2hex(random_bytes(12));
-        $headers[] = "Content-Type: multipart/mixed; boundary=\"$boundary\"";
-        $body = "--$boundary\r\n"
-            . "Content-Type: text/plain; charset=UTF-8\r\n"
-            . "Content-Transfer-Encoding: 8bit\r\n\r\n"
-            . $text . "\r\n"
-            . "--$boundary\r\n"
-            . "Content-Type: " . $resume["type"] . "; name=\"" . $resume["filename"] . "\"\r\n"
-            . "Content-Transfer-Encoding: base64\r\n"
-            . "Content-Disposition: attachment; filename=\"" . $resume["filename"] . "\"\r\n\r\n"
-            . chunk_split(base64_encode($resume["binary"]), 76, "\r\n")
-            . "--$boundary--";
+    if ($phone !== "") $lines[] = "Phone: $phone";
+    $lines[] = "";
+    $lines[] = $message;
+    $payload = [
+        "form" => $kind,
+        "name" => $name,
+        "email" => $email,
+        "phone" => $phone,
+        "message" => $message,
+        "to" => AMC_FORM_TO,
+        "from" => AMC_FORM_FROM,
+        "replyTo" => $email,
+        "subject" => $subject,
+        "text" => implode("\n", $lines),
+        "notifyVisitor" => false,
+        "resume" => null,
+    ];
+    if ($resume !== null) {
+        $payload["resume"] = [
+            "filename" => (string) $resume["filename"],
+            "contentType" => (string) $resume["type"],
+            "content" => base64_encode((string) $resume["binary"]),
+        ];
     }
-    $message = implode("\r\n", $headers) . "\r\n\r\n" . $body;
-    $message = preg_replace("/\r\n|\r|\n/", "\r\n", $message) ?? $message;
-    $message = preg_replace("/^\./m", "..", $message) ?? $message;
-
-    $remote = "tcp://" . $config["host"] . ":" . $config["port"];
-    $socket = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT);
-    if (!$socket) {
-        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
-    }
-    stream_set_timeout($socket, 20);
-    try {
-        amc_smtp_expect($socket, [220]);
-        amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
-        if ($config["encryption"] === "starttls") {
-            amc_smtp_command($socket, "STARTTLS", [220]);
-            $tls = stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
-            if ($tls !== true) {
-                throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
-            }
-            amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
-        }
-        amc_smtp_command($socket, "AUTH LOGIN", [334]);
-        amc_smtp_command($socket, base64_encode($config["username"]), [334]);
-        amc_smtp_command($socket, base64_encode($config["password"]), [235]);
-        amc_smtp_command($socket, "MAIL FROM:<" . $config["from"] . ">", [250]);
-        amc_smtp_command($socket, "RCPT TO:<" . $config["to"] . ">", [250, 251]);
-        amc_smtp_command($socket, "DATA", [354]);
-        fwrite($socket, $message . "\r\n.\r\n");
-        amc_smtp_expect($socket, [250]);
-        amc_smtp_command($socket, "QUIT", [221]);
-    } finally {
-        fclose($socket);
-    }
+    return $payload;
 }
 
-function amc_smtp_command($socket, string $command, array $ok): void
+function amc_form_endpoint(): string
 {
-    fwrite($socket, $command . "\r\n");
-    amc_smtp_expect($socket, $ok);
+    $configured = getenv("AMC_FORM_ENDPOINT");
+    if (!is_string($configured) || $configured === "") return AMC_FORM_ENDPOINT;
+    $parts = parse_url($configured);
+    if (!is_array($parts) || isset($parts["user"]) || isset($parts["pass"])) {
+        throw new RuntimeException(AMC_FORM_SEND_ERROR);
+    }
+    $scheme = strtolower((string) ($parts["scheme"] ?? ""));
+    $host = strtolower((string) ($parts["host"] ?? ""));
+    $local = $host === "127.0.0.1" || $host === "localhost" || $host === "::1";
+    if ($scheme === "http" && $local) return $configured;
+    if ($scheme === "https" && $host === "johnluke.com") return $configured;
+    throw new RuntimeException(AMC_FORM_SEND_ERROR);
 }
 
-function amc_smtp_expect($socket, array $ok): string
+function amc_form_relay_accepted(int $status, string $body): bool
 {
-    $data = "";
-    while (($line = fgets($socket, 515)) !== false) {
-        $data .= $line;
-        if (isset($line[3]) && $line[3] === " ") break;
+    if ($status < 200 || $status >= 300) return false;
+    $decoded = json_decode($body, true);
+    return is_array($decoded) && ($decoded["ok"] ?? null) === true;
+}
+
+function amc_form_deliver(array $payload): void
+{
+    $endpoint = amc_form_endpoint();
+    $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if (!is_string($json)) throw new RuntimeException(AMC_FORM_SEND_ERROR);
+    if (function_exists("curl_init")) {
+        amc_form_post_curl($endpoint, $json);
+        return;
     }
-    $code = (int) substr($data, 0, 3);
-    if (!in_array($code, $ok, true)) {
-        error_log("AMC form mail failed with SMTP status " . $code);
-        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    amc_form_post_stream($endpoint, $json);
+}
+
+function amc_form_post_curl(string $endpoint, string $json): void
+{
+    $body = "";
+    $ch = curl_init($endpoint);
+    if ($ch === false) throw new RuntimeException(AMC_FORM_SEND_ERROR);
+    $options = [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => $json,
+        CURLOPT_HTTPHEADER => [
+            "Content-Type: application/json; charset=UTF-8",
+            "Accept: application/json",
+            "User-Agent: AMC-Millwork-Forms",
+        ],
+        CURLOPT_TIMEOUT => 45,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_WRITEFUNCTION => static function ($socket, string $chunk) use (&$body): int {
+            $remain = 65536 - strlen($body);
+            if ($remain > 0) $body .= substr($chunk, 0, $remain);
+            return strlen($chunk);
+        },
+    ];
+    if (defined("CURLOPT_PROTOCOLS_STR")) $options[CURLOPT_PROTOCOLS_STR] = "http,https";
+    else $options[CURLOPT_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+    curl_setopt_array($ch, $options);
+    $ok = curl_exec($ch);
+    $errno = curl_errno($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($ok === false || $errno !== 0) {
+        error_log("AMC form relay failed before a response");
+        throw new RuntimeException(AMC_FORM_SEND_ERROR);
     }
-    return $data;
+    amc_form_require_accepted($status, $body);
+}
+
+function amc_form_post_stream(string $endpoint, string $json): void
+{
+    $context = stream_context_create([
+        "http" => [
+            "method" => "POST",
+            "header" => "Content-Type: application/json; charset=UTF-8\r\nAccept: application/json\r\nUser-Agent: AMC-Millwork-Forms\r\n",
+            "content" => $json,
+            "timeout" => 45,
+            "follow_location" => 0,
+            "ignore_errors" => true,
+            "protocol_version" => 1.1,
+        ],
+        "ssl" => [
+            "verify_peer" => true,
+            "verify_peer_name" => true,
+        ],
+    ]);
+    $body = @file_get_contents($endpoint, false, $context, 0, 65536);
+    $status = 0;
+    $headers = function_exists("http_get_last_response_headers")
+        ? http_get_last_response_headers()
+        : ($http_response_header ?? null);
+    if (is_array($headers) && preg_match("/^HTTP\/\S+\s+(\d+)/", (string) ($headers[0] ?? ""), $match)) {
+        $status = (int) $match[1];
+    }
+    if (!is_string($body) || $status === 0) {
+        error_log("AMC form relay failed before a response");
+        throw new RuntimeException(AMC_FORM_SEND_ERROR);
+    }
+    amc_form_require_accepted($status, $body);
+}
+
+function amc_form_require_accepted(int $status, string $body): void
+{
+    if (amc_form_relay_accepted($status, $body)) return;
+    error_log("AMC form relay rejected the submission with HTTP " . $status);
+    throw new RuntimeException(AMC_FORM_SEND_ERROR);
 }
