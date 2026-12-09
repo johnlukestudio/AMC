@@ -138,7 +138,7 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
   if (id === "not-found") {
     return {
       title: `Page Not Found | ${SITE_NAME}`,
-      description: "That address is not on the American Millwork & Cabinetry site.",
+      description: "That page is not in the shop. Head home or look through the portfolio.",
     }
   }
 

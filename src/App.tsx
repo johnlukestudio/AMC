@@ -1227,18 +1227,17 @@ const NOT_FOUND_LINKS = [
 
 function NotFoundPage() {
   return (
-    <section className="mx-auto grid min-h-[70vh] max-w-[1750px] items-start gap-14 px-6 pt-32 pb-24 md:px-10 md:pt-[160px] md:pb-32 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-7">
+    <section className="mx-auto grid min-h-[70vh] max-w-[1750px] items-start gap-10 px-6 pt-32 pb-24 md:px-10 md:pt-[160px] md:pb-32 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
+      <div className="lg:col-span-5">
         <Eyebrow>404</Eyebrow>
         <h1
-          className="mt-8 max-w-[16ch] text-h3-s leading-[1.05] text-dark-950 md:text-h3-m xl:text-h3-l"
+          className="mt-8 max-w-[11ch] text-h3-s leading-[1.02] text-dark-950 md:max-w-[12ch] md:text-h2-s xl:text-h2-m"
           style={{ letterSpacing: 0 }}
         >
-          This page cannot be found.
+          Got lost in the plant?
         </h1>
-        <p className="mt-6 max-w-[36rem] text-body1-s leading-[1.6] text-black/70">
-          That address is not on this site. It may have been typed wrong, or the page may have moved.
-          Return to the homepage, or look through the portfolio.
+        <p className="mt-6 max-w-[34rem] text-body1-s leading-[1.6] text-black/70">
+          That page is not on the floor. Head home, or look through the portfolio.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <a href="/">
@@ -1248,7 +1247,30 @@ function NotFoundPage() {
             <OutlineButton>Portfolio</OutlineButton>
           </a>
         </div>
-        <ul className="mt-14 border-t border-black/10">
+        </div>
+        <figure className="lg:col-span-7 lg:row-span-2">
+          <div className="overflow-hidden bg-neutral-100">
+            <picture>
+              <source
+                type="image/webp"
+                srcSet={`${asset}/factory/craftsman-at-the-countertops-480.webp 480w, ${asset}/factory/craftsman-at-the-countertops-960.webp 960w, ${asset}/factory/craftsman-at-the-countertops-2560.webp 2560w`}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+              />
+              <img
+                src={`${asset}/factory/craftsman-at-the-countertops-2560.jpg`}
+                srcSet={`${asset}/factory/craftsman-at-the-countertops-480.jpg 480w, ${asset}/factory/craftsman-at-the-countertops-960.jpg 960w, ${asset}/factory/craftsman-at-the-countertops-2560.jpg 2560w`}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                alt="An AMC craftsman checking countertop samples in the shop"
+                width={2560}
+                height={1440}
+                className="aspect-[16/9] w-full object-cover object-[center_40%]"
+              />
+            </picture>
+          </div>
+          <figcaption className="kicker mt-3 text-black/50">In the shop</figcaption>
+        </figure>
+        <div className="lg:col-span-5">
+        <ul className="mt-2 border-t border-black/10 lg:mt-14">
           {NOT_FOUND_LINKS.map((item) => (
             <li key={item.href} className="border-b border-black/10">
               <a href={item.href} className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 py-4 md:grid-cols-[2rem_9rem_1fr]">
@@ -1259,20 +1281,6 @@ function NotFoundPage() {
             </li>
           ))}
         </ul>
-      </div>
-      <div className="lg:col-span-5">
-        <figure>
-          <div className="overflow-hidden bg-neutral-100">
-            <img
-              src={`${asset}/home/plant.jpg`}
-              alt="American Millwork & Cabinetry plant in the Lehigh Valley, Pennsylvania"
-              width={1600}
-              height={1000}
-              className="aspect-[16/10] w-full object-cover"
-            />
-          </div>
-          <figcaption className="kicker mt-3 text-black/50">Lehigh Valley, PA</figcaption>
-        </figure>
       </div>
     </section>
   )
