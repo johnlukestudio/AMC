@@ -135,8 +135,8 @@ export function ContactPage() {
             The Lehigh Valley plant.
           </h2>
           <p className="mt-5 max-w-[42ch] text-body1-s leading-[1.6] text-black/70">
-            Call, visit, or send a note. An additional office is in Annapolis,
-            Maryland.
+            Call, visit, or send a note. The plant and office are in the Lehigh
+            Valley, PA.
           </p>
           <dl className="mt-10 border-t border-black/15">
             <div className="grid grid-cols-1 gap-1 border-b border-black/15 py-5 sm:grid-cols-[120px_1fr] sm:gap-6">
@@ -177,8 +177,8 @@ export function ContactPage() {
               Serving the Northeast
             </h2>
             <p className="mt-6 max-w-[34ch] text-body1-s leading-[1.6] text-black/70">
-              Five states from the Lehigh Valley plant, with an office in
-              Annapolis.
+              Five states from the Lehigh Valley plant. Installed across the
+              Northeast.
             </p>
             <ul className="mt-10 border-t border-black/15">
               {SERVED.map((state) => (

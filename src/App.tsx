@@ -735,13 +735,8 @@ function Services() {
 const LOCATIONS = [
   {
     city: "Lehigh Valley, PA",
-    role: "Main office & manufacturing",
-    note: "Pennsylvania",
-  },
-  {
-    city: "Annapolis, MD",
-    role: "Additional office",
-    note: "Chesapeake region",
+    role: "Office and manufacturing",
+    note: "840 Broad St, Emmaus",
   },
 ]
 const REACH = [
@@ -869,9 +864,9 @@ function Locations() {
               Built in the Lehigh Valley. Installed across the Northeast.
             </h2>
             <p className="mt-4 max-w-md text-body2-s leading-[1.6] text-white/60">
-              Our main office and manufacturing facility is located in the
-              Lehigh Valley, Pennsylvania, a reasonable drive from the major
-              markets of the Northeast corridor.
+              The office and manufacturing facility is at 840 Broad St in
+              Emmaus, in the Lehigh Valley, Pennsylvania. Work from that plant
+              is installed across the Northeast.
             </p>
             <div className="mt-6 border-t border-white/20">
               {LOCATIONS.map((l, i) => (

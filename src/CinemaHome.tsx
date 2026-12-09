@@ -683,7 +683,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
                   <br />
                   Every detail.
                 </h2>
-                <p>Lehigh Valley, PA · Annapolis, MD · Installed across the Northeast</p>
+                <p>Lehigh Valley, PA · Installed across the Northeast</p>
                 <button type="button" className="film-cta" onClick={(event) => openFilm(event.currentTarget)}>
                   <PlayIcon />
                   Watch the brand film

@@ -1,7 +1,7 @@
 /* State outlines from the U.S. Census cartographic boundaries published in
    us-atlas 3.0.1 (states-10m.json, public domain). Projected with a d3
    Albers conic: standard parallels 38.8 N and 42.6 N, central meridian 77.2 W.
-   The plant and Annapolis pins use the same projection. */
+   The plant pin uses the same projection. */
 
 export const NORTHEAST_VIEW = { width: 1020, height: 740 }
 
@@ -94,5 +94,3 @@ export const NORTHEAST_STATES: NortheastState[] = [
 ]
 
 export const PLANT_PIN = { x: 626, y: 391.4 }
-
-export const ANNAPOLIS_PIN = { x: 568.8, y: 511.9 }

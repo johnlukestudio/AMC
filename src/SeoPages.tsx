@@ -373,7 +373,7 @@ export function CommercialCaseworkPage() {
 const MILL_FAQ: FaqItem[] = [
   {
     q: "Where is AMC based?",
-    a: "Main office and manufacturing in the Lehigh Valley, PA. Additional office in Annapolis, MD. We deliver across the Northeast corridor.",
+    a: "Office and manufacturing in the Lehigh Valley, PA. We deliver across the Northeast corridor.",
   },
   {
     q: "Which markets do you cover?",
@@ -451,7 +451,7 @@ export function ArchitecturalMillworkPage() {
         <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-black/15 pt-5 md:grid-cols-4">
           {[
             { label: "Plant", value: "Lehigh Valley, PA" },
-            { label: "Office", value: "Annapolis, MD" },
+            { label: "Office", value: "Emmaus, PA" },
             { label: "Facility", value: "~80,000 sq ft" },
             { label: "Quality", value: "AWI · QCP certified" },
           ].map((m) => (
@@ -496,7 +496,7 @@ export function ArchitecturalMillworkPage() {
             Mid-Atlantic delivery from the Lehigh Valley
           </h2>
           <p className="mt-6 max-w-[560px] text-body1-s leading-[1.6] text-white/70">
-            HQ and manufacturing in the Lehigh Valley, PA. Additional office in Annapolis, MD. Installed across the Northeast corridor.
+            HQ and manufacturing in the Lehigh Valley, PA. Installed across the Northeast corridor.
           </p>
           <ul className="mt-14 grid grid-cols-2 gap-4 border-t border-white/20 pt-8 sm:grid-cols-3 lg:grid-cols-5">
             {["Pennsylvania", "New Jersey", "New York", "Delaware", "Maryland"].map((c) => (
