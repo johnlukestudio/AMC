@@ -138,7 +138,7 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
   if (id === "not-found") {
     return {
       title: `Page Not Found | ${SITE_NAME}`,
-      description: "That page is not on the American Millwork & Cabinetry site.",
+      description: "That address is not on the American Millwork & Cabinetry site.",
     }
   }
 
@@ -350,7 +350,7 @@ export function applySeo(pathname: string) {
   document.documentElement.lang = "en"
 
   upsertMeta("name", "description", description)
-  const robots = route.pathname.startsWith("/concepts") ? "noindex, nofollow" : ROBOTS_META
+  const robots = route.id === "not-found" || route.pathname.startsWith("/concepts") ? "noindex, nofollow" : ROBOTS_META
   upsertMeta("name", "robots", robots)
 
   upsertMeta("property", "og:title", title)

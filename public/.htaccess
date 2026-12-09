@@ -73,4 +73,5 @@ ErrorDocument 404 /404.html
 
 # The site is public. Nginx serves HTML itself and this file is not uploaded
 # (the deploy glob skips dotfiles), so these rules are not what production runs.
+# Unknown paths fall through to /index.php, which keeps status 404.
 # Old URLs are redirected by index.php files the build writes into dist.

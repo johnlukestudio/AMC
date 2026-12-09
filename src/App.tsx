@@ -1218,21 +1218,61 @@ function Footer() {
   )
 }
 
+const NOT_FOUND_LINKS = [
+  { n: "01", label: "Home", href: "/", note: "Back to the main page" },
+  { n: "02", label: "Portfolio", href: "/portfolio/all/", note: "Millwork and casework projects" },
+  { n: "03", label: "Services", href: "/services/", note: "What the shop builds" },
+  { n: "04", label: "Contact", href: "/contact/", note: "Call or write the shop" },
+]
+
 function NotFoundPage() {
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-[1750px] flex-col justify-center px-6 py-32 md:px-10">
-      <Eyebrow>404</Eyebrow>
-      <h1 className="mt-6 text-h3-s md:text-h3-m xl:text-h3-l leading-[1.1] text-dark-950">Page Not Found</h1>
-      <p className="mt-6 max-w-[520px] text-body1-s leading-[1.6] text-black/70">
-        That page is not on this site. Head back home or get in touch with the shop.
-      </p>
-      <div className="mt-10 flex flex-wrap gap-4">
-        <a href="/">
-          <OutlineButton>Home</OutlineButton>
-        </a>
-        <a href="/contact/">
-          <OutlineButton>Contact</OutlineButton>
-        </a>
+    <section className="mx-auto grid min-h-[70vh] max-w-[1750px] items-start gap-14 px-6 pt-32 pb-24 md:px-10 md:pt-[160px] md:pb-32 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-7">
+        <Eyebrow>404</Eyebrow>
+        <h1
+          className="mt-8 max-w-[16ch] text-h3-s leading-[1.05] text-dark-950 md:text-h3-m xl:text-h3-l"
+          style={{ letterSpacing: 0 }}
+        >
+          This page cannot be found.
+        </h1>
+        <p className="mt-6 max-w-[36rem] text-body1-s leading-[1.6] text-black/70">
+          That address is not on this site. It may have been typed wrong, or the page may have moved.
+          Return to the homepage, or look through the portfolio.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <a href="/">
+            <OutlineButton>Home</OutlineButton>
+          </a>
+          <a href="/portfolio/all/">
+            <OutlineButton>Portfolio</OutlineButton>
+          </a>
+        </div>
+        <ul className="mt-14 border-t border-black/10">
+          {NOT_FOUND_LINKS.map((item) => (
+            <li key={item.href} className="border-b border-black/10">
+              <a href={item.href} className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 py-4 md:grid-cols-[2rem_9rem_1fr]">
+                <span className="text-body2-s text-black/40">{item.n}</span>
+                <span className="text-h4-s text-black group-hover:underline underline-offset-4 md:text-h4-m">{item.label}</span>
+                <span className="col-start-2 text-body2-s text-black/60 md:col-start-auto">{item.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="lg:col-span-5">
+        <figure>
+          <div className="overflow-hidden bg-neutral-100">
+            <img
+              src={`${asset}/home/plant.jpg`}
+              alt="American Millwork & Cabinetry plant in the Lehigh Valley, Pennsylvania"
+              width={1600}
+              height={1000}
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <figcaption className="kicker mt-3 text-black/50">Lehigh Valley, PA</figcaption>
+        </figure>
       </div>
     </section>
   )
