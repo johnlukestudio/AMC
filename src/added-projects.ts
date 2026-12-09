@@ -43,7 +43,6 @@ export const ADDED_PROJECTS: Project[] = [
     summary:
       "AMC provided architectural millwork for LVHN Children's Hospital.",
     gallery: [
-      { src: "lvhn-childrens-hospital-02", alt: "LVHN Children's Hospital" },
       { src: "lvhn-childrens-hospital-03", alt: "LVHN Children's Hospital" },
       { src: "lvhn-childrens-hospital-04", alt: "LVHN Children's Hospital" },
       { src: "lvhn-childrens-hospital-05", alt: "LVHN Children's Hospital" },
