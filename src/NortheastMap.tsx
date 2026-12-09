@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import {
-  ANNAPOLIS_PIN,
   NORTHEAST_STATES,
   NORTHEAST_VIEW,
   PLANT_PIN,
@@ -72,8 +71,7 @@ export function NortheastMap() {
           <desc id="northeast-map-desc">
             Pennsylvania, New Jersey, New York, Delaware, and Maryland are the
             states American Millwork and Cabinetry serves. Neighboring states
-            are lighter. A pin marks the Lehigh Valley plant at 840 Broad St,
-            and a ring marks the Annapolis office.
+            are lighter. A pin marks the Lehigh Valley plant at 840 Broad St.
           </desc>
           {NORTHEAST_STATES.map((state, index) => (
             <path
@@ -93,20 +91,7 @@ export function NortheastMap() {
               </title>
             </path>
           ))}
-          <circle
-            className="ne-piece"
-            style={{ transitionDelay: "640ms" }}
-            cx={ANNAPOLIS_PIN.x}
-            cy={ANNAPOLIS_PIN.y}
-            r={5}
-            fill="none"
-            stroke="#c19b28"
-            strokeWidth={1.5}
-            vectorEffect="non-scaling-stroke"
-          >
-            <title>Annapolis, Maryland office</title>
-          </circle>
-          <g className="ne-piece" style={{ transitionDelay: "680ms" }}>
+          <g className="ne-piece" style={{ transitionDelay: "640ms" }}>
             <circle cx={PLANT_PIN.x} cy={PLANT_PIN.y} r={9} fill="#c19b28" />
             <circle cx={PLANT_PIN.x} cy={PLANT_PIN.y} r={3.4} fill="#f6f6f4" />
             <title>Lehigh Valley, PA plant, 840 Broad St</title>
@@ -116,7 +101,7 @@ export function NortheastMap() {
           className="ne-piece pointer-events-none absolute max-w-[140px] -translate-x-full -translate-y-[115%] pr-2.5 text-right text-white"
           style={{
             ...pinStyle(PLANT_PIN),
-            transitionDelay: "680ms",
+            transitionDelay: "640ms",
           }}
         >
           <span className="block text-caption-s leading-tight">
@@ -125,15 +110,6 @@ export function NortheastMap() {
           <span className="mt-1 block text-[12px] font-normal leading-tight text-white/75">
             840 Broad St
           </span>
-        </p>
-        <p
-          className="ne-piece pointer-events-none absolute -translate-x-1/2 -translate-y-[150%] whitespace-nowrap rounded-full bg-green-50 px-2 py-1 text-[12px] font-normal leading-none text-dark-950"
-          style={{
-            ...pinStyle(ANNAPOLIS_PIN),
-            transitionDelay: "640ms",
-          }}
-        >
-          Annapolis, MD
         </p>
       </div>
       <ul
@@ -147,10 +123,6 @@ export function NortheastMap() {
         <li className="flex items-center gap-2">
           <span className="size-2.5 bg-green-200" />
           Neighboring states
-        </li>
-        <li className="flex items-center gap-2">
-          <span className="size-2.5 rounded-full border border-gold-600" />
-          Office
         </li>
         <li className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-gold-600" />
