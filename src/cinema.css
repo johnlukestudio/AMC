@@ -1061,6 +1061,9 @@
   }
   .cinema .split .info {
     position: sticky;
+    /* Header from 768px to 900px: safe area + py-4 + the 40px menu button + py-4 + the scrolled border. */
+    top: 73px;
+    top: calc(73px + env(safe-area-inset-top, 0px));
     z-index: 5;
     height: auto;
     padding: 12px 0;
@@ -1129,6 +1132,14 @@
   }
   .cinema .lb .meta {
     max-width: 86vw;
+  }
+}
+
+/* Phone header is taller: safe area + py-6 + the 40px menu button + py-6 + the scrolled border. */
+@media (max-width: 767px) {
+  .cinema .split .info {
+    top: 89px;
+    top: calc(89px + env(safe-area-inset-top, 0px));
   }
 }
 
