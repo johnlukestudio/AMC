@@ -505,22 +505,17 @@
 .cinema .split .pics {
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2vw, 28px);
-  padding: 30vh 0;
+  gap: clamp(128px, 16vh, 180px);
+  padding: 26vh 0 32vh;
 }
 
 .cinema .split .pics a {
   display: block;
   position: relative;
+  width: 100%;
   overflow: hidden;
   border-radius: 4px;
   aspect-ratio: 3 / 2;
-}
-
-.cinema .split .pics a:nth-child(3n + 2) {
-  aspect-ratio: 4 / 5;
-  width: 78%;
-  margin-left: auto;
 }
 
 .cinema .split .pics img {
@@ -1089,10 +1084,11 @@
     display: block;
   }
   .cinema .split .pics {
-    padding: 0;
+    gap: 48px;
+    padding: 12px 0 48px;
   }
-  .cinema .split .pics a:nth-child(3n + 2) {
-    width: 100%;
+  .cinema .split .pics a {
+    aspect-ratio: 4 / 5;
   }
   .cinema .svc {
     grid-template-columns: 1fr;
