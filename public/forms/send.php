@@ -1,8 +1,9 @@
 <?php
 /**
  * Contact and careers delivery for the static site.
- * Mail is submitted through Microsoft 365 SMTP so it passes the domain SPF
- * record (include:spf.protection.outlook.com -all). PHP mail() is not used.
+ * Mail is sent from hello@johnluke.com through Google Workspace SMTP
+ * (smtp.gmail.com, port 587, STARTTLS) and delivered to info@amcmillwork.com.
+ * Reply-To is the address the visitor entered. PHP mail() is not used.
  *
  * Credentials live outside the web root. See deploy/amc-form-mail.example.php.
  */
@@ -198,7 +199,7 @@ function amc_form_config(): ?array
     $password = getenv("AMC_SMTP_PASSWORD");
     if (is_string($username) && $username !== "" && is_string($password) && $password !== "") {
         $config = [
-            "host" => getenv("AMC_SMTP_HOST") ?: "smtp.office365.com",
+            "host" => getenv("AMC_SMTP_HOST") ?: "smtp.gmail.com",
             "port" => (int) (getenv("AMC_SMTP_PORT") ?: 587),
             "encryption" => getenv("AMC_SMTP_ENCRYPTION") ?: "starttls",
             "username" => $username,
@@ -217,9 +218,13 @@ function amc_form_config(): ?array
         if (!is_string($config[$key] ?? null) || $config[$key] === "") return null;
     }
     if (!amc_form_email($config["from"]) || !amc_form_email($config["to"])) return null;
-    if (substr(strtolower($config["from"]), -strlen("@amcmillwork.com")) !== "@amcmillwork.com") return null;
+    // The studio mailbox may send. Delivery stays on an @amcmillwork.com address.
+    $from = strtolower($config["from"]);
+    $senderOk = substr($from, -strlen("@johnluke.com")) === "@johnluke.com"
+        || substr($from, -strlen("@amcmillwork.com")) === "@amcmillwork.com";
+    if (!$senderOk) return null;
     if (substr(strtolower($config["to"]), -strlen("@amcmillwork.com")) !== "@amcmillwork.com") return null;
-    if (strtolower($config["from"]) !== strtolower($config["username"])) return null;
+    if ($from !== strtolower($config["username"])) return null;
     if (($config["password"] ?? "") === "REPLACE_WITH_THE_MAILBOX_PASSWORD") return null;
     $config["port"] = (int) ($config["port"] ?? 587);
     $config["encryption"] = (string) ($config["encryption"] ?? "starttls");
