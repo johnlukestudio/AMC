@@ -67,13 +67,13 @@ export const DIVISION_PAGES: Division[] = [
       { title: "AmeriCase Casework", img: `${asset}/cat-casework.png`, body: "Installed with the same attention to detail as our fabrication." },
       { title: "Acoustical Panels and Ceilings", img: `${asset}/cat-acoustics.png`, body: "Our skilled team ensures precise and efficient installation of acoustical panels, ceilings and other elements." },
       // Still unconfirmed with George: the exact solid-surface install scope.
-      { title: "Countertops", img: `${asset}/surfaces/bath-counters-1122.jpg`, srcSet: `${asset}/surfaces/bath-counters-640.jpg 640w, ${asset}/surfaces/bath-counters-1122.jpg 1122w`, sizes: CARD_SIZES, width: 1122, height: 1122, body: "Solid surface countertops, including Corian, installed with the rest of the package." },
+      { title: "Countertops", img: `${asset}/surfaces/installers-countertops-864.jpg`, srcSet: `${asset}/surfaces/installers-countertops-640.jpg 640w, ${asset}/surfaces/installers-countertops-864.jpg 864w`, sizes: CARD_SIZES, width: 864, height: 1080, body: "Solid surface countertops, including Corian, installed with the rest of the package." },
     ],
     stepsTitle: "How an install works",
     steps: [
       { title: "Field dimensions", body: "We catch field measures three to four weeks before manufacturing. Custom work needs accurate dimensions. We do not build to a guess." },
-      // Still unconfirmed with George: how install scheduling and sequencing are coordinated with the general contractor.
-      { title: "Coordination with the GC" },
+      // Copy drafted from general scope; confirm with George how scheduling is coordinated with the GC.
+      { title: "Coordination with the GC", body: "We set delivery and install dates with the GC, so the space is ready when we\u00a0arrive." },
       { title: "Delivery", body: "Cabinets, tops, trim and panels built in dedicated shop zones, labeled and ready for install." },
       { title: "Install", body: "AMC Installers LLC installs with highly skilled craftsmen: open, prevailing or union, as the project requires. 9 to 11 people on install." },
       { title: "Punch list", body: "AMC Installers puts it in place and closes the punch list with the same team that built it." },
