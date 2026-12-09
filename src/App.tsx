@@ -1222,39 +1222,40 @@ const NOT_FOUND_LINKS = [
 
 function NotFoundPage() {
   return (
-    <section className="mx-auto grid min-h-[70vh] max-w-[1750px] items-start gap-10 px-6 pt-32 pb-24 md:px-10 md:pt-[160px] md:pb-32 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0">
-      <div className="lg:col-span-5">
-        <Eyebrow>404</Eyebrow>
-        <h1
-          className="mt-8 max-w-[11ch] text-h3-s leading-[1.02] text-dark-950 md:max-w-[12ch] md:text-h2-s xl:text-h2-m"
-          style={{ letterSpacing: 0 }}
-        >
-          Looking for something?
-        </h1>
-        <p className="mt-6 max-w-[34rem] text-body1-s leading-[1.6] text-black/70">
-          That page is not on the floor. Head home, or look through the portfolio.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a href="/">
-            <OutlineButton>Home</OutlineButton>
-          </a>
-          <a href="/portfolio/all/">
-            <OutlineButton>Portfolio</OutlineButton>
-          </a>
+    <section className="mx-auto max-w-[1750px] px-6 pt-32 pb-20 md:px-10 md:pt-[140px] md:pb-24">
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-x-12">
+        <div className="lg:col-span-6">
+          <Eyebrow>404</Eyebrow>
+          <h1
+            className="mt-3 max-w-[11ch] text-h3-s leading-[1.02] text-dark-950 md:mt-4 md:max-w-[12ch] md:text-h2-s xl:text-h2-m"
+            style={{ letterSpacing: 0 }}
+          >
+            Looking for something?
+          </h1>
+          <p className="mt-4 max-w-[40rem] text-pretty text-body1-s leading-[1.6] text-black/70">
+            That page is not on the floor. Head home, or look through the portfolio.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="/">
+              <OutlineButton>Home</OutlineButton>
+            </a>
+            <a href="/portfolio/all/">
+              <OutlineButton>Portfolio</OutlineButton>
+            </a>
+          </div>
         </div>
-        </div>
-        <figure className="lg:col-span-7 lg:row-span-2">
+        <figure className="lg:col-span-6 lg:mt-8">
           <div className="overflow-hidden bg-neutral-100">
             <picture>
               <source
                 type="image/webp"
                 srcSet={`${asset}/factory/craftsman-at-the-countertops-480.webp 480w, ${asset}/factory/craftsman-at-the-countertops-960.webp 960w, ${asset}/factory/craftsman-at-the-countertops-2560.webp 2560w`}
-                sizes="(min-width: 1024px) 58vw, 100vw"
+                sizes="(min-width: 1024px) 42vw, 100vw"
               />
               <img
                 src={`${asset}/factory/craftsman-at-the-countertops-2560.jpg`}
                 srcSet={`${asset}/factory/craftsman-at-the-countertops-480.jpg 480w, ${asset}/factory/craftsman-at-the-countertops-960.jpg 960w, ${asset}/factory/craftsman-at-the-countertops-2560.jpg 2560w`}
-                sizes="(min-width: 1024px) 58vw, 100vw"
+                sizes="(min-width: 1024px) 42vw, 100vw"
                 alt="An AMC craftsman checking countertop samples in the shop"
                 width={2560}
                 height={1440}
@@ -1264,19 +1265,20 @@ function NotFoundPage() {
           </div>
           <figcaption className="kicker mt-3 text-black/50">In the shop</figcaption>
         </figure>
-        <div className="lg:col-span-5">
-        <ul className="mt-2 border-t border-black/10 lg:mt-14">
-          {NOT_FOUND_LINKS.map((item) => (
-            <li key={item.href} className="border-b border-black/10">
-              <a href={item.href} className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 py-4 md:grid-cols-[2rem_9rem_1fr]">
-                <span className="text-body2-s text-black/40">{item.n}</span>
-                <span className="text-h4-s text-black group-hover:underline underline-offset-4 md:text-h4-m">{item.label}</span>
-                <span className="col-start-2 text-body2-s text-black/60 md:col-start-auto">{item.note}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
+      <ul className="mt-6 grid grid-cols-1 gap-x-8 border-t border-black/10 md:mt-8 md:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+        {NOT_FOUND_LINKS.map((item) => (
+          <li key={item.href} className="border-b border-black/10">
+            <a href={item.href} className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-3 py-3.5">
+              <span className="text-body2-s text-black/40">{item.n}</span>
+              <span>
+                <span className="block text-h4-s text-black group-hover:underline underline-offset-4 md:text-h4-m">{item.label}</span>
+                <span className="mt-0.5 block text-body2-s text-black/60">{item.note}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
