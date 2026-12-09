@@ -4,27 +4,47 @@
  *
  *   /home/1428402.cloudwaysapps.com/kjamzpykft/private_html/amc-form-mail.php
  *
- * Do not put the real password in this repository or in public_html.
+ * Do not put the real username or password in this repository or in public_html.
  * The form handler at public_html/forms/send.php reads this file.
- * Until the file exists (or the AMC_SMTP_USERNAME and AMC_SMTP_PASSWORD
- * environment variables are set), the forms refuse to send.
+ * Until this file exists with real credentials (or both AMC_SMTP_USERNAME and
+ * AMC_SMTP_PASSWORD are set), the forms refuse to send.
  *
- * Submissions are sent from the studio mailbox hello@johnluke.com through
- * Google Workspace SMTP and delivered to info@amcmillwork.com. The handler
- * sets Reply-To to the visitor's address. The From address has to be the
- * same mailbox as the SMTP username. The recipient has to stay on
- * @amcmillwork.com.
+ * Cloudways Elastic Email SMTP, as shown for the add-on already on the account:
+ *   host smtp.elasticemail.com
+ *   port 2525
+ *   authentication Plain
+ *   protocol TLS
  *
- * Replace the password below with the hello@johnluke.com mailbox password.
- * If that Google account uses 2-step verification, use an app password.
- * Leave this file outside the web root.
+ * Port 2525 is STARTTLS. The connection starts unencrypted, then upgrades
+ * before AUTH. Cloudways labels that "TLS". It is not implicit TLS.
+ * Implicit TLS is port 465 only; for that port set encryption to "ssl".
+ * Leave encryption as "starttls" for port 2525. "tls" is accepted as the
+ * same STARTTLS mode.
+ *
+ * username is the Elastic Email SMTP username. It is an email address on the
+ * Elastic Email account, and it is not a @johnluke.com address. It does not
+ * have to match from. password is the Elastic Email SMTP password.
+ * from must be an address on @johnluke.com, the domain already verified in
+ * that Elastic Email account. Use hello@johnluke.com. Do not use noreply.
+ * to must be an address on @amcmillwork.com. Use info@amcmillwork.com.
+ * amcmillwork.com does not need to be added to Elastic Email.
+ *
+ * The message From header is "AMC Millwork website <from>".
+ * Reply-To is the visitor. The handler does not email the visitor.
+ *
+ * Environment variables, when both username and password are set, are used
+ * instead of this file:
+ *   AMC_SMTP_HOST, AMC_SMTP_PORT, AMC_SMTP_ENCRYPTION,
+ *   AMC_SMTP_USERNAME, AMC_SMTP_PASSWORD, AMC_SMTP_FROM, AMC_SMTP_TO
+ * Defaults: smtp.elasticemail.com, 2525, starttls,
+ * hello@johnluke.com, info@amcmillwork.com.
  */
 return [
-    "host" => "smtp.gmail.com",
-    "port" => 587,
+    "host" => "smtp.elasticemail.com",
+    "port" => 2525,
     "encryption" => "starttls",
-    "username" => "hello@johnluke.com",
-    "password" => "REPLACE_WITH_THE_MAILBOX_PASSWORD",
+    "username" => "REPLACE_WITH_THE_ELASTIC_EMAIL_SMTP_USERNAME",
+    "password" => "REPLACE_WITH_THE_ELASTIC_EMAIL_SMTP_PASSWORD",
     "from" => "hello@johnluke.com",
     "to" => "info@amcmillwork.com",
 ];
