@@ -210,7 +210,7 @@ try {
     jsonLdForPath("/404"),
     "noindex, nofollow",
   )
-  if (!notFoundHtml.includes("Got lost in the plant?"))
+  if (!notFoundHtml.includes("Looking for something?"))
     throw new Error("404 page is missing its heading")
   if (!notFoundHtml.includes('name="robots" content="noindex, nofollow"'))
     throw new Error("404 page is missing noindex")

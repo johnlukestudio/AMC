@@ -1234,7 +1234,7 @@ function NotFoundPage() {
           className="mt-8 max-w-[11ch] text-h3-s leading-[1.02] text-dark-950 md:max-w-[12ch] md:text-h2-s xl:text-h2-m"
           style={{ letterSpacing: 0 }}
         >
-          Got lost in the plant?
+          Looking for something?
         </h1>
         <p className="mt-6 max-w-[34rem] text-body1-s leading-[1.6] text-black/70">
           That page is not on the floor. Head home, or look through the portfolio.
