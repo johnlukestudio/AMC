@@ -1,9 +1,15 @@
 <?php
 /**
  * Contact and careers delivery for the static site.
- * Mail is sent from hello@johnluke.com through Google Workspace SMTP
- * (smtp.gmail.com, port 587, STARTTLS) and delivered to info@amcmillwork.com.
- * Reply-To is the address the visitor entered. PHP mail() is not used.
+ * Mail goes out through the Cloudways Elastic Email add-on:
+ * smtp.elasticemail.com, port 2525, AUTH PLAIN, STARTTLS.
+ * Cloudways labels that protocol TLS. Port 2525 starts in clear text and
+ * upgrades with STARTTLS. It is not implicit TLS (that is port 465 only).
+ *
+ * The SMTP username is the Elastic Email credential and does not have to
+ * match From. From stays on @johnluke.com (hello@johnluke.com). Delivery
+ * stays on @amcmillwork.com (info@amcmillwork.com). Reply-To is the visitor.
+ * The handler does not write back to the visitor.
  *
  * Credentials live outside the web root. See deploy/amc-form-mail.example.php.
  */
@@ -199,12 +205,12 @@ function amc_form_config(): ?array
     $password = getenv("AMC_SMTP_PASSWORD");
     if (is_string($username) && $username !== "" && is_string($password) && $password !== "") {
         $config = [
-            "host" => getenv("AMC_SMTP_HOST") ?: "smtp.gmail.com",
-            "port" => (int) (getenv("AMC_SMTP_PORT") ?: 587),
+            "host" => getenv("AMC_SMTP_HOST") ?: "smtp.elasticemail.com",
+            "port" => getenv("AMC_SMTP_PORT") ?: 2525,
             "encryption" => getenv("AMC_SMTP_ENCRYPTION") ?: "starttls",
             "username" => $username,
             "password" => $password,
-            "from" => getenv("AMC_SMTP_FROM") ?: $username,
+            "from" => getenv("AMC_SMTP_FROM") ?: "hello@johnluke.com",
             "to" => getenv("AMC_SMTP_TO") ?: "info@amcmillwork.com",
         ];
     } else {
@@ -214,26 +220,114 @@ function amc_form_config(): ?array
         if (!is_array($loaded)) return null;
         $config = $loaded;
     }
-    foreach (["host", "username", "password", "from", "to"] as $key) {
-        if (!is_string($config[$key] ?? null) || $config[$key] === "") return null;
+    return amc_form_config_accept($config);
+}
+
+function amc_form_config_accept(array $config): ?array
+{
+    $host = amc_form_config_string($config, "host");
+    if ($host === "") $host = "smtp.elasticemail.com";
+    $username = amc_form_config_string($config, "username");
+    $password = $config["password"] ?? "";
+    if (!is_string($password)) return null;
+    $from = amc_form_config_string($config, "from");
+    if ($from === "") $from = "hello@johnluke.com";
+    $to = amc_form_config_string($config, "to");
+    if ($to === "") $to = "info@amcmillwork.com";
+    $portValue = $config["port"] ?? 2525;
+    if (is_string($portValue)) $portValue = trim($portValue);
+    if (!is_numeric($portValue)) return null;
+    $port = (int) $portValue;
+    $encryption = strtolower(amc_form_config_string($config, "encryption"));
+    if ($encryption === "") $encryption = "starttls";
+    // Cloudways calls this protocol "TLS". On port 2525 that is STARTTLS.
+    if ($encryption === "tls" || $encryption === "starttls") {
+        $encryption = "starttls";
+    } elseif ($encryption === "ssl" || $encryption === "smtps") {
+        $encryption = "ssl";
+    } else {
+        return null;
     }
-    if (!amc_form_email($config["from"]) || !amc_form_email($config["to"])) return null;
-    // The studio mailbox may send. Delivery stays on an @amcmillwork.com address.
-    $from = strtolower($config["from"]);
-    $senderOk = substr($from, -strlen("@johnluke.com")) === "@johnluke.com"
-        || substr($from, -strlen("@amcmillwork.com")) === "@amcmillwork.com";
-    if (!$senderOk) return null;
-    if (substr(strtolower($config["to"]), -strlen("@amcmillwork.com")) !== "@amcmillwork.com") return null;
-    if ($from !== strtolower($config["username"])) return null;
-    if (($config["password"] ?? "") === "REPLACE_WITH_THE_MAILBOX_PASSWORD") return null;
-    $config["port"] = (int) ($config["port"] ?? 587);
-    $config["encryption"] = (string) ($config["encryption"] ?? "starttls");
-    if (!in_array($config["encryption"], ["starttls", "none"], true)) return null;
-    return $config;
+
+    if (!amc_form_smtp_host($host) || $port < 1 || $port > 65535) return null;
+    if (!amc_form_smtp_secret($username) || !amc_form_smtp_secret($password)) return null;
+    if (amc_form_placeholder($username) || amc_form_placeholder($password)) return null;
+    $from = amc_form_email($from);
+    $to = amc_form_email($to);
+    if ($from === "" || $to === "") return null;
+    $from = strtolower($from);
+    $to = strtolower($to);
+    if (!amc_form_address_domain($from, "johnluke.com")) return null;
+    if (!amc_form_address_domain($to, "amcmillwork.com")) return null;
+    if (amc_form_is_noreply($from)) return null;
+
+    return [
+        "host" => $host,
+        "port" => $port,
+        "encryption" => $encryption,
+        "username" => $username,
+        "password" => $password,
+        "from" => $from,
+        "to" => $to,
+    ];
+}
+
+function amc_form_config_string(array $config, string $key): string
+{
+    $value = $config[$key] ?? "";
+    if (!is_string($value)) return "";
+    return trim($value);
+}
+
+function amc_form_smtp_host(string $host): bool
+{
+    if (strlen($host) > 253) return false;
+    return (bool) preg_match("/^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$/", $host);
+}
+
+function amc_form_smtp_secret(string $value): bool
+{
+    if ($value === "" || strlen($value) > 512) return false;
+    return !preg_match("/[\\r\\n\\0]/", $value);
+}
+
+function amc_form_placeholder(string $value): bool
+{
+    return strncmp($value, "REPLACE_WITH_", 13) === 0;
+}
+
+function amc_form_address_domain(string $email, string $domain): bool
+{
+    $at = strrpos($email, "@");
+    if ($at === false) return false;
+    return strtolower(substr($email, $at + 1)) === strtolower($domain);
+}
+
+function amc_form_is_noreply(string $email): bool
+{
+    $at = strrpos($email, "@");
+    if ($at === false) return false;
+    $local = strtolower(substr($email, 0, $at));
+    return in_array($local, ["noreply", "no-reply", "donotreply", "do-not-reply"], true);
 }
 
 function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume): void
 {
+    $message = amc_mail_message($config, $subject, $text, $replyTo, $resume);
+    $socket = amc_smtp_connect($config);
+    try {
+        amc_smtp_deliver($socket, $config, $message);
+    } finally {
+        fclose($socket);
+    }
+}
+
+function amc_mail_message(array $config, string $subject, string $text, string $replyTo, ?array $resume): string
+{
+    $reply = amc_form_email($replyTo);
+    if ($reply === "") {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
     $encodedSubject = preg_match("/[^\x20-\x7E]/", $subject)
         ? "=?UTF-8?B?" . base64_encode($subject) . "?="
         : $subject;
@@ -241,7 +335,7 @@ function amc_smtp_send(array $config, string $subject, string $text, string $rep
         "Date: " . date(DATE_RFC2822),
         "From: AMC Millwork website <" . $config["from"] . ">",
         "To: <" . $config["to"] . ">",
-        "Reply-To: <" . $replyTo . ">",
+        "Reply-To: <" . $reply . ">",
         "Subject: " . $encodedSubject,
         "Message-ID: <" . bin2hex(random_bytes(16)) . "@amcmillwork.com>",
         "MIME-Version: 1.0",
@@ -267,42 +361,93 @@ function amc_smtp_send(array $config, string $subject, string $text, string $rep
     $message = implode("\r\n", $headers) . "\r\n\r\n" . $body;
     $message = preg_replace("/\r\n|\r|\n/", "\r\n", $message) ?? $message;
     $message = preg_replace("/^\./m", "..", $message) ?? $message;
+    return $message;
+}
 
-    $remote = "tcp://" . $config["host"] . ":" . $config["port"];
-    $socket = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT);
+function amc_smtp_connect(array $config)
+{
+    $host = (string) ($config["host"] ?? "");
+    $port = (int) ($config["port"] ?? 0);
+    if (!amc_form_smtp_host($host) || $port < 1 || $port > 65535) {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    $implicit = ($config["encryption"] ?? "") === "ssl";
+    $context = stream_context_create([
+        "ssl" => [
+            "verify_peer" => true,
+            "verify_peer_name" => true,
+            "peer_name" => $host,
+            "SNI_enabled" => true,
+            "allow_self_signed" => false,
+            "crypto_method" => amc_smtp_crypto_method(),
+        ],
+    ]);
+    $remote = ($implicit ? "ssl" : "tcp") . "://" . $host . ":" . $port;
+    $errno = 0;
+    $errstr = "";
+    $socket = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT, $context);
     if (!$socket) {
         throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
     }
     stream_set_timeout($socket, 20);
-    try {
-        amc_smtp_expect($socket, [220]);
-        amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
-        if ($config["encryption"] === "starttls") {
-            amc_smtp_command($socket, "STARTTLS", [220]);
-            $tls = stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
-            if ($tls !== true) {
-                throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
-            }
-            amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
-        }
-        amc_smtp_command($socket, "AUTH LOGIN", [334]);
-        amc_smtp_command($socket, base64_encode($config["username"]), [334]);
-        amc_smtp_command($socket, base64_encode($config["password"]), [235]);
-        amc_smtp_command($socket, "MAIL FROM:<" . $config["from"] . ">", [250]);
-        amc_smtp_command($socket, "RCPT TO:<" . $config["to"] . ">", [250, 251]);
-        amc_smtp_command($socket, "DATA", [354]);
-        fwrite($socket, $message . "\r\n.\r\n");
-        amc_smtp_expect($socket, [250]);
-        amc_smtp_command($socket, "QUIT", [221]);
-    } finally {
-        fclose($socket);
-    }
+    return $socket;
 }
 
-function amc_smtp_command($socket, string $command, array $ok): void
+function amc_smtp_crypto_method(): int
+{
+    $method = 0;
+    if (defined("STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT")) {
+        $method |= STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT;
+    }
+    if (defined("STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT")) {
+        $method |= STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT;
+    }
+    if ($method === 0) $method = STREAM_CRYPTO_METHOD_TLS_CLIENT;
+    return $method;
+}
+
+function amc_smtp_prepare($socket, array $config): string
+{
+    amc_smtp_expect($socket, [220]);
+    $greeting = amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
+    if (($config["encryption"] ?? "") !== "starttls") return $greeting;
+    if (!preg_match("/^250[ -]STARTTLS\\b/mi", $greeting)) {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    amc_smtp_command($socket, "STARTTLS", [220]);
+    $method = amc_smtp_crypto_method();
+    $tls = false;
+    for ($try = 0; $try < 3; $try++) {
+        $tls = @stream_socket_enable_crypto($socket, true, $method);
+        if ($tls === true) break;
+        if ($tls !== 0) break;
+    }
+    if ($tls !== true) {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    return amc_smtp_command($socket, "EHLO amcmillwork.com", [250]);
+}
+
+function amc_smtp_deliver($socket, array $config, string $message): void
+{
+    $greeting = amc_smtp_prepare($socket, $config);
+    if (!preg_match("/^250[ -]AUTH(?:=| )[^\\r\\n]*\\bPLAIN\\b/mi", $greeting)) {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    $token = base64_encode("\0" . $config["username"] . "\0" . $config["password"]);
+    amc_smtp_command($socket, "AUTH PLAIN " . $token, [235]);
+    amc_smtp_command($socket, "MAIL FROM:<" . $config["from"] . ">", [250]);
+    amc_smtp_command($socket, "RCPT TO:<" . $config["to"] . ">", [250, 251]);
+    amc_smtp_command($socket, "DATA", [354]);
+    fwrite($socket, $message . "\r\n.\r\n");
+    amc_smtp_expect($socket, [250]);
+    amc_smtp_command($socket, "QUIT", [221]);
+}
+
+function amc_smtp_command($socket, string $command, array $ok): string
 {
     fwrite($socket, $command . "\r\n");
-    amc_smtp_expect($socket, $ok);
+    return amc_smtp_expect($socket, $ok);
 }
 
 function amc_smtp_expect($socket, array $ok): string
