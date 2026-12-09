@@ -447,7 +447,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   const rowB = CINEMA_IMAGES.slice(half)
   const picRows: { src: string; projectName: string; featureIndex: number; url: string }[] = []
   FEATURED.forEach((project, featureIndex) => {
-    project.photos.slice(0, 2).forEach((photo) => {
+    project.photos.slice(0, 1).forEach((photo) => {
       picRows.push({
         src: photoSrc(photo),
         projectName: project.name,
