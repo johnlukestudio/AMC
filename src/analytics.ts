@@ -1,5 +1,5 @@
 /** GA4 for amcmillwork.com. Keep this in sync with .figma/make/site.json. No ads tags. */
-export const GA_MEASUREMENT_ID = "G-S3E18PTBY9"
+export const GA_MEASUREMENT_ID = "G-DFPV1FT84D"
 
 type Gtag = (...args: unknown[]) => void
 
