@@ -123,7 +123,7 @@ export const SERVICE_DATA: Service[] = [
     intro: "Standard and semi-custom casework for virtually any application, in plastic laminate, veneer or solid wood.",
     hero: `${asset}/6dc05.png`,
     overview:
-      "AmeriCase, a division of American Millwork & Cabinetry, works in unison with architects, design professionals and contractors to produce quality casegoods. Our plant has a full compliment of state-of-the-art woodworking machines, and was the first architectural casework manufacturer to install a Schelling panel saw and retrieval system.",
+      "AmeriCase, a division of American Millwork & Cabinetry, works in unison with architects, design professionals and contractors to produce quality casegoods. Our plant has a full complement of state-of-the-art woodworking machines, and was the first architectural casework manufacturer to install a Schelling panel saw and retrieval system.",
     overviewImg: `${asset}/cat-casework.png`,
     meta: [
       { label: "Markets", value: "Industrial · Medical · Education" },
@@ -133,8 +133,8 @@ export const SERVICE_DATA: Service[] = [
     ],
     tags: ["Industrial · Medical", "Standard · Semi-custom"],
     items: [
-      { label: "Heavy duty", title: "Industrial", img: `${asset}/b1ab7.png` },
-      { label: "Healthcare", title: "Medical", img: `${asset}/197f8.png` },
+      { label: "Heavy duty", title: "Industrial", img: `${asset}/factory/cnc-machine-shop-2560.jpg`, srcSet: `${asset}/factory/cnc-machine-shop-480.jpg 480w, ${asset}/factory/cnc-machine-shop-960.jpg 960w, ${asset}/factory/cnc-machine-shop-2560.jpg 2560w`, sizes: CARD_SIZES_3 },
+      { label: "Healthcare", title: "Medical", img: `${asset}/portfolio/lvhn-childrens-hospital-08-1920.jpg`, photo: "lvhn-childrens-hospital-08", sizes: CARD_SIZES_3 },
       { label: "Durable finish", title: "Plastic Laminate", img: `${asset}/portfolio/washington-reception-3840.jpg`, photo: "washington-reception", sizes: CARD_SIZES_3 },
       { label: "Made to fit", title: "Semi-Custom", img: `${asset}/40490.png` },
     ],
@@ -145,7 +145,7 @@ export const SERVICE_DATA: Service[] = [
       },
       {
         title: "Qualified engineers",
-        body: "From prototypes to submittals, we use Microvellum with the latest versions of AutoCAD to detail your casework.",
+        body: "From prototypes to submittals, we use iMOS with the latest versions of AutoCAD to detail your casework.",
       },
       {
         title: "Cutting-edge fabrication",

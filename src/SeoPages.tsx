@@ -139,7 +139,7 @@ export function CaseworkVsMillworkPage() {
               <li>Plastic laminate, veneer or solid wood</li>
               <li>Standard and semi-custom runs</li>
               <li>Healthcare, education, industrial, office</li>
-              <li>Bid-day pricing and Microvellum detailing</li>
+              <li>Bid-day pricing and iMOS detailing</li>
               <li>At AMC: AmeriCase™ division</li>
             </ul>
             <a href="/americase/" className="mt-8 inline-flex text-body2-s underline underline-offset-4 transition-colors hover:text-black/60">
@@ -215,7 +215,7 @@ const CASE_FAQ: FaqItem[] = [
   },
   {
     q: "How do you detail casework?",
-    a: "From prototypes to submittals we use Microvellum with current AutoCAD. Shop drawings and samples go out before production.",
+    a: "From prototypes to submittals we use iMOS with current AutoCAD. Shop drawings and samples go out before production.",
   },
   {
     q: "Who installs the casework?",
@@ -300,8 +300,8 @@ export function CommercialCaseworkPage() {
           {[
             { title: "Plastic laminate", body: "Durable, cleanable finishes for high-traffic rooms.", photo: "washington-reception" as const },
             { title: "Veneer casework", body: "Wood face when the spec calls for a warmer look.", img: `${asset}/40490.png` },
-            { title: "Medical & education", body: "Nurse stations, labs, classrooms and support rooms.", img: `${asset}/197f8.png` },
-            { title: "Industrial & modular", body: "Heavy-duty storage and semi-custom layouts.", img: `${asset}/b1ab7.png` },
+            { title: "Medical & education", body: "Nurse stations, labs, classrooms and support rooms.", photo: "lvhn-childrens-hospital-08" as const },
+            { title: "Industrial & modular", body: "Heavy-duty storage and semi-custom layouts.", img: `${asset}/factory/cnc-machine-shop-2560.jpg` },
           ].map((it) => (
             <div key={it.title}>
               <div className="aspect-[4/5] overflow-hidden">
@@ -332,7 +332,7 @@ export function CommercialCaseworkPage() {
           <ol className="border-t border-black/15">
             {[
               { t: "Estimating", b: "Competitive numbers for plastic laminate, veneer, solid wood and semi-custom casework." },
-              { t: "Engineering", b: "Microvellum and AutoCAD from prototype through submittal package." },
+              { t: "Engineering", b: "iMOS and AutoCAD from prototype through submittal package." },
               { t: "Fabrication", b: "Schelling sorting and cutting. UV-inhibiting topcoats. Bar-code labeled parts." },
               { t: "Install", b: "AMC Installers puts it in place and closes the punch list." },
             ].map((s, i) => (
