@@ -1,5 +1,5 @@
 import { NortheastMap } from "./NortheastMap"
-import { FormCaptcha, FormError, FormGuards, useSiteForm } from "./form-submit"
+import { FormCaptcha, FormError, FormGuards, FormSent, useSiteForm } from "./form-submit"
 
 const asset = "/media"
 const MAPS_HREF = "https://maps.google.com/?q=840+Broad+St+Emmaus+PA+18049"
@@ -16,7 +16,7 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 export function ContactPage() {
-  const { sent, error, pending, onSubmit } = useSiteForm()
+  const { sent, error, pending, onSubmit, reset } = useSiteForm()
   const field =
     "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-body2-s text-black outline-none transition placeholder:text-black/30 hover:border-black/40 focus:border-dark-950 focus:ring-4 focus:ring-green-100"
   return (
@@ -46,15 +46,9 @@ export function ContactPage() {
       </section>
 
       <section className="mx-auto grid max-w-[1750px] items-start gap-12 px-6 py-16 md:grid-cols-2 md:gap-20 md:px-10 md:py-28">
-        <div className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
+        <div data-form-card className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
           {sent ? (
-            <p
-              role="status"
-              className="rounded-lg border border-black/10 bg-white p-6 text-body2-s leading-[1.6] text-black/70"
-            >
-              Thanks, your message is on its way. Our team will get back to you
-              shortly.
-            </p>
+            <FormSent kind="contact" onReset={reset} />
           ) : (
             <form className="flex flex-col gap-6" onSubmit={onSubmit}>
               <FormGuards form="contact" />
