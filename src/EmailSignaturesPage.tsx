@@ -30,6 +30,35 @@ function CheckIcon() {
   )
 }
 
+/**
+ * Preview only. Removes prefers-color-scheme: dark blocks so a dark OS does not
+ * restyle the signature on this light page. The copied file is left unchanged.
+ */
+function previewHtml(source: string): string {
+  const query = /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi
+  let html = source
+  let match: RegExpExecArray | null
+  while ((match = query.exec(html))) {
+    const open = html.indexOf("{", match.index + match[0].length)
+    if (open < 0) break
+    let depth = 0
+    let end = open
+    for (; end < html.length; end += 1) {
+      if (html[end] === "{") depth += 1
+      else if (html[end] === "}") {
+        depth -= 1
+        if (depth === 0) {
+          end += 1
+          break
+        }
+      }
+    }
+    html = html.slice(0, match.index) + html.slice(end)
+    query.lastIndex = match.index
+  }
+  return html
+}
+
 /** Plain text for the clipboard. Generic HTML-to-text; it does not know the signature layout. */
 function htmlToPlainText(html: string): string {
   const holder = document.createElement("div")
@@ -142,11 +171,11 @@ function SignatureCard({ person }: { person: EmailSignature }) {
         <iframe
           ref={frameRef}
           title={`${person.name} email signature`}
-          srcDoc={html}
+          srcDoc={previewHtml(html)}
           sandbox="allow-same-origin"
           onLoad={(event) => fitFrame(event.currentTarget)}
           className="block w-full border-0 bg-[#ffffff]"
-          style={{ height: 420, backgroundColor: "#ffffff" }}
+          style={{ height: 420, backgroundColor: "#ffffff", colorScheme: "light" }}
         />
       </div>
     </article>
