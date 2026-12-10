@@ -123,12 +123,12 @@ export function FormSent({
 
   return (
     <div ref={cardRef} className="form-sent" role="status">
-      <span className="flex size-14 items-center justify-center rounded-full bg-white text-gold-600 ring-1 ring-gold-600/40">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <span className="flex size-11 items-center justify-center rounded-full bg-gold-600 text-white md:size-12">
+        <svg className="size-[22px] md:size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M5 12.5 9.5 17 19 7"
             stroke="currentColor"
-            strokeWidth="1.6"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -138,7 +138,7 @@ export function FormSent({
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="form-sent-title mt-3 text-[32px] font-medium leading-[1.15] tracking-normal text-dark-950 outline-none md:text-[36px]"
+        className="form-sent-title mt-3 text-[32px] font-medium leading-[1.15] tracking-normal text-dark-950 md:text-[36px]"
       >
         {headline}
       </h2>

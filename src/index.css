@@ -154,6 +154,12 @@ html.reveal-ready .page-reveal h2.form-sent-title {
   outline-offset: 3px;
 }
 
+/* Script focus on the confirmation headline is not a tab stop. */
+h2.form-sent-title:focus,
+h2.form-sent-title:focus-visible {
+  outline: none;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: 16px;
