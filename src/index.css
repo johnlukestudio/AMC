@@ -84,6 +84,12 @@ html.reveal-ready .page-reveal h3[class*="text-h3"].is-in {
   transform: none;
 }
 
+/* Confirmation headlines are added after the page reveal has already run. */
+html.reveal-ready .page-reveal h2.form-sent-title {
+  opacity: 1;
+  transform: none;
+}
+
 /* Homepage statement timing: words sit at 16% until the scroll lights them. */
 .word-reveal .w {
   opacity: 1;
@@ -148,6 +154,12 @@ html.reveal-ready .page-reveal h3[class*="text-h3"].is-in {
   outline-offset: 3px;
 }
 
+/* Script focus on the confirmation headline is not a tab stop. */
+h2.form-sent-title:focus,
+h2.form-sent-title:focus-visible {
+  outline: none;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: 16px;
@@ -195,6 +207,27 @@ header[data-light] nav > div > a {
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes form-sent-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.form-sent {
+  animation: form-sent-in 0.55s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-sent {
+    animation: none;
   }
 }
 

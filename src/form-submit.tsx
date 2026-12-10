@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type ReactNode } from "react"
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 
 const FALLBACK =
   "We couldn't send that. Please try again, or email info@amcmillwork.com."
@@ -82,5 +82,86 @@ export function useSiteForm(invalid?: () => string) {
     }
   }
 
-  return { sent, error, pending, onSubmit }
+  function reset() {
+    setSent(false)
+    setError("")
+    setPending(false)
+  }
+
+  return { sent, error, pending, onSubmit, reset }
+}
+
+const PHONE_HREF = "tel:+16109650040"
+
+export function FormSent({
+  kind,
+  onReset,
+}: {
+  kind: "contact" | "careers"
+  onReset: () => void
+}) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    const node = cardRef.current
+    const card = node?.closest("[data-form-card]") ?? node
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (card) {
+      const headerOffset = 104
+      const top = card.getBoundingClientRect().top + window.scrollY - headerOffset
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" })
+    }
+    headingRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  const headline = kind === "careers" ? "Application received" : "Message sent"
+  const body =
+    kind === "careers"
+      ? "Thanks for applying. Our team will get back to you shortly."
+      : "Thanks for reaching out. Our team will get back to you shortly."
+  const again = kind === "careers" ? "Submit another application" : "Send another message"
+
+  return (
+    <div ref={cardRef} className="form-sent" role="status">
+      <span className="flex size-11 items-center justify-center rounded-full bg-gold-600 text-white md:size-12">
+        <svg className="size-[22px] md:size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M5 12.5 9.5 17 19 7"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+      <p className="kicker mt-6 text-black/50">Thank you</p>
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="form-sent-title mt-3 text-[32px] font-medium leading-[1.15] tracking-normal text-dark-950 md:text-[36px]"
+      >
+        {headline}
+      </h2>
+      <p className="mt-4 max-w-[36ch] text-body1-s leading-[1.6] tracking-normal text-black/70">
+        {body}
+      </p>
+      <p className="mt-6 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/60">
+        For an urgent question, call{" "}
+        <a
+          href={PHONE_HREF}
+          className="whitespace-nowrap text-dark-950 underline underline-offset-4"
+        >
+          (610) 965-0040
+        </a>
+        .
+      </p>
+      <button
+        type="button"
+        onClick={onReset}
+        className="mt-8 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/55 underline underline-offset-4 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-200"
+      >
+        {again}
+      </button>
+    </div>
+  )
 }

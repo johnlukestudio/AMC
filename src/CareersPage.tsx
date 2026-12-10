@@ -1,7 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
 import { Eyebrow, OutlineButton } from "./App"
-import { FormCaptcha, FormError, FormGuards, useSiteForm } from "./form-submit"
+import { FormCaptcha, FormError, FormGuards, FormSent, useSiteForm } from "./form-submit"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 
 const field =
@@ -49,7 +49,12 @@ const CULTURE = [
 export function CareersPage() {
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
-  const { sent, error, pending, onSubmit } = useSiteForm(() => fileError)
+  const { sent, error, pending, onSubmit, reset } = useSiteForm(() => fileError)
+  function sendAnother() {
+    reset()
+    setFile(null)
+    setFileError("")
+  }
 
   return (
     <>
@@ -170,14 +175,13 @@ export function CareersPage() {
           </p>
         </div>
         <div className="w-full md:max-w-[560px] md:justify-self-end">
-        <div className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
+        <div data-form-card className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
+        {sent ? (
+          <FormSent kind="careers" onReset={sendAnother} />
+        ) : (
+          <>
         <h3 className="text-body1-s font-medium text-dark-950">Application</h3>
         <p className="mt-1 text-[14px] font-normal normal-case leading-snug tracking-normal text-black/50">Fields marked * are required.</p>
-        {sent ? (
-          <p role="status" className="mt-8 rounded-lg border border-black/10 bg-white p-6 text-body2-s leading-[1.6] text-black/70">
-            Thanks, your application is in. Our team will review it and get back to you shortly.
-          </p>
-        ) : (
           <form className="mt-8 flex flex-col gap-6" onSubmit={onSubmit}>
             <FormGuards form="careers" />
             <div>
@@ -232,6 +236,7 @@ export function CareersPage() {
               {pending ? "Sending…" : "Submit application"}
             </button>
           </form>
+          </>
         )}
         </div>
         </div>
