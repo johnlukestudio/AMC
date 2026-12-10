@@ -7,10 +7,16 @@
  * upgrades with STARTTLS. It is not implicit TLS (that is port 465 only).
  *
  * The SMTP username is the Elastic Email credential and does not have to
- * match From. From stays on @johnluke.com (hello@johnluke.com). Reply-To is
- * the visitor. The handler does not write back to the visitor.
+ * match From. Staff mail is sent as AMC Millwork website
+ * <website@amcmillwork.com>, even when the private file still says
+ * hello@johnluke.com. Reply-To on that mail is the visitor.
  *
- * Contact mail is one message: To info@amcmillwork.com, Cc
+ * After the staff message is accepted, the visitor gets one confirmation
+ * from AMC Millwork <website@amcmillwork.com>, Reply-To
+ * info@amcmillwork.com, with no copies. A failed confirmation does not
+ * fail the form.
+ *
+ * Contact mail is one staff message: To info@amcmillwork.com, Cc
  * GReitz@amcmillwork.com and jl@johnluke.com. Careers mail goes only to
  * info@amcmillwork.com. The captcha key is SHA-256 of a fixed label plus the
  * SMTP password already in the private config. There is no separate secret.
@@ -26,6 +32,12 @@ const AMC_FORM_CAPTCHA = "Please verify you are a person and try again.";
 const AMC_ALTCHA_TTL = 600;
 const AMC_ALTCHA_MAX = 25000;
 const AMC_CONTACT_CC = ["GReitz@amcmillwork.com", "jl@johnluke.com"];
+const AMC_MAIL_FROM = "website@amcmillwork.com";
+const AMC_MAIL_LOGO = "https://amcmillwork.com/email/amc-logo.png";
+const AMC_MAIL_SITE = "https://amcmillwork.com/";
+const AMC_MAIL_PHONE = "(610) 965-0040";
+const AMC_MAIL_PHONE_TEL = "+16109650040";
+const AMC_FROM_ALLOWLIST = ["website@amcmillwork.com", "hello@johnluke.com"];
 const AMC_RESUME_BYTES = 10485760;
 const AMC_RESUME_TYPES = [
     "pdf" => "application/pdf",
@@ -86,17 +98,11 @@ function amc_form_handle(): void
             amc_form_json(400, ["ok" => false, "error" => AMC_FORM_CAPTCHA]);
         }
 
-        $subject = $kind === "careers" ? "Careers application from $name" : "Website message from $name";
-        $lines = [
-            $kind === "careers" ? "Careers application" : "Website message",
-            "Name: $name",
-            "Email: $email",
-        ];
-        if ($phone !== "") $lines[] = "Phone: $phone";
-        $lines[] = "";
-        $lines[] = $message;
+        $now = new DateTimeImmutable("now", new DateTimeZone("UTC"));
+        $notice = amc_mail_notice($kind, $name, $email, $phone, $message, $resume, $now);
         $copies = $kind === "contact" ? amc_form_contact_copies() : [];
-        amc_smtp_send($config, $subject, implode("\r\n", $lines), $email, $resume, $copies);
+        amc_smtp_send($config, $notice["subject"], $notice["text"], $email, $resume, $copies, $notice["html"]);
+        amc_form_send_confirmation($config, $kind, $name, $email, $message, $resume, $now);
         amc_form_json(200, ["ok" => true]);
     } catch (RuntimeException $error) {
         amc_form_json(502, ["ok" => false, "error" => $error->getMessage()]);
@@ -222,7 +228,7 @@ function amc_form_config(): ?array
             "encryption" => getenv("AMC_SMTP_ENCRYPTION") ?: "starttls",
             "username" => $username,
             "password" => $password,
-            "from" => getenv("AMC_SMTP_FROM") ?: "hello@johnluke.com",
+            "from" => getenv("AMC_SMTP_FROM") ?: AMC_MAIL_FROM,
             "to" => getenv("AMC_SMTP_TO") ?: "info@amcmillwork.com",
         ];
     } else {
@@ -243,7 +249,7 @@ function amc_form_config_accept(array $config): ?array
     $password = $config["password"] ?? "";
     if (!is_string($password)) return null;
     $from = amc_form_config_string($config, "from");
-    if ($from === "") $from = "hello@johnluke.com";
+    if ($from === "") $from = AMC_MAIL_FROM;
     $to = amc_form_config_string($config, "to");
     if ($to === "") $to = "info@amcmillwork.com";
     $portValue = $config["port"] ?? 2525;
@@ -269,7 +275,7 @@ function amc_form_config_accept(array $config): ?array
     if ($from === "" || $to === "") return null;
     $from = strtolower($from);
     $to = strtolower($to);
-    if (!amc_form_address_domain($from, "johnluke.com")) return null;
+    if (!amc_form_from_allowed($from)) return null;
     if (!amc_form_address_domain($to, "amcmillwork.com")) return null;
     if (amc_form_is_noreply($from)) return null;
 
@@ -279,7 +285,7 @@ function amc_form_config_accept(array $config): ?array
         "encryption" => $encryption,
         "username" => $username,
         "password" => $password,
-        "from" => $from,
+        "from" => AMC_MAIL_FROM,
         "to" => $to,
     ];
 }
@@ -306,6 +312,11 @@ function amc_form_smtp_secret(string $value): bool
 function amc_form_placeholder(string $value): bool
 {
     return strncmp($value, "REPLACE_WITH_", 13) === 0;
+}
+
+function amc_form_from_allowed(string $email): bool
+{
+    return in_array(strtolower($email), AMC_FROM_ALLOWLIST, true);
 }
 
 function amc_form_address_domain(string $email, string $domain): bool
@@ -438,10 +449,201 @@ function amc_altcha_http(): void
     }
 }
 
-function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = []): void
+function amc_form_send_confirmation(array $config, string $kind, string $name, string $email, string $message, ?array $resume, DateTimeImmutable $now): bool
 {
-    $message = amc_mail_message($config, $subject, $text, $replyTo, $resume, $cc);
-    $recipients = array_merge([(string) $config["to"]], $cc);
+    $visitor = amc_form_email($email);
+    if ($visitor === "" || ($kind !== "contact" && $kind !== "careers")) return false;
+    try {
+        $note = amc_mail_confirmation($kind, $name, $message, $resume, $now);
+        amc_smtp_send(
+            $config,
+            $note["subject"],
+            $note["text"],
+            "info@amcmillwork.com",
+            null,
+            [],
+            $note["html"],
+            "AMC Millwork",
+            $visitor
+        );
+        return true;
+    } catch (Throwable $error) {
+        error_log("AMC form confirmation could not be sent");
+        return false;
+    }
+}
+
+function amc_mail_notice(string $kind, string $name, string $email, string $phone, string $message, ?array $resume, DateTimeImmutable $now): array
+{
+    $careers = $kind === "careers";
+    $subject = ($careers ? "New job application from " : "New website inquiry from ") . $name;
+    $kicker = $careers ? "NEW JOB APPLICATION" : "NEW WEBSITE INQUIRY";
+    $stamp = amc_mail_stamp($now);
+    $source = $careers ? "the careers form" : "the contact form";
+    $rows = amc_mail_row("Name", amc_mail_h($name));
+    $rows .= amc_mail_row("Email", amc_mail_link("mailto:" . $email, $email));
+    if ($phone !== "") {
+        $tel = amc_mail_tel($phone);
+        $rows .= amc_mail_row("Phone", $tel === "" ? amc_mail_h($phone) : amc_mail_link("tel:" . $tel, $phone));
+    }
+    $resumeName = is_array($resume) ? (string) ($resume["filename"] ?? "") : "";
+    if ($resumeName !== "") $rows .= amc_mail_row("Resume", amc_mail_h($resumeName) . " (attached)");
+    $inner = amc_mail_table($rows)
+        . amc_mail_block_label("Message")
+        . amc_mail_pre($message)
+        . amc_mail_button("mailto:" . $email, "Reply to " . $name);
+    $footer = "Sent from " . $source . " at " . amc_mail_link(AMC_MAIL_SITE, "amcmillwork.com") . "<br>" . amc_mail_h($stamp);
+    $text = $kicker . "\n\n" . $name . "\n\n"
+        . "Name: " . $name . "\n"
+        . "Email: " . $email . "\n";
+    if ($phone !== "") $text .= "Phone: " . $phone . "\n";
+    if ($resumeName !== "") $text .= "Resume: " . $resumeName . " (attached)\n";
+    $text .= "\nMessage:\n" . $message . "\n\n"
+        . "Reply: mailto:" . $email . "\n\n"
+        . "Sent from " . $source . " at amcmillwork.com\n"
+        . $stamp . "\n";
+    return [
+        "subject" => $subject,
+        "text" => $text,
+        "html" => amc_mail_document($kicker, $name, $inner, $footer),
+    ];
+}
+
+function amc_mail_confirmation(string $kind, string $name, string $message, ?array $resume, DateTimeImmutable $now): array
+{
+    $first = amc_mail_first_name($name);
+    $careers = $kind === "careers";
+    $subject = $careers ? "We received your application" : "Thanks for contacting American Millwork & Cabinetry";
+    $lead = $careers
+        ? "Thanks for your interest in joining American Millwork & Cabinetry. We received your application and will be in touch if there is a fit."
+        : "Thanks for reaching out. We received your message and someone from our team will get back to you shortly.";
+    $resumeName = is_array($resume) ? (string) ($resume["filename"] ?? "") : "";
+    $resumeHtml = $resumeName === "" ? "" : amc_mail_paragraph("Resume: " . $resumeName);
+    $inner = amc_mail_paragraph($lead)
+        . '<p style="margin:0 0 14px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0;color:#1e1e1e;">If it\'s urgent, call us at '
+        . amc_mail_link("tel:" . AMC_MAIL_PHONE_TEL, AMC_MAIL_PHONE) . ".</p>\n"
+        . amc_mail_block_label("YOUR MESSAGE")
+        . amc_mail_quote($message)
+        . $resumeHtml
+        . '<p style="margin:28px 0 0;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0;color:#1e1e1e;">Thanks,<br>'
+        . amc_mail_link(AMC_MAIL_SITE, "American Millwork & Cabinetry") . "</p>";
+    $text = "Hi " . $first . ",\n\n" . $lead . "\n\n"
+        . "If it's urgent, call us at " . AMC_MAIL_PHONE . ".\n\n"
+        . "Your message\n" . $message . "\n";
+    if ($resumeName !== "") $text .= "\nResume: " . $resumeName . "\n";
+    $text .= "\nThanks,\nAmerican Millwork & Cabinetry\n" . AMC_MAIL_SITE . "\n";
+    return [
+        "subject" => $subject,
+        "text" => $text,
+        "html" => amc_mail_document("", "Hi " . $first . ",", $inner, ""),
+    ];
+}
+
+function amc_mail_first_name(string $name): string
+{
+    $parts = preg_split("/\s+/", trim($name)) ?: [];
+    $first = (string) ($parts[0] ?? "");
+    $first = preg_replace("/[^\\p{L}\\p{M}'-]+/u", "", $first) ?? "";
+    return $first === "" ? "there" : $first;
+}
+
+function amc_mail_stamp(DateTimeImmutable $now): string
+{
+    $zoned = $now->setTimezone(new DateTimeZone("America/New_York"));
+    $clock = str_replace([" am", " pm"], [" a.m.", " p.m."], $zoned->format("g:i a"));
+    return $zoned->format("F j, Y") . " at " . $clock . " ET";
+}
+
+function amc_mail_h(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+}
+
+function amc_mail_tel(string $phone): string
+{
+    $digits = preg_replace("/\\D+/", "", $phone) ?? "";
+    if (strlen($digits) === 10) return "+1" . $digits;
+    if (strlen($digits) === 11 && $digits[0] === "1") return "+" . $digits;
+    return "";
+}
+
+function amc_mail_link(string $href, string $label): string
+{
+    if (preg_match("/^(mailto:|tel:|https:\\/\\/amcmillwork\\.com\\/)/", $href) !== 1) return amc_mail_h($label);
+    if (preg_match("/[\\s\"<>]/", $href) === 1) return amc_mail_h($label);
+    return '<a href="' . amc_mail_h($href) . '" style="color:#1e1e1e;text-decoration:underline;">' . amc_mail_h($label) . "</a>";
+}
+
+function amc_mail_row(string $label, string $valueHtml): string
+{
+    $font = "font-family:Inter,Arial,Helvetica,sans-serif;letter-spacing:0;";
+    return "<tr>"
+        . '<td style="padding:14px 16px 14px 0;border-bottom:1px solid #e3e2dc;width:96px;vertical-align:top;' . $font . 'font-size:13px;line-height:1.4;color:#747474;">' . amc_mail_h($label) . "</td>"
+        . '<td style="padding:14px 0;border-bottom:1px solid #e3e2dc;vertical-align:top;' . $font . 'font-size:15px;line-height:1.5;color:#1e1e1e;">' . $valueHtml . "</td>"
+        . "</tr>\n";
+}
+
+function amc_mail_table(string $rows): string
+{
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px;">' . "\n" . $rows . "</table>\n";
+}
+
+function amc_mail_block_label(string $label): string
+{
+    $tracked = preg_match("/[a-z]/", $label) !== 1;
+    $spacing = $tracked ? "letter-spacing:0.08em;" : "letter-spacing:0;";
+    return '<p style="margin:22px 0 8px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:12px;font-weight:500;' . $spacing . 'color:#747474;">' . amc_mail_h($label) . "</p>\n";
+}
+
+function amc_mail_pre(string $value): string
+{
+    return '<div style="font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0;color:#1e1e1e;white-space:pre-wrap;">' . amc_mail_h($value) . "</div>\n";
+}
+
+function amc_mail_paragraph(string $value): string
+{
+    return '<p style="margin:0 0 14px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0;color:#1e1e1e;">' . amc_mail_h($value) . "</p>\n";
+}
+
+function amc_mail_quote(string $value): string
+{
+    return '<div style="margin:0 0 14px;padding:14px 16px;background:#f6f6f4;border-left:3px solid #c19b28;font-family:Inter,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;letter-spacing:0;color:#1e1e1e;white-space:pre-wrap;">' . amc_mail_h($value) . "</div>\n";
+}
+
+function amc_mail_button(string $href, string $label): string
+{
+    $safe = amc_mail_link($href, $label);
+    if (strpos($safe, "<a ") !== 0) return "";
+    $linked = str_replace(
+        'style="color:#1e1e1e;text-decoration:underline;"',
+        'style="display:inline-block;padding:14px 22px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:14px;line-height:1;letter-spacing:0;color:#f5f5f5;text-decoration:none;"',
+        $safe
+    );
+    return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 8px;"><tr><td style="background:#1e1e1e;">' . $linked . "</td></tr></table>\n";
+}
+
+function amc_mail_document(string $kicker, string $title, string $inner, string $footer): string
+{
+    $font = "font-family:Inter,Arial,Helvetica,sans-serif;";
+    $kickerHtml = $kicker === "" ? "" : '<p style="margin:0 0 12px;' . $font . 'font-size:12px;font-weight:500;letter-spacing:0.08em;color:#747474;">' . amc_mail_h($kicker) . "</p>\n";
+    $titleHtml = $title === "" ? "" : '<h1 style="margin:0;' . $font . 'font-size:28px;line-height:1.2;font-weight:500;letter-spacing:0;color:#1e1e1e;">' . amc_mail_h($title) . "</h1>\n";
+    $footerHtml = $footer === "" ? "" : '<tr><td style="padding:8px 32px 32px;' . $font . 'font-size:12px;line-height:1.5;letter-spacing:0;color:#747474;">' . $footer . "</td></tr>\n";
+    $pageTitle = $title !== "" ? $title : "American Millwork & Cabinetry";
+    return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>" . amc_mail_h($pageTitle) . "</title>\n</head>\n"
+        . "<body style=\"margin:0;padding:0;background:#f6f6f4;\">\n"
+        . "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#f6f6f4;\"><tr><td align=\"center\" style=\"padding:32px 16px;\">\n"
+        . "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;max-width:600px;background:#ffffff;border-top:3px solid #c19b28;\">\n"
+        . "<tr><td style=\"padding:32px 32px 0;\"><img src=\"" . AMC_MAIL_LOGO . "\" width=\"200\" height=\"33\" alt=\"American Millwork &amp; Cabinetry\" style=\"display:block;border:0;width:200px;height:auto;\"></td></tr>\n"
+        . "<tr><td style=\"padding:28px 32px 0;\">\n" . $kickerHtml . $titleHtml . "</td></tr>\n"
+        . "<tr><td style=\"padding:16px 32px 32px;\">\n" . $inner . "</td></tr>\n"
+        . $footerHtml
+        . "</table>\n</td></tr></table>\n</body>\n</html>\n";
+}
+
+function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null): void
+{
+    $message = amc_mail_message($config, $subject, $text, $replyTo, $resume, $cc, $html, $fromName, $to);
+    $recipients = $to !== null && $to !== "" ? [$to] : array_merge([(string) $config["to"]], $cc);
     $socket = amc_smtp_connect($config);
     try {
         amc_smtp_deliver($socket, $config, $message, $recipients);
@@ -450,10 +652,18 @@ function amc_smtp_send(array $config, string $subject, string $text, string $rep
     }
 }
 
-function amc_mail_message(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = []): string
+function amc_mail_message(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null): string
 {
     $reply = amc_form_email($replyTo);
-    if ($reply === "") {
+    $recipient = $to !== null && $to !== "" ? amc_form_email($to) : amc_form_email((string) $config["to"]);
+    if ($reply === "" || $recipient === "") {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    if ($to !== null && $to !== "" && $cc !== []) {
+        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    }
+    $from = amc_form_email((string) $config["from"]);
+    if ($from !== AMC_MAIL_FROM) {
         throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
     }
     $encodedSubject = preg_match("/[^\x20-\x7E]/", $subject)
@@ -461,8 +671,8 @@ function amc_mail_message(array $config, string $subject, string $text, string $
         : $subject;
     $headers = [
         "Date: " . date(DATE_RFC2822),
-        "From: AMC Millwork website <" . $config["from"] . ">",
-        "To: <" . $config["to"] . ">",
+        "From: " . $fromName . " <" . $from . ">",
+        "To: <" . $recipient . ">",
         "Reply-To: <" . $reply . ">",
     ];
     if ($cc !== []) {
@@ -475,17 +685,28 @@ function amc_mail_message(array $config, string $subject, string $text, string $
         "Message-ID: <" . bin2hex(random_bytes(16)) . "@amcmillwork.com>",
         "MIME-Version: 1.0",
     ]);
+    if ($html === null) {
+        $html = amc_mail_document("", $subject, amc_mail_pre($text), "");
+    }
+    $alternative = "amc-alt-" . bin2hex(random_bytes(12));
+    $alternativeBody = "--$alternative\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+        . $text . "\r\n"
+        . "--$alternative\r\n"
+        . "Content-Type: text/html; charset=UTF-8\r\n"
+        . "Content-Transfer-Encoding: 8bit\r\n\r\n"
+        . $html . "\r\n"
+        . "--$alternative--";
     if ($resume === null) {
-        $headers[] = "Content-Type: text/plain; charset=UTF-8";
-        $headers[] = "Content-Transfer-Encoding: 8bit";
-        $body = $text;
+        $headers[] = "Content-Type: multipart/alternative; boundary=\"$alternative\"";
+        $body = $alternativeBody;
     } else {
         $boundary = "amc-" . bin2hex(random_bytes(12));
         $headers[] = "Content-Type: multipart/mixed; boundary=\"$boundary\"";
         $body = "--$boundary\r\n"
-            . "Content-Type: text/plain; charset=UTF-8\r\n"
-            . "Content-Transfer-Encoding: 8bit\r\n\r\n"
-            . $text . "\r\n"
+            . "Content-Type: multipart/alternative; boundary=\"$alternative\"\r\n\r\n"
+            . $alternativeBody . "\r\n"
             . "--$boundary\r\n"
             . "Content-Type: " . $resume["type"] . "; name=\"" . $resume["filename"] . "\"\r\n"
             . "Content-Transfer-Encoding: base64\r\n"
