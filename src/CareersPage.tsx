@@ -49,7 +49,7 @@ const CULTURE = [
 export function CareersPage() {
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
-  const { sent, error, pending, onSubmit, reset } = useSiteForm(() => fileError)
+  const { sent, error, pending, onSubmit, reset, position } = useSiteForm(() => fileError)
   function sendAnother() {
     reset()
     setFile(null)
@@ -177,7 +177,7 @@ export function CareersPage() {
         <div className="w-full md:max-w-[560px] md:justify-self-end">
         <div data-form-card className="rounded-2xl border border-black/10 bg-green-50 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.04)] md:p-10">
         {sent ? (
-          <FormSent kind="careers" onReset={sendAnother} />
+          <FormSent kind="careers" position={position} onReset={sendAnother} />
         ) : (
           <>
         <h3 className="text-body1-s font-medium text-dark-950">Application</h3>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
+import { trackFormSuccess } from "./analytics"
 
 const FALLBACK =
   "We couldn't send that. Please try again, or email info@amcmillwork.com."
@@ -39,10 +40,20 @@ export function FormError({ children }: { children: ReactNode }) {
   )
 }
 
+function selectedPosition(form: HTMLFormElement): string | undefined {
+  const chosen = form.querySelector<HTMLInputElement | HTMLSelectElement>(
+    "select[name='position'], input[type='radio'][name='position']:checked",
+  )
+  const value = (chosen?.value ?? "").trim()
+  if (!value || value.length > 80 || /[@\r\n<>]/.test(value)) return undefined
+  return value
+}
+
 export function useSiteForm(invalid?: () => string) {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState("")
   const [pending, setPending] = useState(false)
+  const [position, setPosition] = useState<string | undefined>(undefined)
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -56,12 +67,13 @@ export function useSiteForm(invalid?: () => string) {
       setError(CAPTCHA)
       return
     }
+    const form = event.currentTarget
     setError("")
     setPending(true)
     try {
       const response = await fetch("/forms/send.php", {
         method: "POST",
-        body: new FormData(event.currentTarget),
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       })
       let data: { ok?: boolean; error?: string } | null = null
@@ -74,6 +86,7 @@ export function useSiteForm(invalid?: () => string) {
         setError(data?.error || FALLBACK)
         return
       }
+      setPosition(selectedPosition(form))
       setSent(true)
     } catch {
       setError(FALLBACK)
@@ -86,23 +99,31 @@ export function useSiteForm(invalid?: () => string) {
     setSent(false)
     setError("")
     setPending(false)
+    setPosition(undefined)
   }
 
-  return { sent, error, pending, onSubmit, reset }
+  return { sent, error, pending, onSubmit, reset, position }
 }
 
 const PHONE_HREF = "tel:+16109650040"
 
 export function FormSent({
   kind,
+  position,
   onReset,
 }: {
   kind: "contact" | "careers"
+  position?: string
   onReset: () => void
 }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const reported = useRef(false)
   useEffect(() => {
+    if (!reported.current) {
+      reported.current = true
+      trackFormSuccess(kind, position)
+    }
     const node = cardRef.current
     const card = node?.closest("[data-form-card]") ?? node
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -112,7 +133,7 @@ export function FormSent({
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" })
     }
     headingRef.current?.focus({ preventScroll: true })
-  }, [])
+  }, [kind, position])
 
   const headline = kind === "careers" ? "Application received" : "Message sent"
   const body =

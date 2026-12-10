@@ -20,3 +20,22 @@ export function trackPageView() {
     page_path: window.location.pathname + window.location.search,
   })
 }
+
+/** Conversion after a form success state is on screen. No names, emails, phones, or messages. */
+export function trackFormSuccess(kind: "contact" | "careers", position?: string) {
+  try {
+    if (typeof window.gtag !== "function") return
+    if (kind === "contact") {
+      window.gtag("event", "generate_lead", {
+        form_name: "contact",
+        form_location: window.location.pathname,
+      })
+      return
+    }
+    const params: { form_name: "careers"; position?: string } = { form_name: "careers" }
+    if (position) params.position = position
+    window.gtag("event", "job_application", params)
+  } catch {
+    // A missing or broken tag must not affect the confirmation.
+  }
+}
