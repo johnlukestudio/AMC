@@ -29,8 +29,14 @@
  * to must be an address on @amcmillwork.com. Use info@amcmillwork.com.
  * amcmillwork.com does not need to be added to Elastic Email.
  *
- * The message From header is "AMC Millwork website <from>".
+ * Contact messages use that to address and also Cc GReitz@amcmillwork.com
+ * and jl@johnluke.com. Those two copies are in the form handler, not in
+ * this file. Careers messages go only to the to address.
  * Reply-To is the visitor. The handler does not email the visitor.
+ * The message From header is "AMC Millwork website <from>".
+ *
+ * The captcha key is derived from password. Do not add another secret.
+ * Changing password also changes the captcha key.
  *
  * Environment variables, when both username and password are set, are used
  * instead of this file:

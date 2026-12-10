@@ -1,7 +1,7 @@
 import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
 import { Eyebrow, OutlineButton } from "./App"
-import { FormError, FormGuards, useSiteForm } from "./form-submit"
+import { FormCaptcha, FormError, FormGuards, useSiteForm } from "./form-submit"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 
 const field =
@@ -221,6 +221,7 @@ export function CareersPage() {
               <label htmlFor="apply-message" className="mb-2 block kicker text-dark-950">Message<span className="ml-1 text-black/40" aria-hidden="true">*</span></label>
               <textarea id="apply-message" required name="message" placeholder="Tell us about your experience or the role you want" rows={5} className={`${field} resize-y`} />
             </div>
+            <FormCaptcha />
             <FormError>{error}</FormError>
             <button
               type="submit"

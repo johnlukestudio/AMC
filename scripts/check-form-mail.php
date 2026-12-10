@@ -326,6 +326,23 @@ amc_test_check(strpos($contact, "owner@example.com") === false, "SMTP username i
 amc_test_check(strpos($contact, "Content-Type: text/plain; charset=UTF-8") !== false, "plain contact body");
 amc_test_check(strpos($contact, "\r\n..Please call.") !== false, "SMTP dot stuffing");
 amc_test_check(substr_count($contact, "\r\nTo:") === 1, "one To header");
+amc_test_check(strpos($contact, "Cc:") === false, "plain contact helper has no Cc until copies are passed");
+
+$contactCopies = amc_mail_message(
+    $mailConfig,
+    "Website message from Jane Smith",
+    "Website message\nName: Jane Smith\nEmail: jane@example.com\n\nHello.",
+    "jane@example.com",
+    null,
+    amc_form_contact_copies()
+);
+amc_test_check(
+    strpos($contactCopies, "Cc: <GReitz@amcmillwork.com>, <jl@johnluke.com>") !== false,
+    "contact Cc is George and the studio"
+);
+amc_test_check(strpos($contactCopies, "To: <info@amcmillwork.com>") !== false, "contact To stays info@");
+amc_test_check(substr_count($contactCopies, "\r\nTo:") === 1, "contact still has one To header");
+amc_test_check(strpos($contactCopies, "From: AMC Millwork website <hello@johnluke.com>") !== false, "contact From stays hello@johnluke.com");
 
 $resumeBytes = "%PDF-1.4\nresume\n";
 $careers = amc_mail_message(
@@ -339,6 +356,8 @@ amc_test_check(strpos($careers, "Content-Disposition: attachment; filename=\"Jan
 amc_test_check(substr_count($careers, "Content-Disposition: attachment;") === 1, "one attachment");
 amc_test_check(strpos($careers, chunk_split(base64_encode($resumeBytes), 76, "\r\n")) !== false, "resume bytes");
 amc_test_check(strpos($careers, "Phone: 555-0100") !== false, "careers phone stays in the body");
+amc_test_check(strpos($careers, "Cc:") === false, "careers has no Cc");
+amc_test_check(strpos($careers, "GReitz@") === false && strpos($careers, "jl@johnluke.com") === false, "careers does not copy the contact recipients");
 
 $badReply = false;
 try {
@@ -380,6 +399,43 @@ amc_test_check(strpos($data, "Reply-To: <jane@example.com>") !== false, "deliver
 amc_test_check(strpos($data, "filename=\"Jane-Smith-resume.pdf\"") !== false, "delivered resume");
 amc_test_check(strpos($data, "jane@example.com>") !== false && substr_count($data, "RCPT TO:") === 0, "visitor is not a second recipient");
 
+$contactDelivered = amc_mail_message(
+    $mailConfig,
+    "Website message from Jane Smith",
+    "Hello from the site.",
+    "jane@example.com",
+    null,
+    amc_form_contact_copies()
+);
+$contactDialogue = amc_test_smtp("auth", function (string $addr) use ($mailConfig, $contactDelivered): void {
+    $errno = 0;
+    $errstr = "";
+    $socket = stream_socket_client("tcp://" . $addr, $errno, $errstr, 5);
+    amc_test_check($socket !== false, "connect for contact copies");
+    stream_set_timeout($socket, 5);
+    $config = $mailConfig;
+    $config["encryption"] = "ssl";
+    $recipients = array_merge(["info@amcmillwork.com"], amc_form_contact_copies());
+    try {
+        amc_smtp_deliver($socket, $config, $contactDelivered, $recipients);
+    } finally {
+        fclose($socket);
+    }
+});
+$contactRcpt = [];
+foreach ($contactDialogue["seen"] ?? [] as $line) {
+    if (stripos($line, "RCPT TO:") === 0) $contactRcpt[] = $line;
+}
+amc_test_check($contactRcpt === [
+    "RCPT TO:<info@amcmillwork.com>",
+    "RCPT TO:<GReitz@amcmillwork.com>",
+    "RCPT TO:<jl@johnluke.com>",
+], "contact envelope has three recipients\n" . amc_test_commands($contactDialogue["seen"] ?? []));
+$contactData = (string) ($contactDialogue["data"] ?? "");
+amc_test_check(strpos($contactData, "Cc: <GReitz@amcmillwork.com>, <jl@johnluke.com>") !== false, "delivered Cc header");
+amc_test_check(strpos($contactData, "Reply-To: <jane@example.com>") !== false, "contact Reply-To stays the visitor");
+amc_test_check(substr_count($contactData, "RCPT TO:") === 0, "visitor is not an envelope recipient on contact");
+
 $blocked = amc_test_smtp("plain", function (string $addr) use ($mailConfig): void {
     $errno = 0;
     $errstr = "";
@@ -402,6 +458,66 @@ foreach ($blocked["seen"] ?? [] as $line) {
 }
 amc_test_check(!$leaked, "password was not sent when STARTTLS was missing\n" . amc_test_commands($blocked["seen"] ?? []));
 
+$key = amc_altcha_key("not-a-real-password");
+$issued = amc_altcha_challenge($key, time() + 600, 30);
+$issuedJson = (string) json_encode($issued);
+amc_test_check(strpos($issuedJson, "not-a-real-password") === false, "challenge does not contain the password");
+amc_test_check(strpos($issuedJson, $key) === false, "challenge does not contain the derived key");
+amc_test_check(amc_altcha_check("", $key) === "missing", "missing captcha");
+amc_test_check(amc_altcha_check("%%%", $key) === "invalid", "garbage captcha");
+$expired = amc_altcha_challenge($key, time() - 5, 20);
+$expiredPayload = "";
+for ($n = 1; $n <= 20; $n++) {
+    if (hash("sha256", $expired["salt"] . $n) === $expired["challenge"]) {
+        $expiredPayload = base64_encode((string) json_encode([
+            "algorithm" => "SHA-256",
+            "challenge" => $expired["challenge"],
+            "number" => $n,
+            "salt" => $expired["salt"],
+            "signature" => $expired["signature"],
+        ]));
+        break;
+    }
+}
+amc_test_check($expiredPayload !== "" && amc_altcha_check($expiredPayload, $key) === "expired", "expired captcha");
+$fresh = amc_altcha_challenge($key, time() + 600, 20);
+$freshPayload = "";
+for ($n = 1; $n <= 20; $n++) {
+    if (hash("sha256", $fresh["salt"] . $n) === $fresh["challenge"]) {
+        $freshPayload = base64_encode((string) json_encode([
+            "algorithm" => "SHA-256",
+            "challenge" => $fresh["challenge"],
+            "number" => $n,
+            "salt" => $fresh["salt"],
+            "signature" => $fresh["signature"],
+        ]));
+        break;
+    }
+}
+amc_test_check($freshPayload !== "" && amc_altcha_check($freshPayload, $key) === "", "fresh captcha");
+amc_test_check(amc_altcha_check($freshPayload, $key) === "replay", "replayed captcha");
+$tampered = json_decode((string) base64_decode($freshPayload), true);
+$tampered["signature"] = str_repeat("ab", 32);
+amc_test_check(amc_altcha_check(base64_encode((string) json_encode($tampered)), $key) === "invalid", "bad signature");
+
+function amc_test_solved_captcha(): string
+{
+    $solvedKey = amc_altcha_key("not-a-real-password");
+    $challenge = amc_altcha_challenge($solvedKey, time() + 600, 40);
+    for ($n = 1; $n <= 40; $n++) {
+        if (hash("sha256", $challenge["salt"] . $n) !== $challenge["challenge"]) continue;
+        return base64_encode((string) json_encode([
+            "algorithm" => "SHA-256",
+            "challenge" => $challenge["challenge"],
+            "number" => $n,
+            "salt" => $challenge["salt"],
+            "signature" => $challenge["signature"],
+        ]));
+    }
+    amc_test_check(false, "test challenge did not solve");
+    return "";
+}
+
 $fields = [
     "form" => "contact",
     "name" => "Jane Smith",
@@ -414,6 +530,19 @@ $unconfigured = amc_test_http([], $fields, "203.0.113.10");
 amc_test_check($unconfigured["status"] === 503, "unconfigured status " . $unconfigured["status"]);
 amc_test_check(($unconfigured["body"]["error"] ?? "") === AMC_TEST_SETUP, "unconfigured error text");
 
+$noCaptcha = amc_test_http([
+    "AMC_SMTP_HOST" => "127.0.0.1",
+    "AMC_SMTP_PORT" => "1",
+    "AMC_SMTP_ENCRYPTION" => "starttls",
+    "AMC_SMTP_USERNAME" => "owner@example.com",
+    "AMC_SMTP_PASSWORD" => "not-a-real-password",
+    "AMC_SMTP_FROM" => "hello@johnluke.com",
+    "AMC_SMTP_TO" => "info@amcmillwork.com",
+], $fields, "203.0.113.12");
+amc_test_check($noCaptcha["status"] === 400, "missing captcha status " . $noCaptcha["status"]);
+amc_test_check(($noCaptcha["body"]["error"] ?? "") === AMC_FORM_CAPTCHA, "missing captcha message");
+
+$fields["altcha"] = amc_test_solved_captcha();
 $configured = amc_test_http([
     "AMC_SMTP_HOST" => "127.0.0.1",
     "AMC_SMTP_PORT" => "1",
