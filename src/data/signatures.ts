@@ -15,12 +15,7 @@ export const EMAIL_SIGNATURES = [
   { name: "Christopher Robbins", slug: "christopher-robbins" },
   { name: "Albert Pohl", slug: "albert-pohl" },
   { name: "Hunter Verrastro", slug: "hunter-verrastro" },
-  { name: "Chad Everett", slug: "chad-everett" },
   { name: "Chris Mizerny", slug: "chris-mizerny" },
-  { name: "Jeff Golden", slug: "jeff-golden" },
-  { name: "Ken Andrew", slug: "ken-andrew" },
-  { name: "Ron Burke", slug: "ron-burke" },
-  { name: "Daniel G Smith CPA", slug: "daniel-smith" },
 ] as const
 
 export type EmailSignature = (typeof EMAIL_SIGNATURES)[number]
