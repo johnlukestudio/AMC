@@ -1,4 +1,5 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin, type Connect } from 'vite'
+import { createChallenge, PREVIEW_ALTCHA_KEY, verifyPayload } from './scripts/altcha-preview.mjs'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
@@ -150,6 +151,22 @@ function keepDevStatus404(res: ServerResponse) {
  */
 function previewForm(req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) {
   const url = (req.url || '').split('?')[0]
+  if (url === '/forms/challenge.php') {
+    if (req.method !== 'GET') {
+      res.statusCode = 405
+      res.setHeader('Content-Type', 'application/json; charset=UTF-8')
+      res.setHeader('X-AMC-Form', 'local-preview')
+      res.end(JSON.stringify({ ok: false, error: 'Use the form on the site to send a message.' }))
+      return
+    }
+    const challenge = createChallenge(PREVIEW_ALTCHA_KEY)
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'application/json; charset=UTF-8')
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('X-AMC-Form', 'local-preview')
+    res.end(JSON.stringify(challenge))
+    return
+  }
   if (url !== '/forms/send.php') return next()
   const fail = (status: number, error: string) => {
     res.statusCode = status
@@ -189,6 +206,9 @@ function previewForm(req: Connect.IncomingMessage, res: ServerResponse, next: Co
       return fail(400, 'Check the required fields and try again.')
     }
     if (kind === 'careers' && !resumeName) return fail(400, 'Add a resume as a PDF, DOC, or DOCX under 10 MB.')
+    if (verifyPayload(field('altcha'), PREVIEW_ALTCHA_KEY)) {
+      return fail(400, 'Please verify you are a person and try again.')
+    }
     if (email === 'fail@example.com') {
       return fail(502, "We couldn't send that. Please try again, or email info@amcmillwork.com.")
     }
@@ -204,7 +224,8 @@ function amcRouting(): Plugin {
   const hashScript = `<script data-amc-hash-redirect>(function(){var aliases=${JSON.stringify(ALIASES)};var h=location.hash||"";if(h.slice(0,2)!=="#/")return;var rest=h.slice(1),anchor="",cut=rest.indexOf("#");if(cut>=0){anchor=rest.slice(cut);rest=rest.slice(0,cut)}var q=rest.indexOf("?"),search=q>=0?rest.slice(q):"",path=q>=0?rest.slice(0,q):rest;if(!path||path.charAt(0)!=="/")path="/"+path;if(path.length>1)path=path.replace(/\\/+$/,"");if(aliases[path])path=aliases[path];if(path.length>1&&path.charAt(path.length-1)!=="/")path+="/";location.replace(path+search+anchor)})();</script>`
 
   const onDev: Connect.NextHandleFunction = (req, res, next) => {
-    if ((req.url || '').split('?')[0] === '/forms/send.php') return previewForm(req, res, next)
+    const formPath = (req.url || '').split('?')[0]
+    if (formPath === '/forms/send.php' || formPath === '/forms/challenge.php') return previewForm(req, res, next)
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)
@@ -221,7 +242,8 @@ function amcRouting(): Plugin {
   }
 
   const onPreview: Connect.NextHandleFunction = (req, res, next) => {
-    if ((req.url || '').split('?')[0] === '/forms/send.php') return previewForm(req, res, next)
+    const formPath = (req.url || '').split('?')[0]
+    if (formPath === '/forms/send.php' || formPath === '/forms/challenge.php') return previewForm(req, res, next)
     const raw = req.url || '/'
     const { pathname, search } = splitUrl(raw)
     if (pathname === '/index.html') return redirect(res, `/${search}`)

@@ -1,5 +1,5 @@
 import { NortheastMap } from "./NortheastMap"
-import { FormError, FormGuards, useSiteForm } from "./form-submit"
+import { FormCaptcha, FormError, FormGuards, useSiteForm } from "./form-submit"
 
 const asset = "/media"
 const MAPS_HREF = "https://maps.google.com/?q=840+Broad+St+Emmaus+PA+18049"
@@ -116,6 +116,7 @@ export function ContactPage() {
                   className={`${field} resize-y`}
                 />
               </div>
+              <FormCaptcha />
               <FormError>{error}</FormError>
               <button
                 type="submit"

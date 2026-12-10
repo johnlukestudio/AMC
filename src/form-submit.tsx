@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react"
 
 const FALLBACK =
   "We couldn't send that. Please try again, or email info@amcmillwork.com."
+const CAPTCHA = "Please verify you are a person."
 
 export function FormGuards({ form }: { form: "contact" | "careers" }) {
   const started = useRef(Math.floor(Date.now() / 1000))
@@ -23,6 +24,8 @@ export function FormGuards({ form }: { form: "contact" | "careers" }) {
     </>
   )
 }
+
+export { FormCaptcha } from "./FormCaptcha"
 
 export function FormError({ children }: { children: ReactNode }) {
   if (!children) return null
@@ -46,6 +49,11 @@ export function useSiteForm(invalid?: () => string) {
     const problem = invalid?.() ?? ""
     if (problem) {
       setError(problem)
+      return
+    }
+    const payload = String(new FormData(event.currentTarget).get("altcha") || "")
+    if (!payload.trim()) {
+      setError(CAPTCHA)
       return
     }
     setError("")
