@@ -345,7 +345,7 @@ const SERVICE_QUOTES = [
   },
   {
     quote: "Everything we do is custom. We get to build things that have never been built before.",
-    name: "Meredith",
+    name: "Meredith Pigeon",
     role: "VP of Operations",
   },
   {
