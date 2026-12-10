@@ -520,7 +520,7 @@ const TEAM: { name: string; role: string; img: string; webp?: string }[] = [
   { name: "George Reitz", role: "President & CEO", img: `${asset}/about/george.jpg`, webp: `${asset}/about/george.webp` },
   { name: "Linda Reitz", role: "Office Manager", img: `${asset}/about/linda.jpg` },
   { name: "Chris Robbins", role: "General Manager", img: `${asset}/about/chris.jpg`, webp: `${asset}/about/chris.webp` },
-  { name: "Meredith", role: "VP of Operations", img: `${asset}/about/meredith.jpg` },
+  { name: "Meredith Pigeon", role: "VP of Operations", img: `${asset}/about/meredith.jpg` },
 ]
 
 // From America's Finest Standard + related news (no invented certs).
