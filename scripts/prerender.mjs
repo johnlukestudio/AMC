@@ -107,6 +107,7 @@ try {
     ALIASES,
     publicPath,
     normalizePath,
+    isUnindexedPath,
   } = await vite.ssrLoadModule("/src/routes.ts")
   const { seoForPath, jsonLdForPath } = await vite.ssrLoadModule("/src/seo.ts")
   const { ROBOTS_META, SITE_LAUNCH } =
@@ -148,8 +149,11 @@ try {
   ) {
     throw new Error(`robots.txt is not ready to index:\n${robotsFile}`)
   }
-  if (robotsFile.includes("Disallow: /")) {
+  if (/(^|\n)Disallow:[ \t]*\/[ \t]*(\n|$)/.test(robotsFile)) {
     throw new Error("robots.txt still disallows the site")
+  }
+  if (!robotsFile.includes("Disallow: /email-signatures/")) {
+    throw new Error("robots.txt is missing Disallow for /email-signatures/")
   }
 
   for (const pathname of paths) {
@@ -166,9 +170,7 @@ try {
     )
     if (!html.includes(body.slice(0, 40)))
       throw new Error(`Failed to inject markup for ${pathname}`)
-    const robots = pathname.startsWith("/concepts")
-      ? "noindex, nofollow"
-      : ROBOTS_META
+    const robots = isUnindexedPath(pathname) ? "noindex, nofollow" : ROBOTS_META
     html = applyHead(html, seo, jsonLdForPath(pathname), robots)
     const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
     if (decode(title ?? "") !== seo.title) {
@@ -179,9 +181,7 @@ try {
     if (!html.includes(`rel="canonical" href="${seo.canonical}"`)) {
       throw new Error(`Canonical missing for ${pathname}`)
     }
-    const expectedRobots = pathname.startsWith("/concepts")
-      ? "noindex, nofollow"
-      : ROBOTS_META
+    const expectedRobots = isUnindexedPath(pathname) ? "noindex, nofollow" : ROBOTS_META
     if (!html.includes(`name="robots" content="${expectedRobots}"`)) {
       throw new Error(`robots meta for ${pathname} is not ${expectedRobots}`)
     }
@@ -310,8 +310,8 @@ echo "Gone\\n";
   const urls = indexable
     .map((pathname) => `  <url><loc>${absoluteUrl(pathname)}</loc></url>`)
     .join("\n")
-  if (urls.includes("/concepts/")) {
-    throw new Error("Option pages must stay out of the sitemap")
+  if (urls.includes("/concepts/") || urls.includes("/email-signatures")) {
+    throw new Error("Unlisted pages must stay out of the sitemap")
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
   if (

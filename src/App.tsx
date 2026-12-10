@@ -17,6 +17,7 @@ import { DivisionPage } from "./DivisionsPage"
 import { getPathname, NAVIGATE_EVENT, resolveRoute } from "./routes"
 import { CinemaHome } from "./CinemaHome"
 import { ContactPage } from "./ContactPage"
+import { EmailSignaturesPage } from "./EmailSignaturesPage"
 
 const asset = "/media"
 
@@ -1416,6 +1417,8 @@ export default function App() {
           <MillworkPortfolio key={route.pathname} />
         ) : route.id === "option-5" ? (
           <PreviousHome />
+        ) : route.id === "email-signatures" ? (
+          <EmailSignaturesPage />
         ) : (
           <CinemaHome onTone={setHomeTone} />
         )}

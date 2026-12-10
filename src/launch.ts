@@ -23,7 +23,7 @@ export const SITE_LAUNCH = {
 
 export function robotsTxt(): string {
   if (SITE_LAUNCH.indexable) {
-    return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_LAUNCH.origin}/sitemap.xml\n`
+    return `User-agent: *\nAllow: /\nDisallow: /email-signatures/\n\nSitemap: ${SITE_LAUNCH.origin}/sitemap.xml\n`
   }
   return "User-agent: *\nAllow: /email/\nDisallow: /\n\nUser-agent: GoogleImageProxy\nAllow: /email/\nDisallow: /\n"
 }

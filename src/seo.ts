@@ -2,7 +2,7 @@ import { NEWS } from "./NewsPage"
 import { ROBOTS_META } from "./launch"
 import { portfolioSources } from "./portfolio-photos"
 import { projectBySlug } from "./projects"
-import { absoluteUrl, resolveRoute, SITE_ORIGIN, type RouteId } from "./routes"
+import { absoluteUrl, isUnindexedPath, resolveRoute, SITE_ORIGIN, type RouteId } from "./routes"
 
 const SITE_NAME = "American Millwork & Cabinetry"
 const DEFAULT_DESCRIPTION =
@@ -147,6 +147,13 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
       title: "AMC · Option 5: Previous Home",
       description:
         "The previous American Millwork & Cabinetry homepage, kept on the beta site for comparison.",
+    }
+  }
+
+  if (id === "email-signatures") {
+    return {
+      title: `Email Signatures | ${SITE_NAME}`,
+      description: "Copy an AMC email signature, then paste it into Outlook or Gmail.",
     }
   }
 
@@ -350,7 +357,7 @@ export function applySeo(pathname: string) {
   document.documentElement.lang = "en"
 
   upsertMeta("name", "description", description)
-  const robots = route.id === "not-found" || route.pathname.startsWith("/concepts") ? "noindex, nofollow" : ROBOTS_META
+  const robots = route.id === "not-found" || isUnindexedPath(route.pathname) ? "noindex, nofollow" : ROBOTS_META
   upsertMeta("name", "robots", robots)
 
   upsertMeta("property", "og:title", title)
