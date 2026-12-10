@@ -243,7 +243,7 @@ amc_test_check(is_array($example), "example returns an array");
 amc_test_check($example["host"] === "smtp.elasticemail.com", "example host");
 amc_test_check($example["port"] === 2525, "example port");
 amc_test_check($example["encryption"] === "starttls", "example encryption");
-amc_test_check($example["from"] === "hello@johnluke.com", "example from");
+amc_test_check($example["from"] === "website@amcmillwork.com", "example from");
 amc_test_check($example["to"] === "info@amcmillwork.com", "example to");
 amc_test_check($example["username"] !== $example["from"], "example username is not the From address");
 amc_test_check(amc_form_config_accept($example) === null, "example placeholders must not send");
@@ -257,7 +257,7 @@ amc_test_check(
         && $filledAccepted["port"] === 2525
         && $filledAccepted["encryption"] === "starttls"
         && $filledAccepted["username"] === "owner@example.com"
-        && $filledAccepted["from"] === "hello@johnluke.com"
+        && $filledAccepted["from"] === "website@amcmillwork.com"
         && $filledAccepted["to"] === "info@amcmillwork.com"
         && $filledAccepted["username"] !== $filledAccepted["from"],
     "the example file is sendable once the username and password are filled in"
@@ -266,7 +266,7 @@ amc_test_check(
 $accepted = amc_form_config_accept(amc_test_ready_config());
 amc_test_check(is_array($accepted), "elastic config with a different username is accepted");
 amc_test_check($accepted["username"] === "owner@example.com", "username kept");
-amc_test_check($accepted["from"] === "hello@johnluke.com", "from pinned");
+amc_test_check($accepted["from"] === "website@amcmillwork.com", "legacy hello@ is sent as website@amcmillwork.com");
 amc_test_check($accepted["to"] === "info@amcmillwork.com", "to pinned");
 amc_test_check($accepted["username"] !== $accepted["from"], "username differs from from");
 amc_test_check($accepted["encryption"] === "starttls", "Cloudways TLS means STARTTLS");
@@ -278,10 +278,13 @@ $same = amc_form_config_accept([
     "password" => "not-a-real-password",
     "from" => "hello@johnluke.com",
 ]);
-amc_test_check(is_array($same) && $same["host"] === "smtp.elasticemail.com" && $same["to"] === "info@amcmillwork.com", "defaults when host, port, and to are omitted");
+amc_test_check(is_array($same) && $same["host"] === "smtp.elasticemail.com" && $same["to"] === "info@amcmillwork.com" && $same["from"] === "website@amcmillwork.com", "defaults when host, port, and to are omitted");
+$websiteFrom = amc_form_config_accept(array_merge(amc_test_ready_config(), ["from" => "website@amcmillwork.com"]));
+amc_test_check(is_array($websiteFrom) && $websiteFrom["from"] === "website@amcmillwork.com", "website@amcmillwork.com is an allowlisted sender");
 
 $rejected = [
     "from on amcmillwork.com" => ["from" => "info@amcmillwork.com"],
+    "other amcmillwork from" => ["from" => "sales@amcmillwork.com"],
     "to on johnluke.com" => ["to" => "hello@johnluke.com"],
     "noreply sender" => ["from" => "noreply@johnluke.com"],
     "no-reply sender" => ["from" => "no-reply@johnluke.com"],
@@ -303,7 +306,7 @@ putenv("AMC_SMTP_USERNAME=owner@example.com");
 putenv("AMC_SMTP_PASSWORD=not-a-real-password");
 $fromEnv = amc_form_config();
 amc_test_check(is_array($fromEnv), "env credentials are accepted");
-amc_test_check($fromEnv["from"] === "hello@johnluke.com", "env from defaults to hello@johnluke.com, not the username");
+amc_test_check($fromEnv["from"] === "website@amcmillwork.com", "env from defaults to website@amcmillwork.com, not the username");
 amc_test_check($fromEnv["to"] === "info@amcmillwork.com", "env to defaults to info@amcmillwork.com");
 amc_test_check($fromEnv["username"] === "owner@example.com", "env username is kept");
 amc_test_check($fromEnv["encryption"] === "starttls", "env encryption defaults to starttls");
@@ -319,11 +322,13 @@ $contact = amc_mail_message(
     "jane@example.com",
     null
 );
-amc_test_check(strpos($contact, "From: AMC Millwork website <hello@johnluke.com>") !== false, "From display name");
+amc_test_check(strpos($contact, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "From display name");
 amc_test_check(strpos($contact, "To: <info@amcmillwork.com>") !== false, "To header");
 amc_test_check(strpos($contact, "Reply-To: <jane@example.com>") !== false, "Reply-To is the visitor");
 amc_test_check(strpos($contact, "owner@example.com") === false, "SMTP username is not in the message");
-amc_test_check(strpos($contact, "Content-Type: text/plain; charset=UTF-8") !== false, "plain contact body");
+amc_test_check(strpos($contact, "Content-Type: text/plain; charset=UTF-8") !== false, "plain contact part");
+amc_test_check(strpos($contact, "Content-Type: text/html; charset=UTF-8") !== false, "html contact part");
+amc_test_check(strpos($contact, "multipart/alternative") !== false, "contact is multipart alternative");
 amc_test_check(strpos($contact, "\r\n..Please call.") !== false, "SMTP dot stuffing");
 amc_test_check(substr_count($contact, "\r\nTo:") === 1, "one To header");
 amc_test_check(strpos($contact, "Cc:") === false, "plain contact helper has no Cc until copies are passed");
@@ -342,7 +347,7 @@ amc_test_check(
 );
 amc_test_check(strpos($contactCopies, "To: <info@amcmillwork.com>") !== false, "contact To stays info@");
 amc_test_check(substr_count($contactCopies, "\r\nTo:") === 1, "contact still has one To header");
-amc_test_check(strpos($contactCopies, "From: AMC Millwork website <hello@johnluke.com>") !== false, "contact From stays hello@johnluke.com");
+amc_test_check(strpos($contactCopies, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "contact From is website@amcmillwork.com");
 
 $resumeBytes = "%PDF-1.4\nresume\n";
 $careers = amc_mail_message(
@@ -356,8 +361,78 @@ amc_test_check(strpos($careers, "Content-Disposition: attachment; filename=\"Jan
 amc_test_check(substr_count($careers, "Content-Disposition: attachment;") === 1, "one attachment");
 amc_test_check(strpos($careers, chunk_split(base64_encode($resumeBytes), 76, "\r\n")) !== false, "resume bytes");
 amc_test_check(strpos($careers, "Phone: 555-0100") !== false, "careers phone stays in the body");
+amc_test_check(strpos($careers, "multipart/mixed") !== false, "careers resume stays multipart mixed");
+amc_test_check(strpos($careers, "multipart/alternative") !== false, "careers body is multipart alternative");
 amc_test_check(strpos($careers, "Cc:") === false, "careers has no Cc");
 amc_test_check(strpos($careers, "GReitz@") === false && strpos($careers, "jl@johnluke.com") === false, "careers does not copy the contact recipients");
+
+$sampleNow = new DateTimeImmutable("2026-12-10 16:30:00", new DateTimeZone("UTC"));
+$contactNotice = amc_mail_notice("contact", "Jane <Smith>", "jane@example.com", "", "Hello <script>\nthere", null, $sampleNow);
+amc_test_check($contactNotice["subject"] === "New website inquiry from Jane <Smith>", "contact subject");
+amc_test_check(strpos($contactNotice["html"], "<script>") === false, "contact html escapes a script tag");
+amc_test_check(strpos($contactNotice["html"], "&lt;script&gt;") !== false, "contact html shows the escaped script");
+amc_test_check(strpos($contactNotice["html"], "Jane &lt;Smith&gt;") !== false, "contact html escapes the name");
+amc_test_check(strpos($contactNotice["html"], "https://amcmillwork.com/email/amc-logo.png") !== false, "contact html uses the logo");
+amc_test_check(strpos($contactNotice["html"], "letter-spacing:0.08em") !== false, "contact label is tracked");
+amc_test_check(strpos($contactNotice["html"], "GReitz@") === false && strpos($contactNotice["text"], "jl@johnluke.com") === false, "contact notice has no internal copies");
+amc_test_check(strpos($contactNotice["html"], "December 10, 2026 at 11:30 a.m. ET") !== false, "contact stamp is America/New_York");
+amc_test_check(strpos($contactNotice["text"], "Hello <script>") !== false, "contact plain text keeps the message");
+
+$jobNotice = amc_mail_notice("careers", "Jane Smith", "jane@example.com", "(610) 555-0199", "I build casework.", ["filename" => "Jane-Smith-resume.pdf", "type" => "application/pdf", "binary" => "x"], $sampleNow);
+amc_test_check($jobNotice["subject"] === "New job application from Jane Smith", "careers subject");
+amc_test_check(strpos($jobNotice["html"], "tel:+16105550199") !== false, "careers phone is a tel link");
+amc_test_check(strpos($jobNotice["html"], "Jane-Smith-resume.pdf") !== false, "careers html names the resume");
+amc_test_check(strpos($jobNotice["html"], "GReitz@") === false && strpos($jobNotice["text"], "jl@johnluke.com") === false, "careers notice has no internal copies");
+amc_test_check(strpos($jobNotice["html"], "Company") === false && strpos($jobNotice["text"], "Project type") === false, "careers notice does not invent fields");
+
+$contactReply = amc_mail_confirmation("contact", "Jane Smith", "We need <b>casework</b>.", null, $sampleNow);
+amc_test_check($contactReply["subject"] === "Thanks for contacting American Millwork & Cabinetry", "contact confirmation subject");
+amc_test_check(strpos($contactReply["html"], "Hi Jane,") !== false, "contact confirmation greeting");
+amc_test_check(strpos($contactReply["html"], "&lt;b&gt;") !== false && strpos($contactReply["html"], "<b>") === false, "contact confirmation escapes the recap");
+amc_test_check(strpos($contactReply["html"], "tel:+16109650040") !== false, "contact confirmation phone link");
+amc_test_check(strpos($contactReply["html"], "GReitz@") === false && strpos($contactReply["text"], "jl@johnluke.com") === false, "contact confirmation has no internal copies");
+amc_test_check(strpos($contactReply["text"], "Thanks for reaching out. We received your message and someone from our team will get back to you shortly.") !== false, "contact confirmation plain text");
+
+$jobReply = amc_mail_confirmation("careers", "Jane Smith", "I build casework.", ["filename" => "Jane-Smith-resume.pdf", "type" => "application/pdf", "binary" => "x"], $sampleNow);
+amc_test_check($jobReply["subject"] === "We received your application", "careers confirmation subject");
+amc_test_check(strpos($jobReply["text"], "Thanks for your interest in joining American Millwork & Cabinetry. We received your application and will be in touch if there is a fit.") !== false, "careers confirmation plain text");
+amc_test_check(strpos($jobReply["html"], "GReitz@") === false && strpos($jobReply["text"], "jl@johnluke.com") === false, "careers confirmation has no internal copies");
+
+$replyMessage = amc_mail_message(
+    $mailConfig,
+    $contactReply["subject"],
+    $contactReply["text"],
+    "info@amcmillwork.com",
+    null,
+    [],
+    $contactReply["html"],
+    "AMC Millwork",
+    "jane@example.com"
+);
+amc_test_check(strpos($replyMessage, "From: AMC Millwork <website@amcmillwork.com>") !== false, "confirmation From");
+amc_test_check(strpos($replyMessage, "AMC Millwork website") === false, "confirmation display name is not the staff name");
+amc_test_check(strpos($replyMessage, "To: <jane@example.com>") !== false, "confirmation goes to the visitor");
+amc_test_check(substr_count($replyMessage, "\r\nTo:") === 1, "confirmation has one To");
+amc_test_check(strpos($replyMessage, "Reply-To: <info@amcmillwork.com>") !== false, "confirmation Reply-To is info@");
+amc_test_check(strpos($replyMessage, "Cc:") === false && strpos($replyMessage, "Bcc:") === false, "confirmation has no Cc or Bcc");
+amc_test_check(strpos($replyMessage, "Content-Type: text/plain; charset=UTF-8") !== false, "confirmation plain part");
+
+$confirmationFailed = false;
+$confirmationThrew = false;
+try {
+    $confirmationFailed = amc_form_send_confirmation([
+        "host" => "127.0.0.1",
+        "port" => 1,
+        "encryption" => "ssl",
+        "username" => "owner@example.com",
+        "password" => "not-a-real-password",
+        "from" => "website@amcmillwork.com",
+        "to" => "info@amcmillwork.com",
+    ], "contact", "Jane Smith", "jane@example.com", "Hello", null, $sampleNow) === false;
+} catch (Throwable $error) {
+    $confirmationThrew = true;
+}
+amc_test_check($confirmationFailed && !$confirmationThrew, "a failed confirmation does not fail the submission");
 
 $badReply = false;
 try {
@@ -391,10 +466,10 @@ foreach ($seen as $line) {
     if (stripos($line, "RCPT TO:") === 0) $rcpt[] = $line;
 }
 amc_test_check(base64_decode($auth, true) === "\0owner@example.com\0not-a-real-password", "AUTH PLAIN carries the SMTP username, not From\n" . amc_test_commands($seen));
-amc_test_check($mailFrom === ["MAIL FROM:<hello@johnluke.com>"], "envelope from is hello@johnluke.com\n" . amc_test_commands($seen));
+amc_test_check($mailFrom === ["MAIL FROM:<website@amcmillwork.com>"], "envelope from is website@amcmillwork.com\n" . amc_test_commands($seen));
 amc_test_check($rcpt === ["RCPT TO:<info@amcmillwork.com>"], "one recipient, info@amcmillwork.com\n" . amc_test_commands($seen));
 $data = (string) ($dialogue["data"] ?? "");
-amc_test_check(strpos($data, "From: AMC Millwork website <hello@johnluke.com>") !== false, "delivered From header");
+amc_test_check(strpos($data, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "delivered From header");
 amc_test_check(strpos($data, "Reply-To: <jane@example.com>") !== false, "delivered Reply-To");
 amc_test_check(strpos($data, "filename=\"Jane-Smith-resume.pdf\"") !== false, "delivered resume");
 amc_test_check(strpos($data, "jane@example.com>") !== false && substr_count($data, "RCPT TO:") === 0, "visitor is not a second recipient");
@@ -584,5 +659,5 @@ try {
 }
 
 echo "form mail checks passed\n";
-echo "Elastic Email port 2525 is STARTTLS (Cloudways TLS), AUTH PLAIN, From hello@johnluke.com, To info@amcmillwork.com\n";
+echo "Elastic Email port 2525 is STARTTLS (Cloudways TLS), AUTH PLAIN, From website@amcmillwork.com, To info@amcmillwork.com\n";
 echo "No message was authenticated or sent.\n";

@@ -22,18 +22,21 @@
  * same STARTTLS mode.
  *
  * username is the Elastic Email SMTP username. It is an email address on the
- * Elastic Email account, and it is not a @johnluke.com address. It does not
- * have to match from. password is the Elastic Email SMTP password.
- * from must be an address on @johnluke.com, the domain already verified in
- * that Elastic Email account. Use hello@johnluke.com. Do not use noreply.
- * to must be an address on @amcmillwork.com. Use info@amcmillwork.com.
- * amcmillwork.com does not need to be added to Elastic Email.
+ * Elastic Email account. It does not have to match from. password is the
+ * Elastic Email SMTP password.
+ * from must be website@amcmillwork.com. hello@johnluke.com is still accepted
+ * in an existing private file so mail keeps working, and the handler sends
+ * as website@amcmillwork.com either way. Other addresses are refused.
+ * Do not use noreply. to must be an address on @amcmillwork.com. Use
+ * info@amcmillwork.com.
  *
  * Contact messages use that to address and also Cc GReitz@amcmillwork.com
  * and jl@johnluke.com. Those two copies are in the form handler, not in
  * this file. Careers messages go only to the to address.
- * Reply-To is the visitor. The handler does not email the visitor.
- * The message From header is "AMC Millwork website <from>".
+ * Reply-To on the staff message is the visitor. The visitor then gets a
+ * separate confirmation from AMC Millwork <website@amcmillwork.com>, with
+ * Reply-To info@amcmillwork.com and no copies.
+ * The staff From header is "AMC Millwork website <website@amcmillwork.com>".
  *
  * The captcha key is derived from password. Do not add another secret.
  * Changing password also changes the captcha key.
@@ -43,7 +46,7 @@
  *   AMC_SMTP_HOST, AMC_SMTP_PORT, AMC_SMTP_ENCRYPTION,
  *   AMC_SMTP_USERNAME, AMC_SMTP_PASSWORD, AMC_SMTP_FROM, AMC_SMTP_TO
  * Defaults: smtp.elasticemail.com, 2525, starttls,
- * hello@johnluke.com, info@amcmillwork.com.
+ * website@amcmillwork.com, info@amcmillwork.com.
  */
 return [
     "host" => "smtp.elasticemail.com",
@@ -51,6 +54,6 @@ return [
     "encryption" => "starttls",
     "username" => "REPLACE_WITH_THE_ELASTIC_EMAIL_SMTP_USERNAME",
     "password" => "REPLACE_WITH_THE_ELASTIC_EMAIL_SMTP_PASSWORD",
-    "from" => "hello@johnluke.com",
+    "from" => "website@amcmillwork.com",
     "to" => "info@amcmillwork.com",
 ];
