@@ -74,13 +74,20 @@ export function listIndexablePaths(): string[] {
   return [...STATIC_PATHS, ...newsPaths()]
 }
 
-export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "option-5" | "not-found"
+export type RouteId = "home" | "about" | "careers" | "contact" | "insight" | "americase" | "architectural-millwork" | "services" | "service" | "news" | "article" | "division" | "portfolio" | "project" | "option-5" | "email-signatures" | "not-found"
 
-/** Comparison pages. Prerendered, noindex, and kept out of the sitemap. */
-export const UNINDEXED_PATHS = ["/concepts/5"] as const
+/** Prerendered, noindex, and kept out of the sitemap. */
+export const UNINDEXED_PATHS = ["/concepts/5", "/email-signatures"] as const
 
 export function listPrerenderPaths(): string[] {
   return [...listIndexablePaths(), ...UNINDEXED_PATHS]
+}
+
+/** Concept studies and the unlisted signature page. Other routes stay indexable. */
+export function isUnindexedPath(pathname: string): boolean {
+  const path = normalizePath(pathname)
+  if (path.startsWith("/concepts")) return true
+  return (UNINDEXED_PATHS as readonly string[]).includes(path)
 }
 
 /** Static option studies. Full page loads, so the SPA does not swallow them. */
@@ -132,6 +139,7 @@ export function resolveRoute(input: string): ResolvedRoute {
 
   if (pathname === "/") return { id: "home", pathname, slug: "" }
   if (pathname === "/concepts/5") return { id: "option-5", pathname, slug: "5" }
+  if (pathname === "/email-signatures") return { id: "email-signatures", pathname, slug: "" }
   if (pathname === "/about") return { id: "about", pathname, slug: "" }
   if (pathname === "/careers") return { id: "careers", pathname, slug: "" }
   if (pathname === "/contact") return { id: "contact", pathname, slug: "" }
