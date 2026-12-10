@@ -15,7 +15,8 @@
  * - /portfolio2/llbean/ goes to the L.L. Bean project.
  * - Shepherds Crossing URLs go to that project.
  * - Other unmatched /portfolio2/ projects go to /portfolio/all/.
- * - /company-directory/ has no agreed destination and is left alone.
+ * - /company-directory/ goes to /about/. It is an old page, not the homepage.
+ * - /about/about-us-2/ goes to /about/. Other attachment URLs stay put.
  * - Attachment URLs are not sent to the homepage.
  * - Nothing redirects to /.
  */
@@ -91,14 +92,17 @@ function classify(row) {
   }
   if (row.status === "same-path")
     return { kind: "untouched", reason: "already the current path" }
+  if (from === "/company-directory/") {
+    return { kind: "redirect", to: "/about/" }
+  }
+  if (from === "/about/about-us-2/") {
+    return { kind: "redirect", to: "/about/" }
+  }
   if (row.status === "attachment" || row.source_type === "attachment") {
     return {
       kind: "untouched",
       reason: "attachment; do not send to the homepage",
     }
-  }
-  if (from === "/company-directory/") {
-    return { kind: "untouched", reason: "no agreed destination" }
   }
   if (row.status === "redirect") {
     if (!row.beta_path.startsWith("/"))

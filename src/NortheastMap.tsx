@@ -21,11 +21,9 @@ const TIGHT_FRAME = { x: 240, y: 8, w: 680, h: 670 }
 
 export function NortheastMap() {
   const ref = useRef<HTMLDivElement>(null)
-  const [tight, setTight] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 767px)").matches,
-  )
+  // First render stays on the wide frame so it matches the prerendered HTML.
+  // The layout effect below tightens it on a phone before paint.
+  const [tight, setTight] = useState(false)
   useLayoutEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)")
     const apply = () => setTight(mq.matches)
@@ -86,8 +84,7 @@ export function NortheastMap() {
               vectorEffect="non-scaling-stroke"
             >
               <title>
-                {state.name}
-                {state.served ? ", served" : ""}
+                {state.served ? `${state.name}, served` : state.name}
               </title>
             </path>
           ))}

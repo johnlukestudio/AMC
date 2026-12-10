@@ -24,6 +24,9 @@ export const ALIASES: Record<string, string> = {
   "/concepts/04": "/concepts/4",
   "/concepts/05": "/concepts/5",
   "/concepts/1": "/",
+  "/contact-us": "/contact",
+  "/company-directory": "/about",
+  "/about/about-us-2": "/about",
 }
 
 const SERVICE_SLUGS = new Set(["acoustical", "surfaces"])

@@ -295,10 +295,14 @@ echo "Gone\\n";
     writeStatusPhp(rule.from, redirectPhp(rule.to))
   }
   for (const from of legacy.gone) writeStatusPhp(from, gonePhp())
-  const company = legacy.untouched.find(
-    (item) => item.from === "/company-directory/",
+  const company = legacy.redirects.find(
+    (item) => item.from === "/company-directory/" && item.to === "/about/",
   )
-  if (!company) throw new Error("company-directory was given a destination")
+  if (!company) throw new Error("company-directory should redirect to /about/")
+  const aboutUs = legacy.redirects.find(
+    (item) => item.from === "/about/about-us-2/" && item.to === "/about/",
+  )
+  if (!aboutUs) throw new Error("about-us-2 should redirect to /about/")
   console.log(
     `Legacy URLs: ${legacy.redirects.length} redirects, ${legacy.gone.length} gone, ${legacy.untouched.length} left alone`,
   )
