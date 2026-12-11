@@ -33,6 +33,7 @@ export type Service = {
   heroWidth?: number
   heroHeight?: number
   heroVideo?: string
+  heroVideoLabel?: string
   overview: string
   overviewImg: string
   overviewPhoto?: PortfolioPhotoId
@@ -243,6 +244,8 @@ export const SERVICE_DATA: Service[] = [
     intro: "Solid surface countertops, including Corian, for kitchens, baths, offices and healthcare spaces.",
     hero: `${asset}/surfaces/kitchen-counter-944.jpg`,
     heroSrcSet: `${asset}/surfaces/kitchen-counter-640.jpg 640w, ${asset}/surfaces/kitchen-counter-944.jpg 944w`,
+    heroVideo: "loop24",
+    heroVideoLabel: "CNC router in the American Surfaces shop at AMC in the Lehigh Valley, PA",
     heroWidth: 944,
     heroHeight: 910,
     overview:
@@ -698,7 +701,7 @@ export function ServiceDetail() {
         </dl>
         <div className="mt-8 aspect-[16/10] overflow-hidden md:aspect-auto md:h-[620px]">
           {s.heroVideo ? (
-            <LoopVideo name={s.heroVideo} label={s.title} className="size-full" />
+            <LoopVideo name={s.heroVideo} label={s.heroVideoLabel ?? s.title} className="size-full" />
           ) : (
             <img
               src={s.hero}

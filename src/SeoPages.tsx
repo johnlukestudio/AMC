@@ -266,7 +266,7 @@ export function CommercialCaseworkPage() {
           ))}
         </dl>
         <div className="mt-8 aspect-[16/10] overflow-hidden md:aspect-auto md:h-[560px]">
-          <LoopVideo name="loop24" label="AmeriCase commercial casework in production at AMC in the Lehigh Valley, PA" className="size-full" />
+          <LoopVideo name="loop08" label="Schelling panel saw and sheet retrieval system at AMC in the Lehigh Valley, PA" className="size-full" />
         </div>
       </section>
 
