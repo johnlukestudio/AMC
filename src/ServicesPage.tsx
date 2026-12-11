@@ -37,6 +37,8 @@ export type Service = {
   overview: string
   overviewImg: string
   overviewPhoto?: PortfolioPhotoId
+  overviewVideo?: string
+  overviewVideoLabel?: string
   meta: { label: string; value: string }[]
   tags: string[]
   items: Item[]
@@ -251,6 +253,8 @@ export const SERVICE_DATA: Service[] = [
     overview:
       "American Surfaces fabricates and installs solid surface countertops. Corian is a common choice for kitchen and bath counters because it is non-porous, easy to clean, and available in a wide range of colors and patterns.",
     overviewImg: `${asset}/surfaces/kitchen-bar-816.jpg`,
+    overviewVideo: "loop02",
+    overviewVideoLabel: "An AMC installer wiping a solid surface countertop",
     meta: [
       { label: "Work", value: "Countertops" },
       { label: "Material", value: "Solid surface · Corian" },
@@ -724,7 +728,9 @@ export function ServiceDetail() {
           <p className="max-w-[720px] text-h3-s xl:text-h3-m leading-[1.45] tracking-[-0.01em] ">{s.overview}</p>
         </div>
         <div ref={ref(0)} className="mt-16 aspect-[16/9] overflow-hidden md:aspect-auto md:h-[680px]" style={reveal.clip}>
-          {s.overviewPhoto ? (
+          {s.overviewVideo ? (
+            <LoopVideo name={s.overviewVideo} label={s.overviewVideoLabel ?? `${s.title} overview`} className="size-full" />
+          ) : s.overviewPhoto ? (
             <PortfolioImage
               id={s.overviewPhoto}
               alt={`${s.title} overview`}
