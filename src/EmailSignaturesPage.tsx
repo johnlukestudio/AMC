@@ -183,6 +183,12 @@ function SignatureCard({ person }: { person: EmailSignature }) {
 }
 
 export function EmailSignaturesPage() {
+  const [query, setQuery] = useState("")
+  const needle = query.trim().toLowerCase()
+  const people = needle
+    ? EMAIL_SIGNATURES.filter((person) => person.name.toLowerCase().includes(needle))
+    : EMAIL_SIGNATURES
+
   return (
     <section className="mx-auto max-w-[1750px] px-6 pt-28 pb-20 md:px-10 md:pt-36 md:pb-28">
       <div className="max-w-[40rem]">
@@ -195,12 +201,30 @@ export function EmailSignaturesPage() {
           signature, paste, and save. Gmail: Settings &gt; See all settings &gt;
           General &gt; Signature, create a new signature, paste, and save.
         </p>
+        <form role="search" className="mt-8" onSubmit={(event) => event.preventDefault()}>
+          <label htmlFor="signature-search" className="kicker text-black/50">
+            Search
+          </label>
+          <input
+            id="signature-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by name"
+            autoComplete="off"
+            className="mt-2 w-full rounded-[4px] border border-black/20 bg-[#ffffff] px-4 py-3 text-body1-s text-black outline-none transition placeholder:text-black/40 focus:border-black"
+          />
+        </form>
       </div>
-      <div className="mt-12 grid max-w-[960px] grid-cols-1 gap-8">
-        {EMAIL_SIGNATURES.map((person) => (
-          <SignatureCard key={person.slug} person={person} />
-        ))}
-      </div>
+      {people.length === 0 ? (
+        <p className="mt-10 text-body1-s text-black/70">No signatures match that name.</p>
+      ) : (
+        <div className="mt-12 grid max-w-[960px] grid-cols-1 gap-8">
+          {people.map((person) => (
+            <SignatureCard key={person.slug} person={person} />
+          ))}
+        </div>
+      )}
     </section>
   )
 }
