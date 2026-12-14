@@ -16,10 +16,13 @@
  * info@amcmillwork.com, with no copies. A failed confirmation does not
  * fail the form.
  *
- * Contact mail is one staff message: To info@amcmillwork.com, Cc
- * GReitz@amcmillwork.com and jl@johnluke.com. Careers mail goes only to
- * info@amcmillwork.com. The captcha key is SHA-256 of a fixed label plus the
- * SMTP password already in the private config. There is no separate secret.
+ * Contact mail is one staff message To GReitz@amcmillwork.com and
+ * CRobbins@amcmillwork.com only. There is no Cc, no Bcc, and no
+ * info@amcmillwork.com. AMC_SMTP_TO and the private config to value
+ * are not used for contact mail. Careers mail goes only to the
+ * configured recipient, info@amcmillwork.com by default. The captcha
+ * key is SHA-256 of a fixed label plus the SMTP password already in
+ * the private config. There is no separate secret.
  *
  * Credentials live outside the web root. See deploy/amc-form-mail.example.php.
  */
@@ -31,7 +34,7 @@ const AMC_FORM_MAX_AGE = 172800;
 const AMC_FORM_CAPTCHA = "Please verify you are a person and try again.";
 const AMC_ALTCHA_TTL = 600;
 const AMC_ALTCHA_MAX = 25000;
-const AMC_CONTACT_CC = ["GReitz@amcmillwork.com", "jl@johnluke.com"];
+const AMC_CONTACT_TO = ["GReitz@amcmillwork.com", "CRobbins@amcmillwork.com"];
 const AMC_MAIL_FROM = "website@amcmillwork.com";
 const AMC_MAIL_LOGO = "https://amcmillwork.com/email/amc-logo.png";
 const AMC_MAIL_SITE = "https://amcmillwork.com/";
@@ -100,8 +103,22 @@ function amc_form_handle(): void
 
         $now = new DateTimeImmutable("now", new DateTimeZone("UTC"));
         $notice = amc_mail_notice($kind, $name, $email, $phone, $message, $resume, $now);
-        $copies = $kind === "contact" ? amc_form_contact_copies() : [];
-        amc_smtp_send($config, $notice["subject"], $notice["text"], $email, $resume, $copies, $notice["html"]);
+        if ($kind === "contact") {
+            amc_smtp_send(
+                $config,
+                $notice["subject"],
+                $notice["text"],
+                $email,
+                $resume,
+                [],
+                $notice["html"],
+                "AMC Millwork website",
+                null,
+                amc_form_contact_recipients()
+            );
+        } else {
+            amc_smtp_send($config, $notice["subject"], $notice["text"], $email, $resume, [], $notice["html"]);
+        }
         amc_form_send_confirmation($config, $kind, $name, $email, $message, $resume, $now);
         amc_form_json(200, ["ok" => true]);
     } catch (RuntimeException $error) {
@@ -334,10 +351,10 @@ function amc_form_is_noreply(string $email): bool
     return in_array($local, ["noreply", "no-reply", "donotreply", "do-not-reply"], true);
 }
 
-function amc_form_contact_copies(): array
+function amc_form_contact_recipients(): array
 {
-    $copies = [];
-    foreach (AMC_CONTACT_CC as $email) {
+    $recipients = [];
+    foreach (AMC_CONTACT_TO as $email) {
         $clean = amc_form_email($email);
         if ($clean === "") {
             throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
@@ -347,9 +364,9 @@ function amc_form_contact_copies(): array
         if (!$onAmc && !$onStudio) {
             throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
         }
-        $copies[] = $clean;
+        $recipients[] = $clean;
     }
-    return $copies;
+    return $recipients;
 }
 
 function amc_altcha_key(string $password): string
@@ -640,10 +657,25 @@ function amc_mail_document(string $kicker, string $title, string $inner, string 
         . "</table>\n</td></tr></table>\n</body>\n</html>\n";
 }
 
-function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null): void
+function amc_smtp_send(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null, array $tos = []): void
 {
-    $message = amc_mail_message($config, $subject, $text, $replyTo, $resume, $cc, $html, $fromName, $to);
-    $recipients = $to !== null && $to !== "" ? [$to] : array_merge([(string) $config["to"]], $cc);
+    if ($tos !== []) {
+        if (($to !== null && $to !== "") || $cc !== []) {
+            throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+        }
+        $recipients = [];
+        foreach ($tos as $address) {
+            $clean = amc_form_email((string) $address);
+            if ($clean === "") {
+                throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+            }
+            $recipients[] = $clean;
+        }
+        $message = amc_mail_message($config, $subject, $text, $replyTo, $resume, [], $html, $fromName, null, $recipients);
+    } else {
+        $message = amc_mail_message($config, $subject, $text, $replyTo, $resume, $cc, $html, $fromName, $to);
+        $recipients = $to !== null && $to !== "" ? [$to] : array_merge([(string) $config["to"]], $cc);
+    }
     $socket = amc_smtp_connect($config);
     try {
         amc_smtp_deliver($socket, $config, $message, $recipients);
@@ -652,15 +684,39 @@ function amc_smtp_send(array $config, string $subject, string $text, string $rep
     }
 }
 
-function amc_mail_message(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null): string
+function amc_mail_message(array $config, string $subject, string $text, string $replyTo, ?array $resume, array $cc = [], ?string $html = null, string $fromName = "AMC Millwork website", ?string $to = null, array $tos = []): string
 {
     $reply = amc_form_email($replyTo);
-    $recipient = $to !== null && $to !== "" ? amc_form_email($to) : amc_form_email((string) $config["to"]);
-    if ($reply === "" || $recipient === "") {
+    if ($reply === "") {
         throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
     }
-    if ($to !== null && $to !== "" && $cc !== []) {
-        throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+    if ($tos !== []) {
+        if (($to !== null && $to !== "") || $cc !== []) {
+            throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+        }
+        $listedTo = [];
+        foreach ($tos as $address) {
+            $clean = amc_form_email((string) $address);
+            if ($clean === "") {
+                throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+            }
+            $onAmc = amc_form_address_domain($clean, "amcmillwork.com");
+            $onStudio = amc_form_address_domain($clean, "johnluke.com");
+            if (!$onAmc && !$onStudio) {
+                throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+            }
+            $listedTo[] = "<" . $clean . ">";
+        }
+        $toHeader = "To: " . implode(", ", $listedTo);
+    } else {
+        $recipient = $to !== null && $to !== "" ? amc_form_email($to) : amc_form_email((string) $config["to"]);
+        if ($recipient === "") {
+            throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+        }
+        if ($to !== null && $to !== "" && $cc !== []) {
+            throw new RuntimeException("We couldn't send that. Please try again, or email info@amcmillwork.com.");
+        }
+        $toHeader = "To: <" . $recipient . ">";
     }
     $from = amc_form_email((string) $config["from"]);
     if ($from !== AMC_MAIL_FROM) {
@@ -672,7 +728,7 @@ function amc_mail_message(array $config, string $subject, string $text, string $
     $headers = [
         "Date: " . date(DATE_RFC2822),
         "From: " . $fromName . " <" . $from . ">",
-        "To: <" . $recipient . ">",
+        $toHeader,
         "Reply-To: <" . $reply . ">",
     ];
     if ($cc !== []) {

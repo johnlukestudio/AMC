@@ -323,7 +323,7 @@ $contact = amc_mail_message(
     null
 );
 amc_test_check(strpos($contact, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "From display name");
-amc_test_check(strpos($contact, "To: <info@amcmillwork.com>") !== false, "To header");
+amc_test_check(strpos($contact, "To: <info@amcmillwork.com>") !== false, "default To is the configured recipient");
 amc_test_check(strpos($contact, "Reply-To: <jane@example.com>") !== false, "Reply-To is the visitor");
 amc_test_check(strpos($contact, "owner@example.com") === false, "SMTP username is not in the message");
 amc_test_check(strpos($contact, "Content-Type: text/plain; charset=UTF-8") !== false, "plain contact part");
@@ -331,23 +331,65 @@ amc_test_check(strpos($contact, "Content-Type: text/html; charset=UTF-8") !== fa
 amc_test_check(strpos($contact, "multipart/alternative") !== false, "contact is multipart alternative");
 amc_test_check(strpos($contact, "\r\n..Please call.") !== false, "SMTP dot stuffing");
 amc_test_check(substr_count($contact, "\r\nTo:") === 1, "one To header");
-amc_test_check(strpos($contact, "Cc:") === false, "plain contact helper has no Cc until copies are passed");
+amc_test_check(strpos($contact, "Cc:") === false, "a message with no copies has no Cc");
 
-$contactCopies = amc_mail_message(
+$contactTo = amc_form_contact_recipients();
+amc_test_check(
+    $contactTo === ["GReitz@amcmillwork.com", "CRobbins@amcmillwork.com"],
+    "contact recipients are exactly GReitz and CRobbins"
+);
+$contactStaff = amc_mail_message(
     $mailConfig,
     "Website message from Jane Smith",
     "Website message\nName: Jane Smith\nEmail: jane@example.com\n\nHello.",
     "jane@example.com",
     null,
-    amc_form_contact_copies()
+    [],
+    null,
+    "AMC Millwork website",
+    null,
+    $contactTo
 );
 amc_test_check(
-    strpos($contactCopies, "Cc: <GReitz@amcmillwork.com>, <jl@johnluke.com>") !== false,
-    "contact Cc is George and the studio"
+    strpos($contactStaff, "To: <GReitz@amcmillwork.com>, <CRobbins@amcmillwork.com>") !== false,
+    "contact To is GReitz and CRobbins"
 );
-amc_test_check(strpos($contactCopies, "To: <info@amcmillwork.com>") !== false, "contact To stays info@");
-amc_test_check(substr_count($contactCopies, "\r\nTo:") === 1, "contact still has one To header");
-amc_test_check(strpos($contactCopies, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "contact From is website@amcmillwork.com");
+amc_test_check(strpos($contactStaff, "info@amcmillwork.com") === false, "contact mail does not include info@");
+amc_test_check(strpos($contactStaff, "jl@johnluke.com") === false, "contact mail does not include jl@johnluke.com");
+amc_test_check(strpos($contactStaff, "Cc:") === false && strpos($contactStaff, "Bcc:") === false, "contact mail has no Cc or Bcc");
+amc_test_check(substr_count($contactStaff, "\r\nTo:") === 1, "contact still has one To header");
+amc_test_check(strpos($contactStaff, "From: AMC Millwork website <website@amcmillwork.com>") !== false, "contact From is website@amcmillwork.com");
+amc_test_check(strpos($contactStaff, "Reply-To: <jane@example.com>") !== false, "contact Reply-To is the visitor");
+
+$otherTo = $mailConfig;
+$otherTo["to"] = "sales@amcmillwork.com";
+$contactIgnoresConfig = amc_mail_message(
+    $otherTo,
+    "Website message from Jane Smith",
+    "Hello.",
+    "jane@example.com",
+    null,
+    [],
+    null,
+    "AMC Millwork website",
+    null,
+    amc_form_contact_recipients()
+);
+amc_test_check(strpos($contactIgnoresConfig, "sales@amcmillwork.com") === false, "contact To ignores a configured to address");
+amc_test_check(strpos($contactIgnoresConfig, "info@amcmillwork.com") === false, "contact To ignores info@ when config to changes");
+amc_test_check(
+    strpos($contactIgnoresConfig, "To: <GReitz@amcmillwork.com>, <CRobbins@amcmillwork.com>") !== false,
+    "contact To stays the two explicit recipients"
+);
+$careersFollows = amc_mail_message(
+    $otherTo,
+    "Careers application from Jane Smith",
+    "I build casework.",
+    "jane@example.com",
+    null
+);
+amc_test_check(strpos($careersFollows, "To: <sales@amcmillwork.com>") !== false, "careers still uses the configured to address");
+amc_test_check(strpos($careersFollows, "GReitz@") === false && strpos($careersFollows, "CRobbins@") === false && strpos($careersFollows, "Cc:") === false && strpos($careersFollows, "Bcc:") === false, "careers does not pick up the contact recipients");
 
 $resumeBytes = "%PDF-1.4\nresume\n";
 $careers = amc_mail_message(
@@ -363,8 +405,9 @@ amc_test_check(strpos($careers, chunk_split(base64_encode($resumeBytes), 76, "\r
 amc_test_check(strpos($careers, "Phone: 555-0100") !== false, "careers phone stays in the body");
 amc_test_check(strpos($careers, "multipart/mixed") !== false, "careers resume stays multipart mixed");
 amc_test_check(strpos($careers, "multipart/alternative") !== false, "careers body is multipart alternative");
-amc_test_check(strpos($careers, "Cc:") === false, "careers has no Cc");
-amc_test_check(strpos($careers, "GReitz@") === false && strpos($careers, "jl@johnluke.com") === false, "careers does not copy the contact recipients");
+amc_test_check(strpos($careers, "To: <info@amcmillwork.com>") !== false, "careers To stays info@");
+amc_test_check(strpos($careers, "Cc:") === false && strpos($careers, "Bcc:") === false, "careers has no Cc or Bcc");
+amc_test_check(strpos($careers, "GReitz@") === false && strpos($careers, "CRobbins@") === false && strpos($careers, "jl@johnluke.com") === false, "careers does not use the contact recipients");
 
 $sampleNow = new DateTimeImmutable("2026-12-10 16:30:00", new DateTimeZone("UTC"));
 $contactNotice = amc_mail_notice("contact", "Jane <Smith>", "jane@example.com", "", "Hello <script>\nthere", null, $sampleNow);
@@ -474,42 +517,74 @@ amc_test_check(strpos($data, "Reply-To: <jane@example.com>") !== false, "deliver
 amc_test_check(strpos($data, "filename=\"Jane-Smith-resume.pdf\"") !== false, "delivered resume");
 amc_test_check(strpos($data, "jane@example.com>") !== false && substr_count($data, "RCPT TO:") === 0, "visitor is not a second recipient");
 
-$contactDelivered = amc_mail_message(
-    $mailConfig,
-    "Website message from Jane Smith",
-    "Hello from the site.",
-    "jane@example.com",
-    null,
-    amc_form_contact_copies()
-);
-$contactDialogue = amc_test_smtp("auth", function (string $addr) use ($mailConfig, $contactDelivered): void {
-    $errno = 0;
-    $errstr = "";
-    $socket = stream_socket_client("tcp://" . $addr, $errno, $errstr, 5);
-    amc_test_check($socket !== false, "connect for contact copies");
-    stream_set_timeout($socket, 5);
-    $config = $mailConfig;
-    $config["encryption"] = "ssl";
-    $recipients = array_merge(["info@amcmillwork.com"], amc_form_contact_copies());
-    try {
-        amc_smtp_deliver($socket, $config, $contactDelivered, $recipients);
-    } finally {
-        fclose($socket);
-    }
+$contactDialogue = amc_test_smtp("auth", function (string $addr): void {
+    $colon = strrpos($addr, ":");
+    amc_test_check($colon !== false, "contact smtp address");
+    amc_smtp_send(
+        [
+            "host" => substr($addr, 0, $colon),
+            "port" => (int) substr($addr, $colon + 1),
+            "encryption" => "plain",
+            "username" => "owner@example.com",
+            "password" => "not-a-real-password",
+            "from" => "website@amcmillwork.com",
+            "to" => "info@amcmillwork.com",
+        ],
+        "Website message from Jane Smith",
+        "Hello from the site.",
+        "jane@example.com",
+        null,
+        [],
+        null,
+        "AMC Millwork website",
+        null,
+        amc_form_contact_recipients()
+    );
 });
 $contactRcpt = [];
 foreach ($contactDialogue["seen"] ?? [] as $line) {
     if (stripos($line, "RCPT TO:") === 0) $contactRcpt[] = $line;
 }
 amc_test_check($contactRcpt === [
-    "RCPT TO:<info@amcmillwork.com>",
     "RCPT TO:<GReitz@amcmillwork.com>",
-    "RCPT TO:<jl@johnluke.com>",
-], "contact envelope has three recipients\n" . amc_test_commands($contactDialogue["seen"] ?? []));
+    "RCPT TO:<CRobbins@amcmillwork.com>",
+], "contact envelope is exactly GReitz and CRobbins\n" . amc_test_commands($contactDialogue["seen"] ?? []));
 $contactData = (string) ($contactDialogue["data"] ?? "");
-amc_test_check(strpos($contactData, "Cc: <GReitz@amcmillwork.com>, <jl@johnluke.com>") !== false, "delivered Cc header");
+amc_test_check(strpos($contactData, "To: <GReitz@amcmillwork.com>, <CRobbins@amcmillwork.com>") !== false, "delivered contact To header");
+amc_test_check(strpos($contactData, "Cc:") === false && strpos($contactData, "Bcc:") === false, "delivered contact has no Cc or Bcc");
+amc_test_check(strpos($contactData, "info@amcmillwork.com") === false, "delivered contact does not include info@");
+amc_test_check(strpos($contactData, "jl@johnluke.com") === false, "delivered contact does not include jl@johnluke.com");
 amc_test_check(strpos($contactData, "Reply-To: <jane@example.com>") !== false, "contact Reply-To stays the visitor");
 amc_test_check(substr_count($contactData, "RCPT TO:") === 0, "visitor is not an envelope recipient on contact");
+
+$careersSend = amc_test_smtp("auth", function (string $addr): void {
+    $colon = strrpos($addr, ":");
+    amc_test_check($colon !== false, "careers smtp address");
+    amc_smtp_send(
+        [
+            "host" => substr($addr, 0, $colon),
+            "port" => (int) substr($addr, $colon + 1),
+            "encryption" => "plain",
+            "username" => "owner@example.com",
+            "password" => "not-a-real-password",
+            "from" => "website@amcmillwork.com",
+            "to" => "info@amcmillwork.com",
+        ],
+        "Careers application from Jane Smith",
+        "I build casework.",
+        "jane@example.com",
+        null
+    );
+});
+$careersRcpt = [];
+foreach ($careersSend["seen"] ?? [] as $line) {
+    if (stripos($line, "RCPT TO:") === 0) $careersRcpt[] = $line;
+}
+amc_test_check($careersRcpt === ["RCPT TO:<info@amcmillwork.com>"], "careers send envelope is still only info@\n" . amc_test_commands($careersSend["seen"] ?? []));
+$careersSent = (string) ($careersSend["data"] ?? "");
+amc_test_check(strpos($careersSent, "To: <info@amcmillwork.com>") !== false, "careers send To stays info@");
+amc_test_check(strpos($careersSent, "GReitz@") === false && strpos($careersSent, "CRobbins@") === false && strpos($careersSent, "jl@johnluke.com") === false, "careers send does not include contact recipients");
+amc_test_check(strpos($careersSent, "Cc:") === false && strpos($careersSent, "Bcc:") === false, "careers send has no Cc or Bcc");
 
 $blocked = amc_test_smtp("plain", function (string $addr) use ($mailConfig): void {
     $errno = 0;
@@ -659,5 +734,5 @@ try {
 }
 
 echo "form mail checks passed\n";
-echo "Elastic Email port 2525 is STARTTLS (Cloudways TLS), AUTH PLAIN, From website@amcmillwork.com, To info@amcmillwork.com\n";
+echo "Elastic Email port 2525 is STARTTLS (Cloudways TLS), AUTH PLAIN, From website@amcmillwork.com. Careers To info@amcmillwork.com. Contact To GReitz@amcmillwork.com and CRobbins@amcmillwork.com.\n";
 echo "No message was authenticated or sent.\n";
