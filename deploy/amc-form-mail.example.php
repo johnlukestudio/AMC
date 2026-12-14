@@ -28,11 +28,12 @@
  * in an existing private file so mail keeps working, and the handler sends
  * as website@amcmillwork.com either way. Other addresses are refused.
  * Do not use noreply. to must be an address on @amcmillwork.com. Use
- * info@amcmillwork.com.
+ * info@amcmillwork.com. Careers messages go only to that to address.
  *
- * Contact messages use that to address and also Cc GReitz@amcmillwork.com
- * and jl@johnluke.com. Those two copies are in the form handler, not in
- * this file. Careers messages go only to the to address.
+ * Contact messages do not use to. They go To GReitz@amcmillwork.com and
+ * CRobbins@amcmillwork.com only, with no Cc and no Bcc. Those addresses
+ * are fixed in the form handler, so this to value and AMC_SMTP_TO cannot
+ * add info@ back onto contact mail.
  * Reply-To on the staff message is the visitor. The visitor then gets a
  * separate confirmation from AMC Millwork <website@amcmillwork.com>, with
  * Reply-To info@amcmillwork.com and no copies.
