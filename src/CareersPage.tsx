@@ -2,16 +2,13 @@ import { LoopVideo } from "./LoopVideo"
 import { useState } from "react"
 import { Eyebrow, OutlineButton } from "./App"
 import { FormCaptcha, FormError, FormGuards, FormSent, useSiteForm } from "./form-submit"
+import { RECRUITING_FILM_ID, RECRUITING_FILM_TITLE, youtubePoster } from "./films"
 import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
 
 const field =
   "w-full rounded-lg border border-black/20 bg-white px-4 py-3 text-body2-s text-black outline-none transition placeholder:text-black/30 hover:border-black/40 focus:border-dark-950 focus:ring-4 focus:ring-green-100"
 
 const MAX_BYTES = 10 * 1024 * 1024
-
-const RECRUITING_VIDEO_ID = "isCjg7Zgrjs"
-const RECRUITING_VIDEO_TITLE = "Careers at American Millwork & Cabinetry | Now Hiring in Lehigh Valley, PA"
-const RECRUITING_VIDEO_POSTER = `https://i.ytimg.com/vi/${RECRUITING_VIDEO_ID}/maxresdefault.jpg`
 
 const GROWTH = [
   {
@@ -92,10 +89,10 @@ export function CareersPage() {
       <section id="recruiting-film" aria-label="Watch: AMC Recruiting" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 pt-12 md:px-10 md:pt-16">
         <YouTubeFacade
           sectionId="recruiting-film"
-          videoId={RECRUITING_VIDEO_ID}
-          poster={RECRUITING_VIDEO_POSTER}
-          title={RECRUITING_VIDEO_TITLE}
-          duration=""
+          videoId={RECRUITING_FILM_ID}
+          poster={youtubePoster(RECRUITING_FILM_ID)}
+          title={RECRUITING_FILM_TITLE}
+          duration="2:36"
           label="Watch: AMC Recruiting"
         />
       </section>

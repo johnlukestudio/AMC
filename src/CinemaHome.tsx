@@ -13,15 +13,13 @@ import {
   type CinemaProject,
 } from "./cinema-data"
 import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
-import { AMC_FILM_ID, AMC_FILM_POSTER } from "./YouTubeFacade"
+import { BRAND_FILM_ID, BRAND_FILM_TITLE, BRAND_STORY_HREF, youtubePoster } from "./films"
 import { projectBySlug } from "./projects"
 
 const WORDS = STATEMENT.split(" ")
 const SLIDE_MS = 6500
 const SWIPE_SLOP_PX = 12
 const HERO_SWIPE_PX = 48
-const BRAND_TITLE = "Who We Are | American Millwork & Cabinetry, Custom Millwork Since 2002"
-
 function directPointer(event: PointerEvent) {
   return event.isPrimary && (event.pointerType === "touch" || event.pointerType === "pen")
 }
@@ -133,12 +131,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
   const [slide, setSlide] = useState(0)
   const [feature, setFeature] = useState(0)
   const [service, setService] = useState(0)
-  const [filmOpen, setFilmOpen] = useState(false)
-  const [filmPlaying, setFilmPlaying] = useState(false)
-  const filmDialogRef = useRef<HTMLDivElement>(null)
-  const closeFilmBtn = useRef<HTMLButtonElement>(null)
-  const filmPlayBtn = useRef<HTMLButtonElement>(null)
-  const filmReturnRef = useRef<HTMLButtonElement>(null)
   const [reduce, setReduce] = useState(false)
   const [tone, setTone] = useState<"dark" | "light">("dark")
   const featureRef = useRef(0)
@@ -370,76 +362,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
     }
   }, [reduce])
 
-  function openFilm(opener: HTMLButtonElement) {
-    filmReturnRef.current = opener
-    setFilmPlaying(!reduce)
-    setFilmOpen(true)
-  }
-
-  function closeFilm() {
-    setFilmOpen(false)
-    setFilmPlaying(false)
-  }
-
-  useEffect(() => {
-    if (!filmOpen) return
-    const dialog = filmDialogRef.current
-    if (!dialog) return
-    const inerted: HTMLElement[] = []
-    let node: HTMLElement | null = dialog
-    while (node.parentElement && node.parentElement !== document.body) {
-      const parent = node.parentElement
-      for (const child of parent.children) {
-        if (child !== node && child instanceof HTMLElement && !child.hasAttribute("inert")) {
-          child.setAttribute("inert", "")
-          inerted.push(child)
-        }
-      }
-      node = parent
-    }
-    const html = document.documentElement
-    const prevBody = document.body.style.overflow
-    const prevHtml = html.style.overflow
-    document.body.style.overflow = "hidden"
-    html.style.overflow = "hidden"
-    ;(filmPlayBtn.current ?? closeFilmBtn.current)?.focus()
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeFilm()
-        return
-      }
-      if (event.key !== "Tab") return
-      const focusable = [...dialog.querySelectorAll<HTMLElement>("button, iframe, a[href], [tabindex]:not([tabindex='-1'])")]
-      if (focusable.length === 0) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      const active = document.activeElement
-      if (event.shiftKey && (active === first || !dialog.contains(active))) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-    const onFocus = (event: FocusEvent) => {
-      if (dialog.contains(event.target as Node)) return
-      ;(filmPlayBtn.current ?? closeFilmBtn.current)?.focus()
-    }
-    document.addEventListener("keydown", onKey)
-    document.addEventListener("focusin", onFocus)
-    return () => {
-      inerted.forEach((el) => el.removeAttribute("inert"))
-      document.body.style.overflow = prevBody
-      html.style.overflow = prevHtml
-      document.removeEventListener("keydown", onKey)
-      document.removeEventListener("focusin", onFocus)
-      filmReturnRef.current?.focus()
-      filmReturnRef.current = null
-    }
-  }, [filmOpen])
-
   const hero = HERO_PICKS[slide]
   const featured = FEATURED[feature]
   const half = Math.ceil(CINEMA_IMAGES.length / 2)
@@ -546,14 +468,22 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
               <span>Custom fabrication</span>
             </div>
           </div>
-          <div className="actions">
-            <button type="button" className="btn" onClick={(event) => openFilm(event.currentTarget)}>
-              <PlayIcon small />
-              Watch video
-            </button>
-            <a className="btn" href="/about/">
-              Explore more →
+          <div className="story">
+            <a className="brand-still" href={BRAND_STORY_HREF} aria-label={BRAND_FILM_TITLE}>
+              <img src={youtubePoster(BRAND_FILM_ID)} alt="" loading="lazy" width={1280} height={720} />
+              <span className="mark">
+                <PlayIcon small />
+              </span>
             </a>
+            <div className="actions">
+              <a className="btn" href={BRAND_STORY_HREF}>
+                <PlayIcon small />
+                Watch video
+              </a>
+              <a className="btn" href="/about/">
+                Explore more →
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -684,10 +614,10 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
                   Every detail.
                 </h2>
                 <p>Lehigh Valley, PA · Installed across the Northeast</p>
-                <button type="button" className="film-cta" onClick={(event) => openFilm(event.currentTarget)}>
+                <a className="film-cta" href={BRAND_STORY_HREF}>
                   <PlayIcon />
                   Watch the brand film
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -698,53 +628,6 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
         <ClosingCta dark lines={TAGLINE_LINES.D} />
       </section>
 
-      {filmOpen ? (
-        <div
-          className="film-box"
-          role="dialog"
-          aria-modal="true"
-          aria-label={BRAND_TITLE}
-          ref={filmDialogRef}
-          onClick={closeFilm}
-        >
-          <button
-            ref={closeFilmBtn}
-            className="x"
-            type="button"
-            aria-label="Close"
-            onClick={(event) => {
-              event.stopPropagation()
-              closeFilm()
-            }}
-          >
-            ✕
-          </button>
-          <div className="frame" onClick={(event) => event.stopPropagation()}>
-            <img src={AMC_FILM_POSTER} alt="" />
-            {filmPlaying ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${AMC_FILM_ID}?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1`}
-                title={BRAND_TITLE}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            ) : (
-              <button
-                ref={filmPlayBtn}
-                type="button"
-                className="poster-play"
-                aria-label={`Play video: ${BRAND_TITLE}`}
-                onClick={() => setFilmPlaying(true)}
-              >
-                <span className="mark">
-                  <PlayIcon />
-                </span>
-              </button>
-            )}
-          </div>
-        </div>
-      ) : null}
     </div>
   )
 }

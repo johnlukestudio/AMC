@@ -1,3 +1,23 @@
+import {
+  BRAND_FILM_DURATION,
+  BRAND_FILM_ID,
+  BRAND_FILM_SUMMARY,
+  BRAND_FILM_TITLE,
+  BRAND_FILM_UPLOAD_DATE,
+  RECRUITING_FILM_DESCRIPTION,
+  RECRUITING_FILM_DURATION,
+  RECRUITING_FILM_ID,
+  RECRUITING_FILM_TITLE,
+  RECRUITING_FILM_UPLOAD_DATE,
+  WHO_WE_ARE_DESCRIPTION,
+  WHO_WE_ARE_DURATION,
+  WHO_WE_ARE_ID,
+  WHO_WE_ARE_TITLE,
+  WHO_WE_ARE_UPLOAD_DATE,
+  youtubeEmbedUrl,
+  youtubePoster,
+  youtubeWatchUrl,
+} from "./films"
 import { NEWS } from "./NewsPage"
 import { ROBOTS_META } from "./launch"
 import { portfolioSources } from "./portfolio-photos"
@@ -241,31 +261,52 @@ const ORGANIZATION_JSON_LD = {
   ],
 }
 
-const VIDEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: "Who We Are | American Millwork & Cabinetry, Custom Millwork Since 2002",
-  description:
-    "A short film from the AMC shop in the Lehigh Valley, PA. See custom millwork built to field dimensions, vertical milling and QC at every step, then hear from employees about career growth and family values.",
-  thumbnailUrl: `${SITE_ORIGIN}/media/amc-film-poster.jpg`,
-  embedUrl: "https://www.youtube.com/embed/74eBYIORrts",
-  contentUrl: "https://www.youtube.com/watch?v=74eBYIORrts",
-  duration: "PT2M9S",
+function videoObject(film: {
+  id: string
+  name: string
+  description: string
+  uploadDate: string
+  duration: string
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: film.name,
+    description: film.description,
+    thumbnailUrl: youtubePoster(film.id),
+    uploadDate: film.uploadDate,
+    embedUrl: youtubeEmbedUrl(film.id),
+    contentUrl: youtubeWatchUrl(film.id),
+    duration: film.duration,
+  }
 }
 
-/** Recruiting film. Title from oEmbed; uploadDate from the watch page ("Nov 10, 2026"). */
-const RECRUITING_VIDEO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: "Careers at American Millwork & Cabinetry | Now Hiring in Lehigh Valley, PA",
-  description: "Careers at American Millwork & Cabinetry. Now hiring in the Lehigh Valley, PA.",
-  thumbnailUrl: "https://i.ytimg.com/vi/isCjg7Zgrjs/maxresdefault.jpg",
-  embedUrl: "https://www.youtube-nocookie.com/embed/isCjg7Zgrjs",
-  contentUrl: "https://www.youtube.com/watch?v=isCjg7Zgrjs",
-  uploadDate: "2026-11-10",
-}
+const BRAND_VIDEO_JSON_LD = videoObject({
+  id: BRAND_FILM_ID,
+  name: BRAND_FILM_TITLE,
+  description: BRAND_FILM_SUMMARY,
+  uploadDate: BRAND_FILM_UPLOAD_DATE,
+  duration: BRAND_FILM_DURATION,
+})
 
-const VIDEO_ROUTES = new Set<RouteId>(["about"])
+const WHO_VIDEO_JSON_LD = videoObject({
+  id: WHO_WE_ARE_ID,
+  name: WHO_WE_ARE_TITLE,
+  description: WHO_WE_ARE_DESCRIPTION,
+  uploadDate: WHO_WE_ARE_UPLOAD_DATE,
+  duration: WHO_WE_ARE_DURATION,
+})
+
+const RECRUITING_VIDEO_JSON_LD = videoObject({
+  id: RECRUITING_FILM_ID,
+  name: RECRUITING_FILM_TITLE,
+  description: RECRUITING_FILM_DESCRIPTION,
+  uploadDate: RECRUITING_FILM_UPLOAD_DATE,
+  duration: RECRUITING_FILM_DURATION,
+})
+
+const BRAND_VIDEO_JSON_ID = "amc-brand-video-jsonld"
+const WHO_VIDEO_JSON_ID = "amc-video-jsonld"
 const RECRUITING_VIDEO_JSON_ID = "amc-recruiting-video-jsonld"
 
 function breadcrumbJsonLd(pathname: string) {
@@ -325,7 +366,10 @@ export function jsonLdForPath(pathname: string): { id: string; data: object }[] 
   if (crumbs) blocks.push({ id: "amc-breadcrumb-jsonld", data: crumbs })
   const article = articleJsonLd(pathname)
   if (article) blocks.push({ id: "amc-article-jsonld", data: article })
-  if (VIDEO_ROUTES.has(route.id)) blocks.push({ id: "amc-video-jsonld", data: VIDEO_JSON_LD })
+  if (route.id === "about") {
+    blocks.push({ id: BRAND_VIDEO_JSON_ID, data: BRAND_VIDEO_JSON_LD })
+    blocks.push({ id: WHO_VIDEO_JSON_ID, data: WHO_VIDEO_JSON_LD })
+  }
   if (route.id === "careers") blocks.push({ id: RECRUITING_VIDEO_JSON_ID, data: RECRUITING_VIDEO_JSON_LD })
   return blocks
 }
@@ -395,8 +439,10 @@ function upsertJsonLd(id: string, data: object | null) {
   document.head.appendChild(script)
 }
 
-/** VideoObject structured data for films on About and Careers. */
+/** VideoObject structured data for the one embed on each page. */
 function syncVideoJsonLd(route: RouteId) {
-  upsertJsonLd("amc-video-jsonld", VIDEO_ROUTES.has(route) ? VIDEO_JSON_LD : null)
+  const onAbout = route === "about"
+  upsertJsonLd(BRAND_VIDEO_JSON_ID, onAbout ? BRAND_VIDEO_JSON_LD : null)
+  upsertJsonLd(WHO_VIDEO_JSON_ID, onAbout ? WHO_VIDEO_JSON_LD : null)
   upsertJsonLd(RECRUITING_VIDEO_JSON_ID, route === "careers" ? RECRUITING_VIDEO_JSON_LD : null)
 }

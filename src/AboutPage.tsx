@@ -3,7 +3,15 @@ import React, { useEffect, useRef, useState, type ReactNode } from "react"
 import { Eyebrow, OutlineButton } from "./App"
 import { ClosingCta, TAGLINE_LINES } from "./ClosingCta"
 import { Stagger, WordReveal } from "./reveal"
-import { YouTubeFacade, playFilmAt } from "./YouTubeFacade"
+import {
+  BRAND_FILM_ID,
+  BRAND_FILM_SUMMARY,
+  BRAND_FILM_TITLE,
+  WHO_WE_ARE_ID,
+  WHO_WE_ARE_TITLE,
+  youtubePoster,
+} from "./films"
+import { YouTubeFacade } from "./YouTubeFacade"
 import { PortfolioImage } from "./PortfolioImage"
 import type { PortfolioPhotoId } from "./portfolio-photos"
 import { PORTFOLIO_MARQUEE_SIZES } from "./photos"
@@ -534,54 +542,6 @@ const CERTS = [
   { year: "07", title: "Green Advantage / LEED", body: "In-house guidance on credits for your project" },
 ]
 
-export function VideoFeature({
-  eyebrow,
-  title,
-  img,
-  className = "py-24 md:py-32",
-  targetId,
-  cta = "Watch Who We Are",
-}: {
-  targetId?: string
-  cta?: string
-  eyebrow: string
-  title: string
-  img: string
-  className?: string
-}) {
-  return (
-    <section className={`mx-auto max-w-[1750px] px-6 md:px-10 ${className}`}>
-      <div className="mb-14 grid gap-10 md:grid-cols-2">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="w-full max-w-[560px] text-h3-s leading-[1.1] md:ml-auto md:text-right md:text-h3-m xl:text-h3-l">{title}</h2>
-      </div>
-      <button
-        type="button"
-        aria-label={targetId ? cta : `Play video: ${title}`}
-        onClick={targetId ? () => playFilmAt(targetId) : undefined}
-        className="group relative block aspect-[16/9] w-full overflow-hidden bg-black md:aspect-[21/9]"
-      >
-        <img
-          src={img}
-          alt={title}
-          className="absolute inset-0 size-full object-cover opacity-75 transition duration-700 group-hover:scale-[1.02] group-hover:opacity-60"
-        />
-        <span className="absolute left-1/2 top-1/2 flex size-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white text-white backdrop-blur-sm transition-colors duration-300 group-hover:bg-white group-hover:text-black md:size-32">
-          <svg width="22" height="26" viewBox="0 0 22 26" fill="currentColor" className="ml-1">
-            <path d="M22 13 0 26V0z" />
-          </svg>
-        </span>
-        <span className="kicker absolute bottom-6 left-6 text-white md:bottom-8 md:left-8">
-          {targetId ? cta : "Video coming soon"}
-        </span>
-        <span className="kicker absolute bottom-6 right-6 text-white/70 md:bottom-8 md:right-8">
-          {targetId ? "2:09" : "02:30"}
-        </span>
-      </button>
-    </section>
-  )
-}
-
 export function AboutPage() {
   return (
     <>
@@ -644,7 +604,23 @@ export function AboutPage() {
       </section>
 
       {/* Brand story video */}
-      <VideoFeature eyebrow="Brand story" title="Two decades in the making. The AMC story." img={`${asset}/factory/e307e871_image.png`} className="pb-24 md:pb-32" targetId="who-we-are" />
+      <section id="amc-story" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32">
+        <div className="mb-14 grid gap-10 md:grid-cols-2">
+          <Eyebrow>Brand story</Eyebrow>
+          <h2 className="w-full max-w-[560px] text-h3-s leading-[1.1] md:ml-auto md:text-right md:text-h3-m xl:text-h3-l">
+            Two decades in the making. The AMC story.
+          </h2>
+        </div>
+        <YouTubeFacade
+          sectionId="amc-story"
+          videoId={BRAND_FILM_ID}
+          poster={youtubePoster(BRAND_FILM_ID)}
+          title={BRAND_FILM_TITLE}
+          duration="1:30"
+          label="Watch the film"
+        />
+        <p className="mt-6 text-body1-s leading-[1.6] text-black/70">{BRAND_FILM_SUMMARY}</p>
+      </section>
 
       {/* Brand pillars (black) */}
       <section className="bg-black text-white">
@@ -726,7 +702,13 @@ export function AboutPage() {
             <p className="mt-4 text-body1-s leading-[1.6] text-black/70">Hear from the people who build it.</p>
           </div>
         </div>
-        <YouTubeFacade sectionId="who-we-are" />
+        <YouTubeFacade
+          sectionId="who-we-are"
+          videoId={WHO_WE_ARE_ID}
+          title={WHO_WE_ARE_TITLE}
+          duration="2:09"
+          label="Watch the film"
+        />
       </section>
 
       {/* Careers / recruit */}
