@@ -12,7 +12,8 @@ import { ArticlePage, NewsPage } from "./NewsPage"
 import { ServiceDetail, ServicesOverview, useRowReveal } from "./ServicesPage"
 import { trackPageView } from "./analytics"
 import { applySeo } from "./seo"
-import { AMC_FILM_ID, YouTubeFacade } from "./YouTubeFacade"
+import { WHO_WE_ARE_ID, WHO_WE_ARE_TITLE, youtubePoster } from "./films"
+import { YouTubeFacade } from "./YouTubeFacade"
 import { DivisionPage } from "./DivisionsPage"
 import { getPathname, NAVIGATE_EVENT, resolveRoute } from "./routes"
 import { CinemaHome } from "./CinemaHome"
@@ -1298,8 +1299,10 @@ function PreviousHome() {
           </div>
         </div>
         <YouTubeFacade
-          videoId={AMC_FILM_ID}
-          poster={`https://i.ytimg.com/vi/${AMC_FILM_ID}/maxresdefault.jpg`}
+          href="/about/#who-we-are"
+          videoId={WHO_WE_ARE_ID}
+          poster={youtubePoster(WHO_WE_ARE_ID)}
+          title={WHO_WE_ARE_TITLE}
           duration="2:09"
         />
       </section>
