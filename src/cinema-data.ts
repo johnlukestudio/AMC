@@ -224,7 +224,7 @@ export const CINEMA_SERVICES: CinemaService[] = [
   {
     name: "Architectural Millwork",
     url: "/services/architectural-millwork/",
-    photo: "lancaster-history-08",
+    photo: "washington-interior",
   },
   {
     name: "Commercial Casework",
