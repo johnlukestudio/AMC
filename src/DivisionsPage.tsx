@@ -71,7 +71,7 @@ export const DIVISION_PAGES: Division[] = [
     ],
     stepsTitle: "How an install works",
     steps: [
-      { title: "Field dimensions", body: "We catch field measures three to four weeks before manufacturing. Custom work needs accurate dimensions. We do not build to a guess." },
+      { title: "Field dimensions", body: "We catch field measures three to four weeks before manufacturing. Millwork needs accurate dimensions. We do not build to a guess." },
       // Copy drafted from general scope; confirm with George how scheduling is coordinated with the GC.
       { title: "Coordination with the GC", body: "We set delivery and install dates with the GC, so the space is ready when we\u00a0arrive." },
       { title: "Delivery", body: "Cabinets, tops, trim and panels built in dedicated shop zones, labeled and ready for install." },
@@ -110,9 +110,9 @@ export const DIVISION_PAGES: Division[] = [
     cards: [
       { title: "Wood Veneer & P-Lam", ...acousticCard("wood-veneer"), body: "High Performance Acoustic Ceiling and Wall Panels Systems using MDF or FRP cores to Absorb sound and bring warmth & tranquility into your room. AMC offers a wide range of Wood Species, Finishes and Design options to create your own unique space." },
       { title: "Fabric Ceiling & Wall", ...acousticCard("fabric"), body: "AMC Acoustical can match any specified fabric. Our Fabric Panels offer High Performance Sound Absorption and add a “Softer Look” to your space." },
-      { title: "Custom Acoustical Linear Wood Ceiling & Wall Systems", ...acousticCard("linear"), body: "Bring us your design and let AMC Acoustical bring it to reality. Linear Wood Systems add Design & Texture to your ceilings and walls while offering superior sound absorption to your room." },
+      { title: "Acoustical Linear Wood Ceiling & Wall Systems", ...acousticCard("linear"), body: "Bring us your design and let AMC Acoustical bring it to reality. Linear Wood Systems add Design & Texture to your ceilings and walls while offering superior sound absorption to your room." },
       { title: "Panelized Acoustical Panels", ...acousticCard("panelized"), body: "Panelized Acoustical panels to fit your existing Ceiling grids. AMC Acoustical offers standard size acoustical panels that will fit your preexisting ceiling grid for ease of installation and less down time." },
-      { title: "Coffered Acoustic Panels", ...acousticCard("coffered"), body: "Coffered Acoustic Panels will add Texture & Detail while reducing Reverberation in your space. AMC Acoustical can retrofit Panels to your existing Coffered Ceiling or Design Fabricate and Install a Custom Designed ceiling to meet your unique requirements." },
+      { title: "Coffered Acoustic Panels", ...acousticCard("coffered"), body: "Coffered Acoustic Panels will add Texture & Detail while reducing Reverberation in your space. AMC Acoustical can retrofit Panels to your existing Coffered Ceiling or Design Fabricate and Install an Architectural ceiling to meet your unique requirements." },
       { title: "Reflective Ceiling Panels", ...acousticCard("reflective"), body: "Reflective Ceiling Panels, to direct sound to your audience." },
       { title: "Ceiling Sound Baffles", ...acousticCard("baffles"), body: "Ceiling Sound Baffles & Blades, to absorb reverberation." },
       { title: "Diffusers & Ceiling Clouds", ...acousticCard("clouds"), body: "Diffusers & Ceiling Clouds to manage background noise." },
@@ -123,7 +123,7 @@ export const DIVISION_PAGES: Division[] = [
       { title: "Design and Engineering", body: "We specialize in designing acoustical solutions that blend seamlessly with your interior design while optimizing auditory comfort." },
       { title: "Installation", body: "Our skilled team ensures precise and efficient installation of acoustical panels, ceilings, and other elements." },
       { title: "Maintenance and Repair", body: "We offer ongoing maintenance and repair services to keep your acoustical systems in top condition." },
-      { title: "Custom Solutions", body: "From custom-designed acoustical panels to unique soundproofing projects, we cater to your specific requirements." },
+      { title: "Design Solutions", body: "From tailored acoustical panels to unique soundproofing projects, we cater to your specific requirements." },
     ],
     blocks: [
       { eyebrow: "About", title: "Our Mission", body: ["AMC Acoustical is a leading provider of acoustical solutions, dedicated to enhancing the auditory experience in a variety of spaces. We specialize in acoustical engineering and design, offering a range of services to meet your needs.", "Our mission is to deliver unparalleled acoustical performance through innovative design, superior craftsmanship, and exceptional customer service. We strive to create environments that are not only aesthetically pleasing but also acoustically optimized for comfort and functionality."] },

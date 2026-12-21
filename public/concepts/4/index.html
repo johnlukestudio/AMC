@@ -108,7 +108,7 @@ em,i{font-style:normal}
   <div class="copy">
     <span class="mono" style="color:var(--hot)">Architectural Millwork · Casework · Acoustical · Countertops</span>
     <h1 style="margin-top:20px">Built <span class="o">in-house.</span><br>Installed <span class="o">right.</span></h1>
-    <p>Custom architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces, from our shop in the Lehigh Valley.</p>
+    <p>Expertly crafted architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces, from our shop in the Lehigh Valley.</p>
     <div class="row"><a class="b fill" href="#reel">See the work</a><a class="b" href="/about/">Our story</a></div>
   </div>
   <div class="corner mono"><span>Est. 2002</span><span id="clock">Lehigh Valley, PA</span><span>Scroll ↓</span></div>
@@ -158,7 +158,7 @@ addEventListener('load',()=>{size();reelScroll()});size();
 // sector sentence with image chips
 const pick=s=>projects.find(p=>p.sector===s);
 const chip=s=>{const p=pick(s);return `<a class="chip" href="${p.url}"><img src="${p.cover}" alt="">${s}</a>`};
-document.getElementById('secline').innerHTML=`Custom architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces, with every piece made in our own shop.`;
+document.getElementById('secline').innerHTML=`Expertly crafted architectural millwork for institutions, offices, luxury apartment buildings, resorts, healthcare facilities and retail spaces, with every piece made in our own shop.`;
 
 // masonry wall of every photo
 document.getElementById('wall').innerHTML=allImages.slice(0,24).map(x=>`<a href="${x.project.url}"><img loading="lazy" src="${x.src}" alt="${x.project.name}"><span class="mono">${x.project.name}</span></a>`).join('');

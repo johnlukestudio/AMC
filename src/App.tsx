@@ -648,7 +648,7 @@ function About() {
     { n: "23+", label: "Years in business" },
     { n: "2002", label: "Founded" },
     { n: "5", label: "States served" },
-    { n: "100%", label: "Custom fabrication" },
+    { n: "100%", label: "Expert fabrication" },
   ]
   return (
     <section className="relative overflow-hidden bg-black text-white">
@@ -657,11 +657,11 @@ function About() {
         <div>
           <Eyebrow>About us</Eyebrow>
           <h2 className="mt-14 text-balance text-h3-s md:text-h3-m xl:text-h3-l leading-[1.1] ">
-            Two decades of custom millwork, made&nbsp;in&#8209;house.
+            Two decades of expertly crafted millwork, made&nbsp;in&#8209;house.
           </h2>
           <p className="mt-6 max-w-md text-body1-s leading-[1.6] text-white/70">
             American Millwork &amp; Cabinetry and our subsidiaries provide
-            high-quality custom architectural millwork for institutions,
+            high-quality expertly crafted architectural millwork for institutions,
             offices, luxury apartment buildings, resorts, healthcare facilities
             and retail spaces.
           </p>
@@ -1127,7 +1127,7 @@ function Footer() {
               className="h-[38px] w-auto"
             />
             <p className="mt-6 max-w-[400px] text-pretty text-body2-s leading-[1.6] text-white/70">
-              American Millwork &amp; Cabinetry, custom architectural millwork
+              American Millwork &amp; Cabinetry, expertly crafted architectural millwork
               and casework for institutional, commercial, and residential
               spaces.
             </p>

@@ -81,15 +81,15 @@ const VS_FAQ: FaqItem[] = [
   },
   {
     q: "When do I need millwork instead of casework?",
-    a: "When the design calls for feature walls, reception desks, custom trim, or anything that is not a standard cabinet box. Millwork covers the custom architectural pieces that define a space.",
+    a: "When the design calls for feature walls, reception desks, expertly crafted trim, or anything that is not a standard cabinet box. Millwork covers the expertly crafted architectural pieces that define a space.",
   },
   {
     q: "Can one shop supply both?",
-    a: "Yes. At AMC, AmeriCase handles commercial casework while American Millwork builds the custom architectural package. One plant in the Lehigh Valley, PA. One install team.",
+    a: "Yes. At AMC, AmeriCase handles commercial casework while American Millwork builds the expertly crafted architectural package. One plant in the Lehigh Valley, PA. One install team.",
   },
   {
     q: "Which should go on the bid?",
-    a: "Often both. Specs may split casework and millwork into separate sections. We bid plastic laminate, veneer, solid wood and semi-custom casework alongside custom millwork so the package stays coordinated.",
+    a: "Often both. Specs may split casework and millwork into separate sections. We bid plastic laminate, veneer, solid wood and modular casework alongside expertly crafted millwork so the package stays coordinated.",
   },
 ]
 
@@ -107,7 +107,7 @@ export function CaseworkVsMillworkPage() {
           </p>
         </div>
         <div className="mt-14 aspect-[16/10] overflow-hidden md:aspect-auto md:h-[520px]">
-          <LoopVideo name="loop08" label="Commercial casework and custom millwork fabricated by American Millwork & Cabinetry" className="size-full" />
+          <LoopVideo name="loop08" label="Commercial casework and expertly crafted millwork fabricated by American Millwork & Cabinetry" className="size-full" />
         </div>
       </section>
 
@@ -121,7 +121,7 @@ export function CaseworkVsMillworkPage() {
               <strong className="font-medium text-black">Casework</strong> is the cabinets and storage. Boxes, drawers, shelves, nurse stations, classroom units, break-room banks. Often plastic laminate or veneer. Built to repeat cleanly across many rooms.
             </p>
             <p>
-              <strong className="font-medium text-black">Millwork</strong> is the custom architectural woodwork. Wall paneling, reception desks, trim, feature walls, fixtures that do not come from a catalog. Premium grade when the space needs it.
+              <strong className="font-medium text-black">Millwork</strong> is the expertly crafted architectural woodwork. Wall paneling, reception desks, trim, feature walls, fixtures that do not come from a catalog. Premium grade when the space needs it.
             </p>
             <p>
               Most commercial projects need both. The casework keeps the building working. The millwork sets the look.
@@ -137,7 +137,7 @@ export function CaseworkVsMillworkPage() {
             <h3 className="mt-4 text-h3-s md:text-h3-m leading-[1.15] tracking-[-0.02em] ">Built to repeat</h3>
             <ul className="mt-6 space-y-3 text-body2-s leading-[1.6] text-black/70">
               <li>Plastic laminate, veneer or solid wood</li>
-              <li>Standard and semi-custom runs</li>
+              <li>Standard and modular runs</li>
               <li>Healthcare, education, industrial, office</li>
               <li>Bid-day pricing and iMOS detailing</li>
               <li>At AMC: AmeriCase™ division</li>
@@ -150,7 +150,7 @@ export function CaseworkVsMillworkPage() {
             <Eyebrow>millwork</Eyebrow>
             <h3 className="mt-4 text-h3-s md:text-h3-m leading-[1.15] tracking-[-0.02em] ">Built to the space</h3>
             <ul className="mt-6 space-y-3 text-body2-s leading-[1.6] text-white/70">
-              <li>Custom panels, desks, trim and fixtures</li>
+              <li>Expertly crafted panels, desks, trim and fixtures</li>
               <li>AWI Premium and Custom grades</li>
               <li>Lobbies, hospitality, institutional interiors</li>
               <li>Shop drawings, samples, field measure</li>
@@ -207,11 +207,11 @@ export function CaseworkVsMillworkPage() {
 const CASE_FAQ: FaqItem[] = [
   {
     q: "What materials does AmeriCase offer?",
-    a: "Plastic laminate, veneer and solid wood. Standard and semi-custom casework for industrial, medical, education and commercial spaces.",
+    a: "Plastic laminate, veneer and solid wood. Standard and modular casework for industrial, medical, education and commercial spaces.",
   },
   {
     q: "Can you help on bid day?",
-    a: "Yes. Our estimators assist with bids on plastic laminate, veneer, solid wood and semi-custom casework for any market we serve.",
+    a: "Yes. Our estimators assist with bids on plastic laminate, veneer, solid wood and modular casework for any market we serve.",
   },
   {
     q: "How do you detail casework?",
@@ -280,7 +280,7 @@ export function CommercialCaseworkPage() {
               AmeriCase is the commercial casework division of American Millwork &amp; Cabinetry. We work with architects, design teams and contractors to produce casegoods that hold up in real use.
             </p>
             <p>
-              Our Lehigh Valley plant was the first architectural casework manufacturer to install a Schelling panel saw and retrieval system. That precision shows up in laminate runs, veneer packages and semi-custom units alike.
+              Our Lehigh Valley plant was the first architectural casework manufacturer to install a Schelling panel saw and retrieval system. That precision shows up in laminate runs, veneer packages and modular units alike.
             </p>
             <p>
               Need the difference between casework and millwork spelled out? Read the{" "}
@@ -298,10 +298,10 @@ export function CommercialCaseworkPage() {
         <h2 className="mt-4 text-h2-s md:text-h2-m xl:text-h2-l leading-[1] tracking-[-0.03em] ">Casework that ships on schedule</h2>
         <div className="mt-14 grid gap-x-3 gap-y-10 grid-cols-2 lg:grid-cols-4">
           {[
-            { title: "Plastic laminate", body: "Durable, cleanable finishes for high-traffic rooms.", photo: "washington-reception" as const },
+            { title: "Plastic laminate", body: "Durable, cleanable finishes for high-traffic rooms.", photo: "phoenixville-photos-02" as const },
             { title: "Veneer casework", body: "Wood face when the spec calls for a warmer look.", img: `${asset}/40490.png` },
             { title: "Medical & education", body: "Nurse stations, labs, classrooms and support rooms.", photo: "lvhn-childrens-hospital-08" as const },
-            { title: "Industrial & modular", body: "Heavy-duty storage and semi-custom layouts.", img: `${asset}/factory/cnc-machine-shop-2560.jpg` },
+            { title: "Industrial & modular", body: "Heavy-duty storage and modular layouts.", photo: "washington-reception" as const },
           ].map((it) => (
             <div key={it.title}>
               <div className="aspect-[4/5] overflow-hidden">
@@ -331,9 +331,9 @@ export function CommercialCaseworkPage() {
           </h2>
           <ol className="border-t border-black/15">
             {[
-              { t: "Estimating", b: "Competitive numbers for plastic laminate, veneer, solid wood and semi-custom casework." },
+              { t: "Estimating", b: "Competitive numbers for plastic laminate, veneer, solid wood and modular casework. Value engineering: if you need help staying in budget, our estimators can suggest ways to keep the same look for less." },
               { t: "Engineering", b: "iMOS and AutoCAD from prototype through submittal package." },
-              { t: "Fabrication", b: "Schelling sorting and cutting. UV-inhibiting topcoats. Bar-code labeled parts." },
+              { t: "Fabrication", b: "Schelling sorting and cutting. UV-inhibiting topcoats. Bar-code labeled parts. Job splits: millwork, casework, and countertops can be built at the same time in separate, fully equipped departments, so larger jobs ship faster." },
               { t: "Install", b: "AMC Installers puts it in place and closes the punch list." },
             ].map((s, i) => (
               <li key={s.t} className="grid grid-cols-[80px_1fr] gap-6 border-b border-black/15 py-8 lg:grid-cols-[140px_200px_1fr]">
@@ -360,7 +360,7 @@ export function CommercialCaseworkPage() {
       <RelatedLinks
         links={[
           { href: "/insights/casework-vs-millwork/", label: "Casework vs Millwork", note: "Explainer" },
-          { href: "/services/architectural-millwork/", label: "Architectural Millwork", note: "Custom woodwork" },
+          { href: "/services/architectural-millwork/", label: "Architectural Millwork", note: "Expertly crafted woodwork" },
           { href: "/about/", label: "About AMC", note: "Lehigh Valley plant" },
         ]}
       />
@@ -445,7 +445,7 @@ export function ArchitecturalMillworkPage() {
             Architectural Millwork
           </h1>
           <p className="max-w-[420px] text-body1-s leading-[1.6] text-black/70 md:text-right">
-            Custom millwork engineered, built and installed from our Lehigh Valley, PA plant for projects across Pennsylvania and the Mid-Atlantic.
+            Expertly crafted millwork engineered, built and installed from our Lehigh Valley, PA plant for projects across Pennsylvania and the Mid-Atlantic.
           </p>
         </div>
         <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-black/15 pt-5 md:grid-cols-4">
@@ -473,7 +473,7 @@ export function ArchitecturalMillworkPage() {
           </h2>
           <div className="max-w-[720px] space-y-6 text-body1-s leading-[1.7] text-black/80">
             <p>
-              American Millwork &amp; Cabinetry is a family business shipping custom architectural millwork since 2003. The shop sits in the Lehigh Valley, five miles south of Allentown.
+              American Millwork &amp; Cabinetry is a family business shipping expertly crafted architectural millwork since 2003. The shop sits in the Lehigh Valley, five miles south of Allentown.
             </p>
             <p>
               Cabinets, tops, trim and panels move through dedicated zones at the same time. Complex packages stay coordinated. We take the details other shops pass on.
@@ -525,9 +525,9 @@ export function ArchitecturalMillworkPage() {
         <div className="mt-14 grid gap-x-3 gap-y-10 grid-cols-2 lg:grid-cols-4">
           {[
             { title: "Wall paneling", photo: "washington-interior" as const, body: "Feature walls with continuous grain matching." },
-            { title: "Reception desks", img: `${asset}/8b3b0.png`, body: "First-impression pieces built to the drawings." },
-            { title: "Trim & moldings", img: `${asset}/6f79e.png`, body: "Finish details that close the room." },
-            { title: "Custom fixtures", img: `${asset}/185d7.png`, body: "Shared-space millwork for hospitality and institutions." },
+            { title: "Reception desks", photo: "lvhn-childrens-hospital-03" as const, body: "First-impression pieces built to the drawings." },
+            { title: "Trim & moldings", img: `${asset}/fireplace-trim.jpg`, body: "Finish details that close the room." },
+            { title: "Architectural fixtures", img: `${asset}/6f79e.png`, body: "Shared-space millwork for hospitality and institutions." },
           ].map((it) => (
             <div key={it.title}>
               <div className="aspect-[4/5] overflow-hidden">

@@ -64,7 +64,7 @@ const acoustic = (name: string) => {
 const STEPS_DEFAULT: Step[] = [
   {
     title: "Estimating",
-    body: "We detail the scope of work and work closely with you to finalize comprehensive, competitive pricing for bid day.",
+    body: "We detail the scope of work and work closely with you to finalize comprehensive, competitive pricing for bid day. Value engineering: if you need help staying in budget, our estimators can suggest ways to keep the same look for less.",
   },
   {
     title: "Engineering & submittals",
@@ -72,7 +72,7 @@ const STEPS_DEFAULT: Step[] = [
   },
   {
     title: "Fabrication",
-    body: "Built in-house in the Lehigh Valley, PA with CNC machining, bar-code labeling and Lean Manufacturing practices.",
+    body: "Built in-house in the Lehigh Valley, PA with CNC machining, bar-code labeling and Lean Manufacturing practices. Job splits: millwork, casework, and countertops can be built at the same time in separate, fully equipped departments, so larger jobs ship faster.",
   },
   {
     title: "Installation",
@@ -86,10 +86,10 @@ export const SERVICE_DATA: Service[] = [
     hubHref: "/services/architectural-millwork/",
     title: "Architectural Millwork",
     kicker: "Architectural woodwork",
-    intro: "Custom architectural millwork engineered, built and installed by one team, from lobby walls to reception desks.",
+    intro: "Expertly crafted architectural millwork engineered, built and installed by one team, from lobby walls to reception desks.",
     hero: `${asset}/02cb0.png`,
     overview:
-      "Custom architectural millwork for lobbies, reception desks, wall paneling, trim and fixtures. Cabinets, tops, trim and panels move through dedicated parts of the shop at the same time, so complex packages stay coordinated. We take on the work other shops pass on: the off-the-wall details architects sketch when the standard box will not do.",
+      "Expertly crafted architectural millwork for lobbies, reception desks, wall paneling, trim and fixtures. Cabinets, tops, trim and panels move through dedicated parts of the shop at the same time, so complex packages stay coordinated. We take on the work other shops pass on: the off-the-wall details architects sketch when the standard box will not do.",
     overviewImg: `${asset}/cat-millwork.png`,
     meta: [
       { label: "Markets", value: "Commercial · Institutional" },
@@ -97,12 +97,12 @@ export const SERVICE_DATA: Service[] = [
       { label: "Lead time", value: "Just-in-time after field measure" },
       { label: "Region", value: "PA · NY · NJ" },
     ],
-    tags: ["Commercial · Hospitality", "Custom · Premium grade"],
+    tags: ["Commercial · Hospitality", "Premium grade"],
     items: [
       { label: "Feature walls", title: "Wall Paneling", img: `${asset}/portfolio/washington-interior-3840.jpg`, photo: "washington-interior", sizes: CARD_SIZES_3 },
-      { label: "First impressions", title: "Reception Desks", img: `${asset}/8b3b0.png` },
-      { label: "Finish details", title: "Trim & Moldings", img: `${asset}/6f79e.png` },
-      { label: "Shared spaces", title: "Custom Fixtures", img: `${asset}/185d7.png` },
+      { label: "First impressions", title: "Reception Desks", img: `${asset}/portfolio/lvhn-childrens-hospital-03-1920.jpg`, photo: "lvhn-childrens-hospital-03", sizes: CARD_SIZES_3 },
+      { label: "Finish details", title: "Trim & Moldings", img: `${asset}/fireplace-trim.jpg`, width: 1152, height: 864 },
+      { label: "Shared spaces", title: "Architectural Fixtures", img: `${asset}/6f79e.png` },
     ],
     steps: STEPS_DEFAULT,
     stepsImg: `${asset}/factory/operator-at-the-machine-2560.jpg`,
@@ -123,7 +123,7 @@ export const SERVICE_DATA: Service[] = [
     hubHref: "/americase/",
     title: "Commercial Casework",
     kicker: "AmeriCase™ division",
-    intro: "Standard and semi-custom casework for virtually any application, in plastic laminate, veneer or solid wood.",
+    intro: "Standard and modular casework for virtually any application, in plastic laminate, veneer or solid wood.",
     hero: `${asset}/6dc05.png`,
     overview:
       "AmeriCase, a division of American Millwork & Cabinetry, works in unison with architects, design professionals and contractors to produce quality casegoods. Our plant has a full complement of state-of-the-art woodworking machines, and was the first architectural casework manufacturer to install a Schelling panel saw and retrieval system.",
@@ -134,17 +134,17 @@ export const SERVICE_DATA: Service[] = [
       { label: "Lead time", value: "Coordinated to project schedule" },
       { label: "Region", value: "PA · NY · NJ" },
     ],
-    tags: ["Industrial · Medical", "Standard · Semi-custom"],
+    tags: ["Industrial · Medical", "Standard · Modular"],
     items: [
-      { label: "Heavy duty", title: "Industrial", img: `${asset}/factory/cnc-machine-shop-2560.jpg`, srcSet: `${asset}/factory/cnc-machine-shop-480.jpg 480w, ${asset}/factory/cnc-machine-shop-960.jpg 960w, ${asset}/factory/cnc-machine-shop-2560.jpg 2560w`, sizes: CARD_SIZES_3 },
+      { label: "Heavy duty", title: "Industrial", img: `${asset}/portfolio/washington-reception-3840.jpg`, photo: "washington-reception", sizes: CARD_SIZES_3 },
       { label: "Healthcare", title: "Medical", img: `${asset}/portfolio/lvhn-childrens-hospital-08-1920.jpg`, photo: "lvhn-childrens-hospital-08", sizes: CARD_SIZES_3 },
-      { label: "Durable finish", title: "Plastic Laminate", img: `${asset}/portfolio/washington-reception-3840.jpg`, photo: "washington-reception", sizes: CARD_SIZES_3 },
-      { label: "Made to fit", title: "Semi-Custom", img: `${asset}/40490.png` },
+      { label: "Durable finish", title: "Plastic Laminate", img: `${asset}/portfolio/phoenixville-photos-02-1024.jpg`, photo: "phoenixville-photos-02", sizes: CARD_SIZES_3 },
+      { label: "Made to fit", title: "Made-to-Fit", img: `${asset}/40490.png` },
     ],
     steps: [
       {
         title: "Experienced estimators",
-        body: "We assist you in submitting bids on plastic laminate, veneer, solid wood and semi-custom casework for any market.",
+        body: "We assist you in submitting bids on plastic laminate, veneer, solid wood and modular casework for any market. Value engineering: if you need help staying in budget, our estimators can suggest ways to keep the same look for less.",
       },
       {
         title: "Qualified engineers",
@@ -163,7 +163,7 @@ export const SERVICE_DATA: Service[] = [
     deliverables: [
       { title: "Bid-day pricing", body: "Comprehensive, competitive numbers for presentation on bid day." },
       { title: "Submittal package", body: "Shop drawings and samples prepared by our engineering team." },
-      { title: "Custom finishes", body: "Color-matched stains and top coats formulated with UV inhibitors." },
+      { title: "Specialty finishes", body: "Color-matched stains and top coats formulated with UV inhibitors." },
       { title: "Complete install", body: "Installed with the same attention to detail as our fabrication." },
     ],
     deliverablesImg: `${asset}/factory/bc70d6ea_image.png`,
@@ -201,7 +201,7 @@ export const SERVICE_DATA: Service[] = [
       {
         title: "Linear Wood Ceiling & Wall Systems",
         ...acoustic("linear"),
-        body: "Custom linear systems that add design and texture to ceilings and walls with superior sound absorption.",
+        body: "Expertly crafted linear systems that add design and texture to ceilings and walls with superior sound absorption.",
       },
       {
         title: "Panelized Acoustical Panels",
@@ -211,19 +211,19 @@ export const SERVICE_DATA: Service[] = [
       {
         title: "Coffered Acoustic Panels",
         ...acoustic("coffered"),
-        body: "Texture and detail that reduce reverberation; retrofit existing coffers or design a custom ceiling.",
+        body: "Texture and detail that reduce reverberation; retrofit existing coffers or design an architectural ceiling.",
       },
       { title: "Reflective Ceiling Panels", ...acoustic("reflective"), body: "Reflective panels that direct sound to your audience." },
       { title: "Ceiling Sound Baffles", ...acoustic("baffles"), body: "Ceiling baffles and blades that absorb reverberation." },
       { title: "Diffusers & Ceiling Clouds", ...acoustic("clouds"), body: "Diffusers and clouds that manage background noise." },
-      { title: "Custom Design Solutions", ...acoustic("custom"), body: "Bring us your design and we'll engineer, fabricate and install it." },
+      { title: "Design Solutions", ...acoustic("custom"), body: "Bring us your design and we'll engineer, fabricate and install it." },
     ],
     steps: [
       { title: "Acoustical consulting", body: "Our experts provide personalized consultations to assess your space and recommend the best acoustical solutions." },
       { title: "Design & engineering", body: "We design acoustical solutions that blend seamlessly with your interior while optimizing auditory comfort." },
       { title: "Installation", body: "Our skilled team ensures precise and efficient installation of acoustical panels, ceilings and other elements." },
       { title: "Maintenance & repair", body: "Ongoing maintenance and repair services keep your acoustical systems in top condition." },
-      { title: "Custom solutions", body: "From custom-designed acoustical panels to unique soundproofing projects, we cater to your specific requirements." },
+      { title: "Design solutions", body: "From tailored acoustical panels to unique soundproofing projects, we cater to your specific requirements." },
     ],
     stepsTitle: "Our services",
     stepsAside: "From the first consultation to long-term care.",
@@ -327,7 +327,7 @@ const HOW_A_JOB_MOVES = [
   },
   {
     title: "Just-in-time field dimensions",
-    body: "We catch field measures three to four weeks before manufacturing. Custom work needs accurate dimensions. We do not build to a guess.",
+    body: "We catch field measures three to four weeks before manufacturing. Millwork needs accurate dimensions. We do not build to a guess.",
   },
   {
     title: "Scoped handoff",
@@ -343,7 +343,7 @@ const SERVICE_QUOTES = [
   {
     quote: "I want what nobody else wants to do. I want the crazy off the wall, and everybody looks at and goes, it can't be done.",
     name: "Kyle Morgan",
-    role: "Custom Millwork Engineer",
+    role: "Architectural Millwork Engineer",
   },
   {
     quote: "To price something that's never been built before is a lot of team effort.",
@@ -351,7 +351,7 @@ const SERVICE_QUOTES = [
     role: "Estimator",
   },
   {
-    quote: "Everything we do is custom. We get to build things that have never been built before.",
+    quote: "Everything we build is expertly crafted. We get to build things that have never been built before.",
     name: "Meredith Pigeon",
     role: "VP of Operations",
   },
@@ -394,19 +394,19 @@ const FAQ = [
   },
   {
     q: "What is a typical lead time?",
-    a: "We work just in time. Field dimensions usually come in three to four weeks before manufacturing. Custom work needs accurate field measure before we build.",
+    a: "We work just in time. Field dimensions usually come in three to four weeks before manufacturing. Millwork needs accurate field measure before we build.",
   },
   {
-    q: "Do you offer custom finishes?",
+    q: "Do you offer specialty finishes?",
     a: "Yes. Stains, sheens, laminates and veneers are sampled in submittals. Solid surface countertops, including Corian, are fabricated by American Surfaces when the project calls for them.",
   },
 ]
 
 const ACOUSTIC_FAQ = FAQ.map((item) =>
-  item.q === "Do you offer custom finishes?"
+  item.q === "Do you offer specialty finishes?"
     ? {
         q: item.q,
-        a: "Yes. Wood veneer and plastic laminate panels are available in a range of wood species and finishes. Fabric ceiling and wall panels can be matched to a specified fabric. Linear wood, coffered ceilings, and other custom designs are engineered and fabricated for the space.",
+        a: "Yes. Wood veneer and plastic laminate panels are available in a range of wood species and finishes. Fabric ceiling and wall panels can be matched to a specified fabric. Linear wood, coffered ceilings, and other tailored designs are engineered and fabricated for the space.",
       }
     : item,
 )

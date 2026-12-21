@@ -45,6 +45,7 @@
   RewriteRule ^portfolio/project/?$ /portfolio/all/ [R=301,L]
   RewriteRule ^insights/?$ /insights/casework-vs-millwork/ [R=301,L]
   RewriteRule ^news/pa-construction-may-resume/?$ /news/ [R=301,L]
+  RewriteRule ^news/covid-19-custom-partitions/?$ /news/covid-19-protective-partitions/ [R=301,L,QSA]
 
   # Each route is a real directory with index.html, which nginx can serve.
   # These 301s run when the request reaches Apache (before that directory index).

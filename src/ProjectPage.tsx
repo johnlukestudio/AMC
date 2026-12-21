@@ -2,6 +2,8 @@ import { PortfolioImage } from "./PortfolioImage"
 import { PORTFOLIO_HERO_SIZES } from "./photos"
 import { MoreProjectsCarousel, ProjectPhotoCarousel } from "./ProjectCarousels"
 import { projectBySlug, PROJECTS, type ProjectImage } from "./projects"
+import { PA_ARCHIVES_FILM_ID, PA_ARCHIVES_FILM_TITLE, youtubePoster } from "./films"
+import { YouTubeFacade } from "./YouTubeFacade"
 
 export function ProjectPage({ slug }: { slug: string }) {
   const project = projectBySlug(slug)
@@ -65,6 +67,30 @@ export function ProjectPage({ slug }: { slug: string }) {
         )}
         <ProjectPhotoCarousel name={project.name} photos={photos} spaced={hasCopy} />
       </section>
+
+      {project.slug === "pa-archives" && (
+        <section id="pa-archives-film" className="scroll-mt-24 mx-auto max-w-[1750px] px-6 pb-24 md:px-10 md:pb-32">
+          <div className="mb-14 grid gap-10 md:grid-cols-2 md:items-end">
+            <p className="kicker text-black/50">Project film</p>
+            <div className="md:justify-self-end md:text-right">
+              <h2 className="max-w-[560px] text-h3-s md:text-h3-m xl:text-h3-l leading-[1.1]">
+                Ash millwork and a coffered ceiling.
+              </h2>
+              <p className="mt-4 text-body1-s leading-[1.6] text-black/70">
+                Kyle Morgan on the Pennsylvania State Archives.
+              </p>
+            </div>
+          </div>
+          <YouTubeFacade
+            sectionId="pa-archives-film"
+            videoId={PA_ARCHIVES_FILM_ID}
+            poster={youtubePoster(PA_ARCHIVES_FILM_ID)}
+            title={PA_ARCHIVES_FILM_TITLE}
+            duration="1:45"
+            label="Watch the film"
+          />
+        </section>
+      )}
 
       <MoreProjectsCarousel projects={others} />
     </>

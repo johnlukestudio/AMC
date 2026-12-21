@@ -549,7 +549,7 @@ export function AboutPage() {
       <section className="mx-auto flex max-w-[1750px] flex-col-reverse justify-between gap-10 px-6 pt-32 pb-14 md:flex-row md:items-end md:px-10 md:pt-[160px]">
         <p className="max-w-[760px] text-h4-m xl:text-h4-l leading-[1.6] tracking-[-0.02em] ">
           Shipping since 2003, the AMC group of companies manufactures and installs high-quality millwork and cabinetry:
-          custom profiles, solid wood and veneer cabinets, surfaces and every aspect of architectural millwork, all
+          expertly crafted profiles, solid wood and veneer cabinets, surfaces and every aspect of architectural millwork, all
           from one shop in the Lehigh Valley, PA.
         </p>
         <h1 className="text-right font-medium leading-[0.92] tracking-[-0.02em] text-[clamp(32px,8.2vw,56px)] md:w-[42%] md:shrink-0 md:text-[clamp(36px,4.5vw,64px)]">
@@ -582,7 +582,7 @@ export function AboutPage() {
               <PortfolioImage
                 key={`${id}-${i}`}
                 id={id}
-                alt={i >= CAROUSEL.length ? "" : "Custom millwork project by American Millwork & Cabinetry"}
+                alt={i >= CAROUSEL.length ? "" : "Expertly crafted millwork project by American Millwork & Cabinetry"}
                 hidden={i >= CAROUSEL.length}
                 sizes={PORTFOLIO_MARQUEE_SIZES}
                 pictureClassName="block shrink-0"
