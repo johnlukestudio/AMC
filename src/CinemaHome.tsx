@@ -465,7 +465,7 @@ export function CinemaHome({ onTone }: { onTone: (tone: "dark" | "light") => voi
               <b>
                 <StatCount value={100} suffix="%" />
               </b>
-              <span>Custom fabrication</span>
+              <span>Expert fabrication</span>
             </div>
           </div>
           <div className="story">

@@ -18,8 +18,8 @@ const GROWTH = [
   },
   {
     name: "Kyle Morgan",
-    role: "Custom Millwork Engineer",
-    body: "Employee number three. Started on the bench, then team leader, production supervisor, production manager, and now lead engineer for custom work. “I want what nobody else wants to do.”",
+    role: "Architectural Millwork Engineer",
+    body: "Employee number three. Started on the bench, then team leader, production supervisor, production manager, and now lead millwork engineer. “I want what nobody else wants to do.”",
   },
   {
     name: "Hunter",

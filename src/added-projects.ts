@@ -327,9 +327,6 @@ export const ADDED_PROJECTS: Project[] = [
       { src: "lancaster-history-13", alt: "Lancaster History" },
       { src: "lancaster-history-14", alt: "Lancaster History" },
       { src: "lancaster-history-15", alt: "Lancaster History" },
-      { src: "lancaster-history-16", alt: "Lancaster History" },
-      { src: "lancaster-history-17", alt: "Lancaster History" },
-      { src: "lancaster-history-18", alt: "Lancaster History" },
       { src: "lancaster-history-19", alt: "Lancaster History" },
       { src: "lancaster-history-20", alt: "Lancaster History" },
     ],
@@ -424,7 +421,7 @@ export const ADDED_PROJECTS: Project[] = [
     image: "pa-archives-01",
     alt: "Pennsylvania State Archives reading room",
     summary:
-      "The new 146,000 sq ft Pennsylvania State Archives building in Harrisburg opened in December 2023 and houses the Commonwealth's archival collections. All interior woodwork is ash. AMC provided the architectural millwork and casework, and its AMC Acoustical division supplied the custom wood ceiling and wall panels, as one combined package.",
+      "The new 146,000 sq ft Pennsylvania State Archives building in Harrisburg opened in December 2023 and houses the Commonwealth's archival collections. All interior woodwork is ash. AMC provided the architectural millwork and casework, and its AMC Acoustical division supplied the expertly crafted wood ceiling and wall panels, as one combined package.",
     details: [
       { label: "Location", value: "Harrisburg, PA" },
       { label: "Architect", value: "HGA with Vitetta" },

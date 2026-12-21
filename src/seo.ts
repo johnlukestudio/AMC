@@ -4,6 +4,11 @@ import {
   BRAND_FILM_SUMMARY,
   BRAND_FILM_TITLE,
   BRAND_FILM_UPLOAD_DATE,
+  PA_ARCHIVES_FILM_DESCRIPTION,
+  PA_ARCHIVES_FILM_DURATION,
+  PA_ARCHIVES_FILM_ID,
+  PA_ARCHIVES_FILM_TITLE,
+  PA_ARCHIVES_FILM_UPLOAD_DATE,
   RECRUITING_FILM_DESCRIPTION,
   RECRUITING_FILM_DURATION,
   RECRUITING_FILM_ID,
@@ -26,14 +31,14 @@ import { absoluteUrl, isUnindexedPath, resolveRoute, SITE_ORIGIN, type RouteId }
 
 const SITE_NAME = "American Millwork & Cabinetry"
 const DEFAULT_DESCRIPTION =
-  "American Millwork & Cabinetry builds custom architectural millwork, cabinetry and countertops in the Lehigh Valley, PA. Founded in 2002."
+  "American Millwork & Cabinetry builds expertly crafted architectural millwork, cabinetry and countertops in the Lehigh Valley, PA. Founded in 2002."
 type SeoEntry = { title: string; description: string; image?: string; type?: "website" | "article" }
 
 const NEWS_SEO_TITLES: Record<string, string> = {
   "awi-award-of-excellence": "AWI Award of Excellence",
   "awi-project-management-seminar": "AWI Seminar in Emmaus",
   "altitude-marketing-desk-shields": "Altitude Desk Shields",
-  "covid-19-custom-partitions": "COVID-19 Partitions",
+  "covid-19-protective-partitions": "COVID-19 Partitions",
   "north-shore-animal-league": "North Shore Animal League",
   "second-harvest-lehigh-valley": "Second Harvest Donation",
   "awi-self-labeling": "AWI Self-Labeling",
@@ -69,7 +74,7 @@ const ROUTE_SEO: Record<string, SeoEntry> = {
   about: {
     title: `About | ${SITE_NAME}`,
     description:
-      "Learn about American Millwork & Cabinetry, founded in 2002: custom architectural millwork and cabinetry from our Lehigh Valley shop.",
+      "Learn about American Millwork & Cabinetry, founded in 2002: expertly crafted architectural millwork and cabinetry from our Lehigh Valley shop.",
   },
   "casework-vs-millwork": {
     title: `Casework vs Millwork | ${SITE_NAME}`,
@@ -84,7 +89,7 @@ const ROUTE_SEO: Record<string, SeoEntry> = {
   "architectural-millwork": {
     title: `Architectural Millwork | ${SITE_NAME}`,
     description:
-      "Architectural millwork companies in Pennsylvania and the Mid-Atlantic. Custom woodwork from AMC in the Lehigh Valley, PA.",
+      "Architectural millwork companies in Pennsylvania and the Mid-Atlantic. Expertly crafted woodwork from AMC in the Lehigh Valley, PA.",
   },
   services: {
     title: `Services | ${SITE_NAME}`,
@@ -114,7 +119,7 @@ const ROUTE_SEO: Record<string, SeoEntry> = {
   project: {
     title: `Project | ${SITE_NAME}`,
     description:
-      "Project gallery from American Millwork & Cabinetry: custom millwork fabricated in the Lehigh Valley, PA.",
+      "Project gallery from American Millwork & Cabinetry: expertly crafted millwork fabricated in the Lehigh Valley, PA.",
   },
   careers: {
     title: `Careers | ${SITE_NAME}`,
@@ -193,7 +198,7 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
     const label = SERVICE_TITLES[slug] ?? "Services"
     return {
       title: `${label} | ${SITE_NAME}`,
-      description: `Custom ${label.toLowerCase()} from American Millwork & Cabinetry. Engineered, fabricated and installed in the Lehigh Valley, PA.`,
+      description: `Expertly crafted ${label.toLowerCase()} from American Millwork & Cabinetry. Engineered, fabricated and installed in the Lehigh Valley, PA.`,
     }
   }
 
@@ -222,7 +227,7 @@ function resolveSeo(id: RouteId, slug: string): SeoEntry {
     if (!project) return ROUTE_SEO.project
     return {
       title: `${project.name} | ${SITE_NAME}`,
-      description: `${project.name}. Custom millwork by American Millwork & Cabinetry, fabricated in the Lehigh Valley, PA.`,
+      description: `${project.name}. Expertly crafted millwork by American Millwork & Cabinetry, fabricated in the Lehigh Valley, PA.`,
       image: absoluteAsset(portfolioSources(project.image).src),
     }
   }
@@ -305,9 +310,18 @@ const RECRUITING_VIDEO_JSON_LD = videoObject({
   duration: RECRUITING_FILM_DURATION,
 })
 
+const PA_ARCHIVES_VIDEO_JSON_LD = videoObject({
+  id: PA_ARCHIVES_FILM_ID,
+  name: PA_ARCHIVES_FILM_TITLE,
+  description: PA_ARCHIVES_FILM_DESCRIPTION,
+  uploadDate: PA_ARCHIVES_FILM_UPLOAD_DATE,
+  duration: PA_ARCHIVES_FILM_DURATION,
+})
+
 const BRAND_VIDEO_JSON_ID = "amc-brand-video-jsonld"
 const WHO_VIDEO_JSON_ID = "amc-video-jsonld"
 const RECRUITING_VIDEO_JSON_ID = "amc-recruiting-video-jsonld"
+const PA_ARCHIVES_VIDEO_JSON_ID = "amc-pa-archives-video-jsonld"
 
 function breadcrumbJsonLd(pathname: string) {
   const route = resolveRoute(pathname)
@@ -371,6 +385,9 @@ export function jsonLdForPath(pathname: string): { id: string; data: object }[] 
     blocks.push({ id: WHO_VIDEO_JSON_ID, data: WHO_VIDEO_JSON_LD })
   }
   if (route.id === "careers") blocks.push({ id: RECRUITING_VIDEO_JSON_ID, data: RECRUITING_VIDEO_JSON_LD })
+  if (route.id === "project" && route.slug === "pa-archives") {
+    blocks.push({ id: PA_ARCHIVES_VIDEO_JSON_ID, data: PA_ARCHIVES_VIDEO_JSON_LD })
+  }
   return blocks
 }
 
@@ -422,7 +439,7 @@ export function applySeo(pathname: string) {
   else removeLink("canonical")
 
   ensureOrganizationJsonLd()
-  syncVideoJsonLd(route.id)
+  syncVideoJsonLd(route.id, route.slug)
 }
 
 function upsertJsonLd(id: string, data: object | null) {
@@ -440,9 +457,13 @@ function upsertJsonLd(id: string, data: object | null) {
 }
 
 /** VideoObject structured data for the one embed on each page. */
-function syncVideoJsonLd(route: RouteId) {
+function syncVideoJsonLd(route: RouteId, slug: string) {
   const onAbout = route === "about"
   upsertJsonLd(BRAND_VIDEO_JSON_ID, onAbout ? BRAND_VIDEO_JSON_LD : null)
   upsertJsonLd(WHO_VIDEO_JSON_ID, onAbout ? WHO_VIDEO_JSON_LD : null)
   upsertJsonLd(RECRUITING_VIDEO_JSON_ID, route === "careers" ? RECRUITING_VIDEO_JSON_LD : null)
+  upsertJsonLd(
+    PA_ARCHIVES_VIDEO_JSON_ID,
+    route === "project" && slug === "pa-archives" ? PA_ARCHIVES_VIDEO_JSON_LD : null,
+  )
 }

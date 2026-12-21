@@ -160,7 +160,7 @@ export const NEWS: Post[] = [
   },
   {
     slug: "altitude-marketing-desk-shields",
-    title: "American Millwork Partners with Altitude Marketing for COVID-19 Custom Desk Shields",
+    title: "American Millwork Partners with Altitude Marketing for COVID-19 Protective Desk Shields",
     date: "June 2, 2020",
     tag: "Manufacturing",
     carousel: true,
@@ -174,11 +174,11 @@ export const NEWS: Post[] = [
     width: 2560,
     height: 1707,
     excerpt:
-      "AMC partnered with Altitude Marketing to create and install custom desk shields for its Lehigh Valley, PA office.",
+      "AMC partnered with Altitude Marketing to create and install protective desk shields for its Lehigh Valley, PA office.",
     body: [
       {
         p: [
-          "American Millwork & Cabinetry recently partnered with Altitude Marketing, an integrated marketing agency serving technology-focused B2B companies and manufacturers for more than 15 years, to create and install custom desk shields for its Lehigh Valley, PA office.",
+          "American Millwork & Cabinetry recently partnered with Altitude Marketing, an integrated marketing agency serving technology-focused B2B companies and manufacturers for more than 15 years, to create and install protective desk shields for its Lehigh Valley, PA office.",
         ],
       },
       {
@@ -214,8 +214,8 @@ export const NEWS: Post[] = [
     ],
   },
   {
-    slug: "covid-19-custom-partitions",
-    title: "American Millwork Creates COVID-19 Custom Partitions for Local Businesses",
+    slug: "covid-19-protective-partitions",
+    title: "American Millwork Creates COVID-19 Protective Partitions for Local Businesses",
     date: "May 12, 2020",
     tag: "Manufacturing",
     img: `${asset}/news/covid-partitions-1374.jpg`,
@@ -229,7 +229,7 @@ export const NEWS: Post[] = [
       {
         p: [
           "American Millwork & Cabinetry is proud to use our diverse talents to help local businesses in the somewhat difficult times of COVID-19. To conform to CDC guidelines for customer safety, partitions are suggested where social distancing is not practical.",
-          "Trina Burkhart, owner of “Parlor Hair & Makeup Studio” located in Nazareth, PA, approached American Millwork to build custom partitions between her stations.",
+          "Trina Burkhart, owner of “Parlor Hair & Makeup Studio” located in Nazareth, PA, approached American Millwork to build protective partitions between her stations.",
         ],
       },
       {
@@ -561,8 +561,8 @@ function AboutAmc() {
       <img src="/media/73d6c.svg" alt="" className="h-8 w-auto" />
       <p className="kicker mt-5 text-black/50">About AMC</p>
       <p className="mt-5 max-w-[68ch] text-body1-s leading-[1.65] text-black/80 md:text-body1-m">
-        American Millwork &amp; Cabinetry manufactures and installs custom millwork and cabinetry in the Lehigh Valley,
-        about five miles south of Allentown. Its work includes custom millwork, solid wood and veneer cabinets,
+        American Millwork &amp; Cabinetry manufactures and installs expertly crafted millwork and cabinetry in the Lehigh Valley,
+        about five miles south of Allentown. Its work includes expertly crafted millwork, solid wood and veneer cabinets,
         countertops, and architectural millwork.
       </p>
       <dl className="mt-8 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">

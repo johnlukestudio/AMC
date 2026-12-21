@@ -19,6 +19,7 @@ export const ALIASES: Record<string, string> = {
   "/portfolio/project": "/portfolio/all",
   "/insights": "/insights/casework-vs-millwork",
   "/news/pa-construction-may-resume": "/news",
+  "/news/covid-19-custom-partitions": "/news/covid-19-protective-partitions",
   "/concepts/01": "/concepts/2",
   "/concepts/02": "/concepts/3",
   "/concepts/04": "/concepts/4",

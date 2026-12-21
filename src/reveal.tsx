@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from "react"
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-/** Same scroll formula and 0.25s fade as the homepage statement. */
+/** Light every word once the quote is in view. Unlit words stay readable after that. */
 export function WordReveal({
   text,
   className = "",
@@ -19,6 +19,13 @@ export function WordReveal({
     let frame = 0
     const update = () => {
       const rect = el.getBoundingClientRect()
+      // Light the full quote as soon as it enters the viewport so the last
+      // words never hang at 16% opacity mid-scroll.
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight
+      if (inView) {
+        words.forEach((word) => word.classList.add("lit"))
+        return
+      }
       const progress = Math.min(
         1,
         Math.max(0, (window.innerHeight * 0.85 - rect.top) / (rect.height + window.innerHeight * 0.35)),
